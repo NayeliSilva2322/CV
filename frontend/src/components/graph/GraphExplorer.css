@@ -240,7 +240,8 @@
   display: flex;
   align-items: baseline;
   gap: 0.4rem;
-  padding: 1.2rem 1.4rem 0.4rem;
+  padding: 1.2rem 1.4rem 1rem;
+  border-bottom: 1px solid var(--line);
 }
 
 .gx__crumb {
@@ -252,40 +253,6 @@
 .gx__panel-head h3 {
   font-family: var(--font-display);
   font-size: 1.5rem;
-}
-
-.gx__tabs {
-  display: flex;
-  gap: 0.35rem;
-  padding: 0.6rem 1.4rem 1rem;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--line);
-  scrollbar-width: none;
-}
-
-.gx__tab {
-  flex-shrink: 0;
-  font-family: var(--font-body);
-  font-size: var(--fs-micro);
-  padding: 0.45rem 0.75rem;
-  min-height: 34px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.gx__tab--on {
-  color: var(--accent-sky);
-  border-color: var(--accent-sky);
-  background: var(--accent-sky-dim);
-}
-
-.gx__tab:focus-visible {
-  outline: 2px solid var(--accent-sky);
-  outline-offset: 2px;
 }
 
 .gx__panel-body {

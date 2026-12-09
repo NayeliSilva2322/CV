@@ -308,20 +308,6 @@ export default function GraphExplorer({ active = true, onBack }) {
             <span className="gx__crumb">{t.profile.name} / </span>
             <h3>{graph.titles[hub]}</h3>
           </div>
-          <div className="gx__tabs" role="tablist" aria-label={t.graph.ariaLabel}>
-            {HUB_IDS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={id === hub}
-                className={`gx__tab${id === hub ? " gx__tab--on" : ""}`}
-                onClick={() => select(id)}
-              >
-                {graph.titles[id]}
-              </button>
-            ))}
-          </div>
           <div className="gx__panel-body" key={hub}>
             <Panel embedded focus={focus} />
           </div>
