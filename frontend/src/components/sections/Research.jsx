@@ -1,29 +1,51 @@
+import { useState } from "react";
 import { useI18n } from "../../i18n";
 import SectionHeading from "../ui/SectionHeading";
-import Reveal from "../ui/Reveal";
 import "./Research.css";
 
+// Investigación como tarjetas que giran en 3D: al frente el logro, al reverso
+// dónde y cuándo. Se giran con clic, Enter o Espacio.
 export default function Research() {
   const { t } = useI18n();
+  const [flipped, setFlipped] = useState(() => new Set());
+  const toggle = (i) =>
+    setFlipped((s) => {
+      const n = new Set(s);
+      if (n.has(i)) n.delete(i);
+      else n.add(i);
+      return n;
+    });
 
   return (
     <section id="investigacion" className="section research">
-      <SectionHeading index="05" title={t.sectionTitles.research} />
+      <SectionHeading index="04" title={t.sectionTitles.research} />
+      <p className="research__hint">{t.researchUi.flipHint}</p>
 
-      <ul className="research__list">
-        {t.research.map((item, i) => (
-          <Reveal as="li" className="research__item" delay={i * 60} key={item.title}>
-            <span className="research__type">{item.type}</span>
-            <div className="research__body">
-              <p className="research__title">{item.title}</p>
-              <p className="research__venue">
-                {item.venue}
-                {item.place ? ` · ${item.place}` : ""}
-              </p>
-            </div>
-            <span className="research__date">{item.date}</span>
-          </Reveal>
-        ))}
+      <ul className="flip-grid">
+        {t.research.map((item, i) => {
+          const isOn = flipped.has(i);
+          return (
+            <li key={item.title} className="flip">
+              <button
+                type="button"
+                className={`flip__inner${isOn ? " flip__inner--on" : ""}`}
+                aria-pressed={isOn}
+                onClick={() => toggle(i)}
+              >
+                <span className="flip__face flip__front">
+                  <span className="flip__type">{item.type}</span>
+                  <span className="flip__title">{item.title}</span>
+                  <span className="flip__turn" aria-hidden="true">↻</span>
+                </span>
+                <span className="flip__face flip__back" aria-hidden={!isOn}>
+                  <span className="flip__venue">{item.venue}</span>
+                  {item.place && <span className="flip__meta">{item.place}</span>}
+                  <span className="flip__date">{item.date}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

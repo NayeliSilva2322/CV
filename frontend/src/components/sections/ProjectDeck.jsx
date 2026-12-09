@@ -146,7 +146,7 @@ export default function ProjectDeck() {
 
   return (
     <section id="proyectos" className="section deck-section">
-      <SectionHeading index="03" title={sectionTitles.projects} />
+      <SectionHeading index="01" title={sectionTitles.projects} />
 
       <div className="deck-layout">
         <div

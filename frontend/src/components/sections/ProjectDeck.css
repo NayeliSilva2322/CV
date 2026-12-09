@@ -164,3 +164,19 @@
     width: calc(100% - 60px);
   }
 }
+
+.featured__all {
+  display: inline-block;
+  margin-top: 1.4rem;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--accent-orange);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 122, 41, 0.4);
+}
+
+.featured__all:hover {
+  text-decoration-color: currentColor;
+}
+

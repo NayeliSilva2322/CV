@@ -1,0 +1,156 @@
+.sphere-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.sphere {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-width: 480px;
+  width: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(34, 195, 255, 0.08), transparent 65%);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.sphere:active {
+  cursor: grabbing;
+}
+
+.sphere__tag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  will-change: transform, opacity;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.sphere__tag--core {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sphere__tag--on {
+  color: var(--tone);
+  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+}
+
+.sphere__hint {
+  position: absolute;
+  bottom: -1.6rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: var(--fs-micro);
+  color: var(--text-muted);
+}
+
+.sphere__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.sphere__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sphere__cat {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  padding: 0.5rem 0.9rem;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.sphere__cat--on {
+  color: var(--tone);
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+
+.sphere__cat:focus-visible {
+  outline: 2px solid var(--accent-sky);
+  outline-offset: 3px;
+}
+
+.sphere__detail {
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  animation: sphere-detail-in 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes sphere-detail-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.sphere__note {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.sphere__core {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sphere__core li {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent-sky-dim);
+  border: 1px solid rgba(34, 195, 255, 0.3);
+}
+
+.sphere__more {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.sphere__more span {
+  color: var(--text-muted);
+}
+
+@media (max-width: 860px) {
+  .sphere-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sphere {
+    max-width: 340px;
+    margin: 0 auto 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sphere__detail {
+    animation: none;
+  }
+}

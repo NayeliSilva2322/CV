@@ -6,11 +6,11 @@ export const es = {
 
   nav: [
     { id: "inicio", label: "Presentación" },
-    { id: "sobre-mi", label: "Sobre mi" },
-    { id: "experiencia", label: "Experiencia" },
     { id: "proyectos", label: "Proyectos" },
+    { id: "experiencia", label: "Experiencia" },
     { id: "skills", label: "Skills" },
     { id: "investigacion", label: "Investigación" },
+    { id: "sobre-mi", label: "Sobre mí" },
     { id: "contacto", label: "Contacto & CV" },
   ],
   sidebarStatus: "AI Analytics Engineer @ WTS",
@@ -70,7 +70,7 @@ export const es = {
   },
 
   sectionTitles: {
-    about: "Sobre mi",
+    about: "Sobre mí",
     experience: "Experiencia",
     skills: "Skills y tecnologías",
     projects: "Proyectos",
@@ -84,7 +84,7 @@ export const es = {
     certificationsLabel: "Certificaciones",
   },
 
-  skillsUi: { coreLabel: "Uso principal", moreLabel: "También" },
+  skillsUi: { coreLabel: "Uso principal", moreLabel: "También", dragHint: "Arrastra la esfera para girarla" },
 
   experienceUi: { showMore: "Ver más logros", showLess: "Ver menos" },
 
@@ -241,6 +241,8 @@ export const es = {
     githubDisabledLabel: "Proyecto privado",
     closeMediaLabel: "Cerrar ampliación",
   },
+
+  researchUi: { flipHint: "Toca una tarjeta para girarla y ver dónde y cuándo." },
 
   research: [
     {

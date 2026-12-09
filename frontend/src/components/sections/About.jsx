@@ -9,7 +9,7 @@ export default function About() {
 
   return (
     <section id="sobre-mi" className="section about">
-      <SectionHeading index="01" title={sectionTitles.about} />
+      <SectionHeading index="05" title={sectionTitles.about} />
 
       <div className="about__grid">
         <Reveal as="div" className="about__text">

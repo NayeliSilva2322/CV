@@ -46,7 +46,7 @@ export default function Hero() {
           {t.hero.highlights?.length > 0 && (
             <ul className="hero__highlights">
               {t.hero.highlights.map((item) => (
-                <li key={item.value}>
+                <li key={item.value} data-tilt>
                   <span className="hero__highlight-value">{item.value}</span>
                   <span className="hero__highlight-label">{item.label}</span>
                 </li>
