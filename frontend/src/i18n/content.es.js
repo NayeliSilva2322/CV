@@ -242,6 +242,13 @@ export const es = {
     closeMediaLabel: "Cerrar ampliación",
   },
 
+  graph: {
+    title: "Explora mi perfil",
+    lead: "Cada nodo es una parte de mi trabajo. Elige un tema o una de sus ramas y el panel te muestra el detalle.",
+    hint: "Toca un nodo para abrirlo · arrastra los nodos para jugar con el grafo",
+    ariaLabel: "Grafo del perfil",
+  },
+
   researchUi: { flipHint: "Toca una tarjeta para girarla y ver dónde y cuándo." },
 
   research: [

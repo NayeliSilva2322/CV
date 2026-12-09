@@ -1,0 +1,325 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { useI18n } from "../../i18n";
+import ProjectDeck from "../sections/ProjectDeck";
+import Experience from "../sections/Experience";
+import SkillSphere from "../sections/SkillSphere";
+import Research from "../sections/Research";
+import About from "../sections/About";
+import ContactCV from "../sections/ContactCV";
+import { HUB_IDS, announceHub } from "./graphNav";
+import "./GraphExplorer.css";
+
+// Pantalla 2: un grafo de todo el perfil y un panel al costado.
+// - Nodo central: Cyndi. Alrededor, 6 temas (hubs); cada tema tiene sus hojas
+//   (cada proyecto, cada puesto, cada categoría de skills…).
+// - Al elegir un tema, el grafo gira para acercarlo al panel y el panel muestra
+//   su contenido interactivo. Elegir una hoja abre su tema y la enfoca.
+// - Los nodos flotan suavemente y se pueden arrastrar (vuelven con un resorte).
+// - Con "reducir movimiento": sin flotación ni giro animado.
+
+const VB_W = 900;
+const VB_H = 720;
+const CX = 420;
+const CY = 360;
+const R_HUB = 200;
+const R_LEAF = 330;
+
+const PANELS = {
+  proyectos: ProjectDeck,
+  experiencia: Experience,
+  skills: SkillSphere,
+  investigacion: Research,
+  "sobre-mi": About,
+  contacto: ContactCV,
+};
+
+export default function GraphExplorer() {
+  const { t, lang } = useI18n();
+  const [hub, setHub] = useState("proyectos");
+  const [focus, setFocus] = useState(null);
+  const [hover, setHover] = useState(null);
+  const svgRef = useRef(null);
+  const nodeEls = useRef({});
+  const edgeEls = useRef({});
+  const angle = useRef({ value: 0 });
+  const offsets = useRef({});
+  const panelRef = useRef(null);
+
+  // ---- Datos del grafo a partir del contenido del sitio ----
+  const graph = useMemo(() => {
+    const titles = {
+      proyectos: t.sectionTitles.projects,
+      experiencia: t.sectionTitles.experience,
+      skills: "Skills",
+      investigacion: t.nav.find((n) => n.id === "investigacion")?.label,
+      "sobre-mi": t.nav.find((n) => n.id === "sobre-mi")?.label,
+      contacto: t.nav.find((n) => n.id === "contacto")?.label,
+    };
+    const leaves = {
+      proyectos: t.projects.map((p) => p.title.split(" — ")[0].split(" con ")[0]),
+      experiencia: t.experience.map((j) => j.role.split(" — ")[0]),
+      skills: t.skillGroups.map((g) => g.category),
+      investigacion: t.research.slice(0, 5).map((r) => r.venue.split(" — ")[0]),
+      "sobre-mi": t.profile.education.map((e) => e.school.split(" (")[0]),
+      contacto: ["Email", "LinkedIn", "GitHub"],
+    };
+    const nodes = [{ id: "root", kind: "root", label: t.profile.name, base: 0, r: 0 }];
+    const edges = [];
+    HUB_IDS.forEach((hid, h) => {
+      const base = (h / HUB_IDS.length) * Math.PI * 2;
+      nodes.push({ id: hid, kind: "hub", hub: hid, label: titles[hid], base, r: R_HUB });
+      edges.push({ id: `root-${hid}`, a: "root", b: hid, hub: hid });
+      const list = leaves[hid];
+      const spread = Math.min(0.85, 0.24 * list.length);
+      list.forEach((label, i) => {
+        const off = list.length === 1 ? 0 : -spread / 2 + (spread * i) / (list.length - 1);
+        const id = `${hid}:${i}`;
+        nodes.push({ id, kind: "leaf", hub: hid, index: i, label, base: base + off, r: R_LEAF });
+        edges.push({ id: `${hid}-${id}`, a: hid, b: id, hub: hid });
+      });
+    });
+    return { nodes, edges, titles };
+  }, [t]);
+
+  const posOf = useCallback((node, time) => {
+    const a = node.base - angle.current.value;
+    let x = CX + Math.cos(a) * node.r;
+    let y = CY + Math.sin(a) * node.r * 0.92;
+    const o = offsets.current[node.id];
+    if (o) { x += o.x; y += o.y; }
+    if (time != null && node.kind !== "root") {
+      const ph = node.base * 7.3;
+      x += Math.sin(time * 0.7 + ph) * (node.kind === "leaf" ? 6 : 3);
+      y += Math.cos(time * 0.6 + ph) * (node.kind === "leaf" ? 6 : 3);
+    }
+    return { x, y };
+  }, []);
+
+  // ---- Bucle de render: mueve nodos y aristas sin re-render de React ----
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const byId = Object.fromEntries(graph.nodes.map((n) => [n.id, n]));
+    let raf = 0;
+    let visible = true;
+    const start = performance.now();
+    const draw = () => {
+      const time = reduce ? null : (performance.now() - start) / 1000;
+      const pos = {};
+      graph.nodes.forEach((n) => {
+        pos[n.id] = posOf(n, time);
+        const el = nodeEls.current[n.id];
+        if (el) el.setAttribute("transform", `translate(${pos[n.id].x.toFixed(1)} ${pos[n.id].y.toFixed(1)})`);
+      });
+      graph.edges.forEach((e) => {
+        const el = edgeEls.current[e.id];
+        if (!el || !byId[e.a]) return;
+        const a = pos[e.a];
+        const b = pos[e.b];
+        el.setAttribute("x1", a.x.toFixed(1)); el.setAttribute("y1", a.y.toFixed(1));
+        el.setAttribute("x2", b.x.toFixed(1)); el.setAttribute("y2", b.y.toFixed(1));
+      });
+    };
+    const loop = () => { draw(); raf = visible ? requestAnimationFrame(loop) : 0; };
+    const io = new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(loop);
+    });
+    if (svgRef.current) io.observe(svgRef.current);
+    draw();
+    raf = requestAnimationFrame(loop);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); };
+  }, [graph, posOf]);
+
+  // ---- Selección: girar el grafo para acercar el tema elegido al panel ----
+  const select = useCallback((hubId, leafIndex = null) => {
+    setHub(hubId);
+    setFocus(leafIndex);
+    announceHub(hubId);
+    const node = graph.nodes.find((n) => n.id === hubId);
+    if (!node) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // ángulo más corto que deja el tema a la derecha (ángulo 0)
+    const cur = angle.current.value;
+    let target = node.base;
+    while (target - cur > Math.PI) target -= Math.PI * 2;
+    while (target - cur < -Math.PI) target += Math.PI * 2;
+    if (reduce) angle.current.value = target;
+    else gsap.to(angle.current, { value: target, duration: 1.1, ease: "expo.inOut" });
+    // en móvil, llevar al panel
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      panelRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  }, [graph]);
+
+  // Ángulo inicial y peticiones desde el menú lateral
+  useEffect(() => {
+    const node = graph.nodes.find((n) => n.id === hub);
+    if (node) angle.current.value = node.base;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [graph]);
+
+  useEffect(() => {
+    const onReq = (e) => { if (HUB_IDS.includes(e.detail)) select(e.detail); };
+    window.addEventListener("graph:select", onReq);
+    return () => window.removeEventListener("graph:select", onReq);
+  }, [select]);
+
+  // Transición del panel al cambiar de tema
+  useEffect(() => {
+    const el = panelRef.current?.querySelector(".gx__panel-body");
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.fromTo(el, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" });
+  }, [hub, lang]);
+
+  // ---- Arrastre de nodos con regreso elástico ----
+  const drag = useRef(null);
+  const toSvg = (e) => {
+    const svg = svgRef.current;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  };
+  const onNodeDown = (e, node) => {
+    if (node.kind === "root") return;
+    const p = toSvg(e);
+    const o = offsets.current[node.id] || (offsets.current[node.id] = { x: 0, y: 0 });
+    gsap.killTweensOf(o);
+    drag.current = { node, start: p, o0: { ...o }, moved: false };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onNodeMove = (e) => {
+    const d = drag.current;
+    if (!d) return;
+    const p = toSvg(e);
+    const dx = p.x - d.start.x;
+    const dy = p.y - d.start.y;
+    if (Math.hypot(dx, dy) > 4) d.moved = true;
+    const o = offsets.current[d.node.id];
+    o.x = d.o0.x + dx; o.y = d.o0.y + dy;
+  };
+  const onNodeUp = (node) => {
+    const d = drag.current;
+    drag.current = null;
+    const o = offsets.current[node.id];
+    if (o) gsap.to(o, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.45)" });
+    if (!d || !d.moved) activate(node);
+  };
+  const activate = (node) => {
+    if (node.kind === "hub") select(node.hub);
+    else if (node.kind === "leaf") select(node.hub, node.index);
+  };
+
+  const Panel = PANELS[hub];
+  const isLit = (n) => n.kind === "root" || n.hub === hub || n.id === hover;
+
+  return (
+    <section id="explorar" className="gx">
+      <header className="gx__intro">
+        <h2>{t.graph.title}</h2>
+        <p>{t.graph.lead}</p>
+      </header>
+
+      <div className="gx__layout">
+        <div className="gx__graph">
+          <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} className="gx__svg" role="group" aria-label={t.graph.ariaLabel}>
+            <defs>
+              <radialGradient id="gx-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#22c3ff" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#22c3ff" stopOpacity="0" />
+              </radialGradient>
+              <clipPath id="gx-avatar"><circle r="46" /></clipPath>
+            </defs>
+            <circle cx={CX} cy={CY} r={R_LEAF + 40} fill="url(#gx-glow)" pointerEvents="none" />
+            <circle cx={CX} cy={CY} r={R_HUB} className="gx__orbit" />
+            <circle cx={CX} cy={CY} r={R_LEAF} className="gx__orbit gx__orbit--outer" />
+
+            {graph.edges.map((e) => (
+              <line
+                key={e.id}
+                ref={(el) => { edgeEls.current[e.id] = el; }}
+                className={`gx__edge${e.hub === hub ? " gx__edge--on" : ""}`}
+              />
+            ))}
+
+            {graph.nodes.map((n) => {
+              const selectedLeaf = n.kind === "leaf" && n.hub === hub && n.index === focus;
+              const cls = [
+                "gx__node",
+                `gx__node--${n.kind}`,
+                isLit(n) ? "gx__node--lit" : "",
+                n.id === hub ? "gx__node--active" : "",
+                selectedLeaf ? "gx__node--focus" : "",
+              ].join(" ");
+              const showLabel = n.kind !== "leaf" || n.hub === hub || n.id === hover;
+              return (
+                <g
+                  key={n.id}
+                  ref={(el) => { nodeEls.current[n.id] = el; }}
+                  className={cls}
+                  role={n.kind === "root" ? undefined : "button"}
+                  tabIndex={n.kind === "root" ? undefined : 0}
+                  aria-label={n.kind === "root" ? undefined : n.label}
+                  aria-pressed={n.kind === "hub" ? n.id === hub : undefined}
+                  onPointerDown={(e) => onNodeDown(e, n)}
+                  onPointerMove={onNodeMove}
+                  onPointerUp={() => onNodeUp(n)}
+                  onPointerEnter={() => setHover(n.id)}
+                  onPointerLeave={() => setHover((h) => (h === n.id ? null : h))}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(n); }
+                  }}
+                >
+                  {n.kind !== "root" && <circle r={n.kind === "hub" ? 44 : 22} className="gx__hit" />}
+                  {n.kind === "root" ? (
+                    <>
+                      <circle r="52" className="gx__root-ring" />
+                      <image href="/profile/photo.png" x="-46" y="-46" width="92" height="92" clipPath="url(#gx-avatar)" preserveAspectRatio="xMidYMin slice" />
+                    </>
+                  ) : (
+                    <circle r={n.kind === "hub" ? 26 : 8} className="gx__dot" />
+                  )}
+                  {n.kind === "hub" && <circle r="34" className="gx__halo" />}
+                  {showLabel && (
+                    <text
+                      className="gx__label"
+                      y={n.kind === "root" ? 80 : n.kind === "hub" ? 54 : 30}
+                      textAnchor="middle"
+                    >
+                      {n.label.length > 24 ? `${n.label.slice(0, 23)}…` : n.label}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+          <p className="gx__hint">{t.graph.hint}</p>
+        </div>
+
+        <aside className="gx__panel" ref={panelRef} aria-live="polite">
+          <div className="gx__panel-head">
+            <span className="gx__crumb">{t.profile.name} / </span>
+            <h3>{graph.titles[hub]}</h3>
+          </div>
+          <div className="gx__tabs" role="tablist" aria-label={t.graph.ariaLabel}>
+            {HUB_IDS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={id === hub}
+                className={`gx__tab${id === hub ? " gx__tab--on" : ""}`}
+                onClick={() => select(id)}
+              >
+                {graph.titles[id]}
+              </button>
+            ))}
+          </div>
+          <div className="gx__panel-body" key={hub}>
+            <Panel embedded focus={focus} />
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}

@@ -25,7 +25,7 @@ const layer = (depth) => ({
   zIndex: 10 - depth,
 });
 
-export default function ProjectDeck() {
+export default function ProjectDeck({ embedded = false, focus = null }) {
   const { t } = useI18n();
   const { projects, projectsUi, sectionTitles } = t;
   const [order, setOrder] = useState(() => projects.map((_, i) => i));
@@ -36,8 +36,11 @@ export default function ProjectDeck() {
   const reduce = useRef(false);
 
   useEffect(() => {
-    setOrder(projects.map((_, i) => i));
-  }, [projects]);
+    const base = projects.map((_, i) => i);
+    // si el grafo pide un proyecto concreto, ponerlo arriba del mazo
+    if (focus != null && focus < base.length) setOrder([...base.slice(focus), ...base.slice(0, focus)]);
+    else setOrder(base);
+  }, [projects, focus]);
 
   useEffect(() => {
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -145,8 +148,8 @@ export default function ProjectDeck() {
   const current = projects[order[0]];
 
   return (
-    <section id="proyectos" className="section deck-section">
-      <SectionHeading index="01" title={sectionTitles.projects} />
+    <section id={embedded ? undefined : "proyectos"} className="section deck-section">
+      {!embedded && <SectionHeading index="01" title={sectionTitles.projects} />}
 
       <div className="deck-layout">
         <div

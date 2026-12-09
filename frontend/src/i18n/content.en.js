@@ -247,6 +247,13 @@ export const en = {
     closeMediaLabel: "Close enlarged view",
   },
 
+  graph: {
+    title: "Explore my profile",
+    lead: "Each node is part of my work. Pick a topic or one of its branches and the panel shows the detail.",
+    hint: "Tap a node to open it · drag nodes to play with the graph",
+    ariaLabel: "Profile graph",
+  },
+
   researchUi: { flipHint: "Tap a card to flip it and see where and when." },
 
   research: [

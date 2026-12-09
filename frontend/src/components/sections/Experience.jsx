@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useI18n } from "../../i18n";
@@ -17,7 +17,7 @@ function withMetrics(text) {
 // Experiencia como recorrido horizontal: la sección se fija en pantalla y el
 // scroll vertical mueve las tarjetas de lado. En móvil o con "reducir
 // movimiento" las tarjetas se apilan en vertical, sin fijar nada.
-export default function Experience() {
+export default function Experience({ embedded = false, focus = null }) {
   const { t, lang } = useI18n();
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
@@ -26,7 +26,7 @@ export default function Experience() {
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
-    if (!section || !track) return undefined;
+    if (!section || !track || embedded) return undefined;
     const mm = gsap.matchMedia();
     mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
       const distance = () => track.scrollWidth - track.parentElement.clientWidth;
@@ -64,15 +64,21 @@ export default function Experience() {
       });
     });
     return () => mm.revert();
-  }, [lang]);
+  }, [lang, embedded]);
+
+  // desde el grafo: llevar a la tarjeta del puesto elegido
+  useEffect(() => {
+    if (!embedded || focus == null) return;
+    trackRef.current?.children[focus]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [embedded, focus]);
 
   return (
-    <section id="experiencia" className="section experience" ref={sectionRef}>
-      <SectionHeading index="02" title={t.sectionTitles.experience} />
+    <section id={embedded ? undefined : "experiencia"} className={`section experience${embedded ? " experience--embedded" : ""}`} ref={sectionRef}>
+      {!embedded && <SectionHeading index="02" title={t.sectionTitles.experience} />}
       <div className="xp__viewport">
         <ol className="xp__track" ref={trackRef}>
           {t.experience.map((job, i) => (
-            <li className={`xp__card${i === 0 ? " xp__card--current" : ""}`} key={`${job.company}-${job.role}`}>
+            <li className={`xp__card${i === 0 ? " xp__card--current" : ""}${embedded && focus === i ? " xp__card--focus" : ""}`} key={`${job.company}-${job.role}`}>
               <div className="xp__head">
                 <span className="xp__step">{String(t.experience.length - i).padStart(2, "0")}</span>
                 <span className="xp__period">{job.period}</span>

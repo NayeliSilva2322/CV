@@ -3,13 +3,13 @@ import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
 import "./About.css";
 
-export default function About() {
+export default function About({ embedded = false }) {
   const { t } = useI18n();
   const { profile, about, sectionTitles } = t;
 
   return (
-    <section id="sobre-mi" className="section about">
-      <SectionHeading index="05" title={sectionTitles.about} />
+    <section id={embedded ? undefined : "sobre-mi"} className="section about">
+      {!embedded && <SectionHeading index="05" title={sectionTitles.about} />}
 
       <div className="about__grid">
         <Reveal as="div" className="about__text">

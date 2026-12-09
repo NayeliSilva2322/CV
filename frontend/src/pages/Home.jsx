@@ -3,12 +3,8 @@ import { useI18n } from "../i18n";
 import { useScrollCinema } from "../hooks/useScrollCinema";
 import { useTilt } from "../hooks/useTilt";
 import Hero from "../components/sections/Hero";
-import About from "../components/sections/About";
-import Experience from "../components/sections/Experience";
-import ProjectDeck from "../components/sections/ProjectDeck";
-import SkillSphere from "../components/sections/SkillSphere";
-import Research from "../components/sections/Research";
-import ContactCV from "../components/sections/ContactCV";
+import GraphExplorer from "../components/graph/GraphExplorer";
+import { HUB_IDS, requestHub } from "../components/graph/graphNav";
 
 export default function Home() {
   const rootRef = useRef(null);
@@ -22,7 +18,12 @@ export default function Home() {
     if (!window.location.hash) return;
     const id = window.location.hash.slice(1);
     const raf = requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      if (HUB_IDS.includes(id)) {
+        document.getElementById("explorar")?.scrollIntoView({ behavior: "smooth" });
+        requestHub(id);
+      } else {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      }
     });
     return () => cancelAnimationFrame(raf);
   }, []);
@@ -30,12 +31,7 @@ export default function Home() {
   return (
     <div ref={rootRef} style={{ display: "contents" }}>
       <Hero />
-      <ProjectDeck />
-      <Experience />
-      <SkillSphere />
-      <Research />
-      <About />
-      <ContactCV />
+      <GraphExplorer />
     </div>
   );
 }

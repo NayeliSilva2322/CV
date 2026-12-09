@@ -1,13 +1,20 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
 import SectionHeading from "../ui/SectionHeading";
 import "./Research.css";
 
 // Investigación como tarjetas que giran en 3D: al frente el logro, al reverso
 // dónde y cuándo. Se giran con clic, Enter o Espacio.
-export default function Research() {
+export default function Research({ embedded = false, focus = null }) {
   const { t } = useI18n();
   const [flipped, setFlipped] = useState(() => new Set());
+  const listRef = useRef(null);
+  // desde el grafo: girar y mostrar la tarjeta pedida
+  useEffect(() => {
+    if (focus == null) return;
+    setFlipped(new Set([focus]));
+    listRef.current?.children[focus]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [focus]);
   const toggle = (i) =>
     setFlipped((s) => {
       const n = new Set(s);
@@ -17,11 +24,11 @@ export default function Research() {
     });
 
   return (
-    <section id="investigacion" className="section research">
-      <SectionHeading index="04" title={t.sectionTitles.research} />
+    <section id={embedded ? undefined : "investigacion"} className="section research">
+      {!embedded && <SectionHeading index="04" title={t.sectionTitles.research} />}
       <p className="research__hint">{t.researchUi.flipHint}</p>
 
-      <ul className="flip-grid">
+      <ul className="flip-grid" ref={listRef}>
         {t.research.map((item, i) => {
           const isOn = flipped.has(i);
           return (

@@ -130,3 +130,10 @@
     display: none;
   }
 }
+
+/* Dentro del panel del grafo: tarjetas apiladas, sin fijar */
+.experience--embedded .xp__viewport { margin-right: 0; }
+.experience--embedded .xp__track { flex-direction: column; width: 100%; padding: 0; }
+.experience--embedded .xp__card { width: 100%; }
+.experience--embedded .xp__progress { display: none; }
+.xp__card--focus { border-color: var(--accent-orange); box-shadow: 0 0 0 1px var(--accent-orange); }

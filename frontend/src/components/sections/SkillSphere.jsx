@@ -12,10 +12,11 @@ import "./SkillSphere.css";
 
 const TONES = ["#22c3ff", "#ff7a29", "#7fdcff", "#ffb27a", "#8be0c0", "#c3b6ff"];
 
-export default function SkillSphere() {
+export default function SkillSphere({ embedded = false, focus = null }) {
   const { t } = useI18n();
   const groups = t.skillGroups;
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(focus ?? 0);
+  useEffect(() => { if (focus != null) setActive(focus); }, [focus]);
   const stageRef = useRef(null);
   const tagRefs = useRef([]);
 
@@ -120,8 +121,8 @@ export default function SkillSphere() {
   const group = groups[active];
 
   return (
-    <section id="skills" className="section sphere-section">
-      <SectionHeading index="03" title={t.sectionTitles.skills} />
+    <section id={embedded ? undefined : "skills"} className="section sphere-section">
+      {!embedded && <SectionHeading index="03" title={t.sectionTitles.skills} />}
 
       <div className="sphere-layout">
         <div className="sphere" ref={stageRef} aria-hidden="true">

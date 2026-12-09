@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useI18n } from "../../i18n";
+import { HUB_IDS, requestHub } from "../graph/graphNav";
 import "./Sidebar.css";
 
 export default function Sidebar() {
@@ -35,21 +36,29 @@ export default function Sidebar() {
       return undefined;
     }
 
+    let currentHub = "proyectos";
+    const onSelected = (e) => { currentHub = e.detail; setActive(e.detail); };
+    window.addEventListener("graph:selected", onSelected);
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (!entry.isIntersecting) return;
+          setActive(entry.target.id === "explorar" ? currentHub : entry.target.id);
         });
       },
       { rootMargin: "-40% 0px -55% 0px" }
     );
 
-    t.nav.forEach(({ id }) => {
+    ["inicio", "explorar"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("graph:selected", onSelected);
+    };
   }, [onProjectsPage, location.pathname, t.nav]);
 
   const handleNavigate = (id) => {
@@ -57,6 +66,13 @@ export default function Sidebar() {
 
     if (onProjectsPage) {
       navigate(`/#${id}`);
+      return;
+    }
+
+    if (HUB_IDS.includes(id)) {
+      document.getElementById("explorar")?.scrollIntoView({ behavior: "smooth" });
+      requestHub(id);
+      setActive(id);
       return;
     }
 
