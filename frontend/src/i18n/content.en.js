@@ -30,11 +30,10 @@ export const en = {
     linkedin: "https://www.linkedin.com/in/cyndi-nayeli-silva-abanto/", // TODO: paste your LinkedIn URL
     github: "https://github.com/NayeliSilva2322", // TODO: paste your GitHub URL
     summary: [
-      "Data Scientist and AI Engineer with experience developing and integrating AI, LLM, and Computer Vision solutions. I've built end-to-end applications — from data ingestion and processing to model deployment and integration with vector databases and cloud services.",
-      "Experienced in workflow automation and orchestration with LangGraph and NoCode platforms, API development with FastAPI and Flask, containerization with Docker, and experiment tracking and evaluation with MLflow.",
-      "I complement my technical background with requirements management, Agile/Scrum methodologies, and technical training, helping multidisciplinary teams adopt AI solutions.",
-      "Currently applying generative AI and multimodal AI agents to the textile supply chain at WTS (World Textile Sourcing), aiming to drive a more sustainable textile industry.",
-      "International participation at CVPR 2026 and applied AI research projects.",
+      "AI Analytics Engineer and Data Scientist specialized in generative AI, agentic systems (LLM agents, RAG), and Computer Vision. At WTS (World Textile Sourcing) I apply multimodal AI agents and Azure Data Factory pipelines to the textile supply chain, focusing on efficiency and sustainability.",
+      "I build end-to-end solutions: large-scale data ingestion and processing (up to 15 TB), Deep Learning models, FastAPI services, agent orchestration with LangGraph, Docker containers, and experiment tracking with MLflow.",
+      "I focus on measurable results: cut document validation from ~2 hours to ~2 minutes with LangGraph agents + RAG, and reduced manual work by ~30% by automating data pipelines.",
+      "Applied research funded by CONCYTEC, with work presented at LatinX in AI @ CVPR 2026 and WiCV @ ECCV 2026. I pair technical work with Agile/Scrum, requirements management, and communicating AI to multidisciplinary teams.",
     ],
     traits: ["Proactive", "Disciplined", "Goal-oriented", "Communicative"],
     education: [
@@ -65,7 +64,7 @@ export const en = {
   },
 
   hero: {
-    lead: "I build AI systems end to end — from data ingestion and modeling to LLM agents, RAG, and production deployment.",
+    lead: "I build AI systems end to end — from data ingestion and modeling to LLM agents, RAG, and Computer Vision in production. Today, applying generative AI to the textile supply chain at WTS.",
     ctaProjects: "View projects",
     ctaContact: "Get in touch",
   },
@@ -298,12 +297,26 @@ export const en = {
       date: "2023",
       type: "Fellowship",
     },
+    {
+      title: "Digital Communications Lead — community behind .NET Conf 2026 Lima",
+      venue: "My Agents LATAM",
+      place: "Peru",
+      date: "2026",
+      type: "Community",
+    },
+    {
+      title: "IEEE Member",
+      venue: "IEEE",
+      place: "",
+      date: "Current",
+      type: "Membership",
+    },
   ],
 
   contactCv: {
     windowPath: "cyndi@portfolio: ~/contact-and-cv",
     contactLabel: "Contact",
-    contactLead: "Have an AI, data, or automation project in mind? Reach out — I'd love to talk.",
+    contactLead: "Have an AI, data, or automation project, a research collaboration, or a talk in mind? Reach out — I'd love to talk.",
     linkLabels: { email: "Email", phone: "Phone", linkedin: "LinkedIn", github: "GitHub" },
     viewProfileLabel: "View profile",
     cvLabel: "Curriculum Vitae",
@@ -317,16 +330,23 @@ export const en = {
 
   aiChat: {
     anchorIntro:
-      "This portfolio includes an assistant connected to my own RAG system (embeddings + semantic retrieval over my experience and projects). The backend lives separately, in /rag-backend. Open it from the floating button in the bottom-right corner.",
+      "This portfolio includes an assistant with guided FAQs about my experience, projects, and research. Open it from the floating button in the bottom-right corner.",
     openButton: "Open assistant",
     closeLabel: "Close chat",
+    restartLabel: "Restart",
     panelHeader: "Assistant · Cyndi Silva Abanto",
     welcomeMessage:
-      "Hi, I'm this portfolio's assistant. Ask me about Cyndi's experience, projects, or research.",
+      "Hi! 👋 I'm the assistant for Cyndi's portfolio. Pick a topic to get started or type your question.",
+    fallbackMessage:
+      "I don't have an exact answer for that, but I can tell you about these topics. For anything specific, email Cyndi at nabanto18@gmail.com.",
+    thanksMessage:
+      "You're welcome! If you'd like to keep the conversation going with Cyndi, here's how to reach her.",
+    menuLabel: "Main menu",
+    suggestionsLabel: "Suggested questions",
     placeholder: "Type your question…",
     sendLabel: "Send",
     errorMessage:
-      "I couldn't reach the assistant yet. Connect the RAG backend in /rag-backend and set VITE_RAG_API_URL.",
+      "Couldn't reach the advanced assistant. Try the suggested questions.",
   },
 
   languageToggle: {

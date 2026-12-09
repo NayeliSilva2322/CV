@@ -61,8 +61,8 @@
 }
 
 .chat-widget__panel {
-  width: min(360px, 88vw);
-  height: min(520px, 70vh);
+  width: min(390px, 92vw);
+  height: min(580px, 76vh);
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -109,7 +109,8 @@
 }
 
 .chat-widget__bubble {
-  max-width: 85%;
+  max-width: 88%;
+  white-space: pre-line;
   padding: 0.6rem 0.85rem;
   border-radius: var(--radius-md);
   font-size: var(--fs-small);
@@ -204,3 +205,89 @@
     bottom: 1rem;
   }
 }
+
+/* ---- Flujo FAQ guiado ---- */
+.chat-widget__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.chat-widget__status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ddc97;
+  box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.18);
+}
+
+.chat-widget__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.chat-widget__icon-btn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  color: var(--text-muted);
+  transition: color 0.15s var(--ease-out);
+}
+.chat-widget__icon-btn:hover,
+.chat-widget__icon-btn:focus-visible {
+  color: var(--accent-orange);
+}
+
+.chat-widget__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.chat-widget__row--assistant { align-items: flex-start; }
+.chat-widget__row--user { align-items: flex-end; }
+
+.chat-widget__action {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--accent-orange);
+  border: 1px solid rgba(255, 122, 41, 0.45);
+  background: var(--accent-orange-dim);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.chat-widget__action:hover { background: rgba(255, 122, 41, 0.24); }
+
+.chat-widget__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+  animation: chat-pop 0.2s var(--ease-out);
+}
+
+.chat-widget__chip {
+  border: 1px solid rgba(34, 195, 255, 0.45);
+  background: transparent;
+  color: var(--accent-sky);
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  line-height: 1.3;
+  text-align: left;
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease-out), transform 0.15s var(--ease-out);
+}
+.chat-widget__chip:hover,
+.chat-widget__chip:focus-visible {
+  background: var(--accent-sky-dim);
+  transform: translateY(-1px);
+}
+
+.chat-widget__chip--ghost {
+  border-color: var(--line);
+  color: var(--text-muted);
+}
+.chat-widget__chip--ghost:hover { color: var(--text-primary); background: var(--surface-raised); }

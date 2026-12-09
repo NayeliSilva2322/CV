@@ -36,3 +36,18 @@ Separar `frontend/` y `rag-backend/` en carpetas independientes permite:
 - Desplegar el frontend en Vercel sin arrastrar el backend ni Docker.
 - Desplegar el backend donde prefieras (Railway, Render, Fly.io, VPS, etc.).
 - Desarrollar y versionar el RAG de forma completamente independiente.
+
+## Asistente del portfolio (FAQ guiado)
+
+El chat flotante funciona sin backend: responde con un flujo de preguntas
+frecuentes secuenciales definido en `frontend/src/data/chatFaq.js` (ES/EN).
+Cada respuesta sugiere las siguientes preguntas; las preguntas escritas se
+resuelven por palabras clave. Si configuras `VITE_RAG_API_URL`, las preguntas
+que no coincidan con el FAQ se envían al backend RAG.
+
+## Regenerar el CV en PDF
+
+```bash
+pip install reportlab
+python cv-generator/build_cv.py   # edita el contenido en cv-generator/cv_content.py
+```
