@@ -60,6 +60,9 @@ export const projectsEs = [
   },
   {
     id: "legal-rag",
+    image: "/projects/legal-rag-architecture.webp",
+    imageFit: "contain",
+    imageBg: "#0b1424",
     title: "LLM & RAG para documentos legales — Sistema Judicial de Piura",
     period: "Ago. 2023 – Dic. 2023",
     visual: "legal",
@@ -130,6 +133,9 @@ export const projectsEs = [
   },
   {
     id: "galapagos-acoustics",
+    image: "/projects/galapagos-umap-clusters.webp",
+    imageFit: "contain",
+    imageBg: "#ffffff",
     title: "Monitoreo acústico marino — Galápagos",
     period: "2026",
     visual: "wave",
@@ -174,6 +180,9 @@ export const projectsEs = [
   },
   {
     id: "churn-prediction",
+    image: "/projects/churn-model-comparison.webp",
+    imageFit: "contain",
+    imageBg: "#ffffff",
     title: "Predicción de churn de clientes — Telecom X",
     period: "",
     visual: "chart",

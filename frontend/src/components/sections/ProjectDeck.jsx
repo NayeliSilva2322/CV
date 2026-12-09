@@ -191,7 +191,7 @@ export default function ProjectDeck({ focus = null, onOpen }) {
               onMouseLeave={() => onLeave(i)}
             >
               <div className={`deck__visual project-card__visual--${p.visual}`}>
-                {p.image ? <img src={p.image} alt="" draggable="false" /> : <ProjectVisual type={p.visual} />}
+                {p.image ? <img src={p.image} alt="" draggable="false" className={p.imageFit === "contain" ? "is-contain" : undefined} style={p.imageBg ? { background: p.imageBg } : undefined} /> : <ProjectVisual type={p.visual} />}
                 <span className="deck__index">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <div className="deck__body">
@@ -273,7 +273,7 @@ function ProjectDetail({ project: p, accent, ui, research, onBack, onOpen }) {
         {ui.backToDeck}
       </button>
       <div className={`pd__hero project-card__visual--${p.visual}`}>
-        {p.image ? <img src={p.image} alt="" /> : <ProjectVisual type={p.visual} />}
+        {p.image ? <img src={p.image} alt={p.title} className={p.imageFit === "contain" ? "is-contain" : undefined} style={p.imageBg ? { background: p.imageBg } : undefined} /> : <ProjectVisual type={p.visual} />}
       </div>
       <header className="pd__block">
         {p.period && <span className="pd__period">{p.period}</span>}

@@ -465,3 +465,17 @@
   font-size: var(--fs-small);
   color: var(--text-muted);
 }
+
+/* Diagramas y gráficas reales: completos, sobre fondo claro u oscuro */
+.deck__visual img.is-contain,
+.pd__hero img.is-contain {
+  object-fit: contain;
+  background: #f4f6f9;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.pd__hero:has(img.is-contain) {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
