@@ -13,11 +13,11 @@ export const es = {
     { id: "contacto", label: "Contacto & CV" },
     { id: "proyectos", label: "Proyectos" },
   ],
-  sidebarStatus: "Disponible para nuevos proyectos",
+  sidebarStatus: "AI Analytics Engineer @ WTS",
 
   profile: {
     name: "Cyndi Silva Abanto",
-    role: "AI Engineer · Data Scientist & Agentic Systems",
+    role: "AI Analytics Engineer @ WTS · Data Scientist & Agentic Systems",
     degree: "Bachiller en Ingeniería Industrial y de Sistemas",
     location: "Lima, Perú",
     phone: "+51 916 702 985",
@@ -28,6 +28,7 @@ export const es = {
       "Data Scientist y AI Engineer con experiencia en el desarrollo e integración de soluciones de IA, LLMs y Computer Vision. He desarrollado aplicaciones end-to-end, desde la ingesta y procesamiento de datos hasta el despliegue e integración de modelos con bases de datos vectoriales y servicios cloud.",
       "Experiencia en automatización y orquestación de workflows con LangGraph y plataformas NoCode, desarrollo de APIs con FastAPI y Flask, containerización con Docker y seguimiento y evaluación de experimentos con MLflow.",
       "Complemento la experiencia técnica con gestión de requerimientos, metodologías Agile/Scrum y capacitación técnica, facilitando la adopción de soluciones de IA en equipos multidisciplinarios.",
+      "Actualmente aplico IA generativa y agentes de IA multimodales a la cadena de suministro textil en WTS (World Textile Sourcing), con el objetivo de impulsar una industria textil más sostenible.",
       "Participación internacional en CVPR 2026 y proyectos de investigación aplicada en IA.",
     ],
     traits: ["Proactiva", "Disciplinada", "Orientada a objetivos", "Comunicativa"],
@@ -80,6 +81,17 @@ export const es = {
   },
 
   experience: [
+    {
+      company: "WTS — World Textile Sourcing, Inc.",
+      place: "Lima, Perú (híbrido)",
+      role: "AI Analytics Engineer",
+      period: "Sept. 2026 – Actualidad",
+      bullets: [
+        "Desarrollo soluciones de IA generativa aplicadas a la cadena de suministro textil.",
+        "Diseño e implemento agentes de IA multimodales para automatizar procesos operativos.",
+        "Construyo pipelines de datos en Azure Data Factory para integrar fuentes de información del negocio.",
+      ],
+    },
     {
       company: "Estación Científica Ramón Múgica",
       place: "Piura, Perú",
@@ -155,6 +167,7 @@ export const es = {
         "MySQL",
         "Pandas / NumPy / Dask",
         "Microsoft Azure",
+        "Azure Data Factory",
         "OCI",
         "AWS",
       ],

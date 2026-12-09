@@ -18,11 +18,11 @@ export const en = {
     { id: "contacto", label: "Contact & CV" },
     { id: "proyectos", label: "Projects" },
   ],
-  sidebarStatus: "Available for new projects",
+  sidebarStatus: "AI Analytics Engineer @ WTS",
 
   profile: {
     name: "Cyndi Silva Abanto",
-    role: "AI Engineer · Data Scientist & Agentic Systems",
+    role: "AI Analytics Engineer @ WTS · Data Scientist & Agentic Systems",
     degree: "B.Sc. in Industrial and Systems Engineering",
     location: "Lima, Peru",
     phone: "+51 916 702 985",
@@ -33,6 +33,7 @@ export const en = {
       "Data Scientist and AI Engineer with experience developing and integrating AI, LLM, and Computer Vision solutions. I've built end-to-end applications — from data ingestion and processing to model deployment and integration with vector databases and cloud services.",
       "Experienced in workflow automation and orchestration with LangGraph and NoCode platforms, API development with FastAPI and Flask, containerization with Docker, and experiment tracking and evaluation with MLflow.",
       "I complement my technical background with requirements management, Agile/Scrum methodologies, and technical training, helping multidisciplinary teams adopt AI solutions.",
+      "Currently applying generative AI and multimodal AI agents to the textile supply chain at WTS (World Textile Sourcing), aiming to drive a more sustainable textile industry.",
       "International participation at CVPR 2026 and applied AI research projects.",
     ],
     traits: ["Proactive", "Disciplined", "Goal-oriented", "Communicative"],
@@ -85,6 +86,17 @@ export const en = {
   },
 
   experience: [
+    {
+      company: "WTS — World Textile Sourcing, Inc.",
+      place: "Lima, Peru (hybrid)",
+      role: "AI Analytics Engineer",
+      period: "Sept. 2026 – Present",
+      bullets: [
+        "Develop generative AI solutions applied to the textile supply chain.",
+        "Design and implement multimodal AI agents to automate operational processes.",
+        "Build data pipelines in Azure Data Factory to integrate business data sources.",
+      ],
+    },
     {
       company: "Estación Científica Ramón Múgica",
       place: "Piura, Peru",
@@ -160,6 +172,7 @@ export const en = {
         "MySQL",
         "Pandas / NumPy / Dask",
         "Microsoft Azure",
+        "Azure Data Factory",
         "OCI",
         "AWS",
       ],
