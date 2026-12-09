@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useScrollCinema } from "../hooks/useScrollCinema";
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n";
 import Tag from "../components/ui/Tag";
@@ -21,7 +22,9 @@ function BackArrow() {
 }
 
 export default function ProjectsPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const rootRef = useRef(null);
+  useScrollCinema(rootRef, [lang]);
   const { projects, projectsPage, projectsUi, profile } = t;
   const [selectedMedia, setSelectedMedia] = useState(null);
 
@@ -49,7 +52,7 @@ export default function ProjectsPage() {
   };
 
   return (
-    <div className="projects-page section">
+    <div className="projects-page section" ref={rootRef}>
       <Link to="/" className="projects-page__back">
         <BackArrow /> {projectsPage.backLabel}
       </Link>
@@ -75,6 +78,7 @@ export default function ProjectsPage() {
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") openMedia(project);
               }}
+              data-cinema="expand"
               role="button"
               tabIndex={0}
               aria-label={`Enlarge ${project.title}`}

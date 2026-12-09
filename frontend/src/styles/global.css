@@ -120,3 +120,16 @@ img {
   background: var(--line);
   border-radius: 8px;
 }
+
+/* En pantallas táctiles el :hover se dispara al tocar: sin desplazamientos */
+@media (hover: none) {
+  .btn:hover,
+  .tag:hover,
+  .project-card:hover,
+  .chat-widget__chip:hover,
+  .chat-widget__fab:hover,
+  .ai-chat-anchor__cta:hover,
+  .lang-toggle:hover {
+    transform: none;
+  }
+}

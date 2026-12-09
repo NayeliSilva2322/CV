@@ -16,7 +16,7 @@ export default function FeaturedProjects() {
         {projects.map((project) => (
           <li className="featured__item" key={project.id}>
             <Link to="/proyectos" className="featured__link" onClick={() => window.scrollTo({ top: 0 })}>
-              <div className={`featured__visual project-card__visual--${project.visual}`}>
+              <div className={`featured__visual project-card__visual--${project.visual}`} data-cinema="expand">
                 {project.image ? (
                   <img src={project.image} alt="" loading="lazy" />
                 ) : (

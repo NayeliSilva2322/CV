@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useI18n } from "../../i18n";
 import Button from "../ui/Button";
 import "./Hero.css";
+
+// three.js va en un chunk aparte para no frenar la primera carga.
+const RadarField3D = lazy(() => import("../three/RadarField3D"));
 
 export default function Hero() {
   const { t } = useI18n();
@@ -58,8 +61,11 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero__photo-wrap" aria-hidden={!photoOk}>
+        <div className="hero__photo-wrap" aria-hidden={!photoOk} data-cinema="parallax">
           <div className="hero__photo-glow" />
+          <Suspense fallback={null}>
+            <RadarField3D className="hero__radar3d" />
+          </Suspense>
           {photoOk && (
             <img
               className="hero__photo"

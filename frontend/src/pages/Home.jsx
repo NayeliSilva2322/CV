@@ -1,4 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useI18n } from "../i18n";
+import { useScrollCinema } from "../hooks/useScrollCinema";
 import Hero from "../components/sections/Hero";
 import About from "../components/sections/About";
 import Experience from "../components/sections/Experience";
@@ -8,6 +10,10 @@ import Research from "../components/sections/Research";
 import ContactCV from "../components/sections/ContactCV";
 
 export default function Home() {
+  const rootRef = useRef(null);
+  const { lang } = useI18n();
+  useScrollCinema(rootRef, [lang]);
+
   // Si llegamos aquí desde otra página con un hash (ej. /#experiencia),
   // hacemos scroll hasta esa sección una vez que el layout está listo.
   useEffect(() => {
@@ -20,7 +26,7 @@ export default function Home() {
   }, []);
 
   return (
-    <>
+    <div ref={rootRef} style={{ display: "contents" }}>
       <Hero />
       <About />
       <Experience />
@@ -28,6 +34,6 @@ export default function Home() {
       <Skills />
       <Research />
       <ContactCV />
-    </>
+    </div>
   );
 }
