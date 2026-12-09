@@ -10,6 +10,7 @@ export const es = {
     { id: "experiencia", label: "Experiencia" },
     { id: "skills", label: "Skills" },
     { id: "investigacion", label: "Investigación" },
+    { id: "voluntariado", label: "Voluntariado" },
     { id: "sobre-mi", label: "Sobre mí" },
     { id: "contacto", label: "Contacto & CV" },
   ],
@@ -59,7 +60,7 @@ export const es = {
   },
 
   hero: {
-    lead: "Construyo sistemas de IA de punta a punta — desde la ingesta y modelamiento de datos hasta agentes con LLMs, RAG y Computer Vision en producción. Hoy, aplicando IA generativa a la cadena de suministro textil en WTS.",
+    lead: "Construyo sistemas de IA de punta a punta — desde la ingesta y modelamiento de datos hasta agentes con LLMs, RAG, GraphRAG y Computer Vision en producción. Hoy, aplicando IA generativa a la cadena de suministro textil en WTS.",
     highlights: [
       { value: "CVPR 2026", label: "Póster PiuraNet en LatinX in AI" },
       { value: "−98%", label: "tiempo de validación con agentes + RAG" },
@@ -68,8 +69,8 @@ export const es = {
     status: "Ahora: AI Analytics Engineer en WTS · Lima",
     ctaMore: "Más información",
     ctaCv: "Descargar CV",
-    tags: ["LatinX in AI @ CVPR 2026", "Agentes de IA + RAG", "Computer Vision"],
-    ticker: ["Agentes de IA", "RAG", "LangGraph", "Computer Vision", "Deep Learning", "Azure Data Factory", "MLOps", "Nowcasting", "IA para la industria textil"],
+    tags: ["Research", "Agentes de IA · RAG · GraphRAG", "Computer Vision"],
+    ticker: ["Agentes de IA", "RAG", "GraphRAG", "LangGraph", "Computer Vision", "Deep Learning", "Azure Data Factory", "MLOps", "Nowcasting", "IA para la industria textil"],
     ctaProjects: "Ver proyectos",
     ctaContact: "Contactar",
   },
@@ -146,7 +147,7 @@ export const es = {
     {
       category: "IA generativa y agentes",
       note: "Agentes multimodales en WTS; LangGraph + RAG en UDEP",
-      core: ["LLMs", "Agentic AI", "RAG", "LangGraph"],
+      core: ["LLMs", "Agentic AI", "RAG", "GraphRAG", "LangGraph"],
       items: ["Tool Calling", "Prompt Engineering", "Embeddings y búsqueda semántica", "Fine-tuning / LoRA", "NLP", "OpenAI API", "Gemini"],
     },
     {
@@ -237,7 +238,7 @@ export const es = {
     backLabel: "Volver al inicio",
   },
   projectsUi: {
-    deckHint: "Arrastra la tarjeta de arriba hacia un lado, usa las flechas o espera: el mazo rota solo.",
+    deckHint: "Arrastra la tarjeta, usa las flechas o toca un proyecto. El mazo avanza solo.",
     prevLabel: "Proyecto anterior",
     nextLabel: "Siguiente proyecto",
     seeAllLabel: "Ver todos los proyectos con detalle",
@@ -255,6 +256,31 @@ export const es = {
     backLabel: "Volver al inicio",
   },
 
+  volunteering: [
+    {
+      org: "My Agents LATAM",
+      role: "Digital Communications Lead",
+      period: "Dic. 2026 – Actualidad",
+      area: "Ciencia y tecnología",
+      text: "Lidero las comunicaciones digitales de My Agents LATAM, una comunidad latinoamericana enfocada en agentes de IA: redes sociales, contenido digital y la organización de .NET Conf 2026 Lima, incluida la comunicación post-evento con los asistentes.",
+    },
+    {
+      org: "Aspire Institute",
+      role: "Aspire Leader — Cohorte 2",
+      period: "Mar. 2025 – May. 2025",
+      area: "Educación",
+      text: "Seleccionada en el Aspire Leaders Program, iniciativa sin fines de lucro nacida en la Universidad de Harvard. Desarrollé una solución con Deep Learning para un reto socioeconómico y completé formación en liderazgo basada en recursos de Harvard Business School. Una de 5,463 finalistas entre 26,441 participantes.",
+    },
+    {
+      org: "Proyecto Social Lalaquiz",
+      role: "Voluntaria",
+      period: "2023",
+      area: "Educación",
+      text: "Apoyé las iniciativas de recaudación de fondos para construir un invernadero escolar en una comunidad rural de Lalaquiz, Piura.",
+    },
+  ],
+
+  volunteeringUi: { title: "Voluntariado" },
   researchUi: { flipHint: "Toca una tarjeta para girarla y ver dónde y cuándo." },
 
   research: [
@@ -300,13 +326,6 @@ export const es = {
       place: "Ecuador",
       date: "2023",
       type: "Beca",
-    },
-    {
-      title: "Digital Communications Lead — comunidad organizadora de .NET Conf 2026 Lima",
-      venue: "My Agents LATAM",
-      place: "Perú",
-      date: "2026",
-      type: "Comunidad",
     },
     {
       title: "Miembro de IEEE",

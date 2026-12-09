@@ -27,7 +27,7 @@
   top: 50%;
   white-space: nowrap;
   font-size: 0.8rem;
-  color: var(--text-secondary);
+  color: color-mix(in srgb, var(--tone) 70%, var(--text-secondary));
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   will-change: transform, opacity;
@@ -37,13 +37,15 @@
 
 .sphere__tag--core {
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--tone);
 }
 
 .sphere__tag--on {
-  color: var(--tone);
-  border-color: color-mix(in srgb, var(--tone) 55%, transparent);
-  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: #fff;
+  font-weight: 600;
+  border-color: color-mix(in srgb, var(--tone) 70%, transparent);
+  background: color-mix(in srgb, var(--tone) 30%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--tone) 35%, transparent);
 }
 
 .sphere__hint {
@@ -68,7 +70,26 @@
   gap: 0.5rem;
 }
 
+.sphere__swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+  background: var(--tone);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--tone) 60%, transparent);
+}
+
+.sphere__title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--tone);
+}
+
 .sphere__cat {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-body);
   font-size: var(--fs-small);
   padding: 0.5rem 0.9rem;
@@ -82,9 +103,9 @@
 }
 
 .sphere__cat--on {
-  color: var(--tone);
+  color: var(--text-primary);
   border-color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
 }
 
 .sphere__cat:focus-visible {
@@ -124,8 +145,8 @@
   color: var(--text-primary);
   padding: 0.32rem 0.75rem;
   border-radius: 999px;
-  background: var(--accent-sky-dim);
-  border: 1px solid rgba(34, 195, 255, 0.3);
+  background: color-mix(in srgb, var(--tone, #22c3ff) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone, #22c3ff) 40%, transparent);
 }
 
 .sphere__more {
@@ -153,4 +174,15 @@
   .sphere__detail {
     animation: none;
   }
+}
+
+/* En el panel del grafo: esfera arriba, leyenda de colores y detalle debajo */
+.gx__panel .sphere-layout {
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+.gx__panel .sphere {
+  max-width: 400px;
+  margin: 0 auto 1.4rem;
 }

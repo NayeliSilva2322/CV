@@ -1,213 +1,230 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { useI18n } from "../../i18n";
-import SectionHeading from "../ui/SectionHeading";
 import ProjectVisual from "../ui/ProjectVisual";
 import "./ProjectDeck.css";
 
-// Mazo de proyectos: tarjetas apiladas una detrás de otra.
-// - Arrastra la tarjeta de arriba (mouse o dedo) para mandarla al fondo.
-// - Botones y flechas del teclado para avanzar/retroceder.
-// - Rota sola cada 4.5 s; se pausa al pasar el mouse, al enfocar o fuera de pantalla.
-// - Con "reducir movimiento": sin rotación automática ni vuelos, solo cambio de orden.
+// Proyectos como mazo de tarjetas apiladas, con navegación tipo "historias":
+// - Cada proyecto tiene un segmento abajo que se llena mientras está al frente;
+//   al completarse, el mazo rota solo. Tocar un segmento lleva a ese proyecto.
+// - La tarjeta de arriba se arrastra hacia un lado para pasar a la siguiente
+//   y se inclina en 3D con el mouse. También hay flechas y teclado (← →).
+// - Pausa al pasar el mouse, al enfocar, al arrastrar o fuera de pantalla.
+// - Con "reducir movimiento": sin rotación automática ni vuelos.
 
-const AUTO_MS = 4500;
-const THROW_PX = 110; // distancia de arrastre para lanzar la tarjeta
+const AUTO_S = 6;
+const THROW_PX = 110;
+const ACCENTS = { radar: "#22c3ff", space: "#a48bff", legal: "#ff9d4d" };
 
-// Posición de cada capa del mazo (0 = arriba)
 const layer = (depth) => ({
-  x: depth * 40,
-  y: depth * -26,
-  rotation: depth * 6,
+  x: depth * 34,
+  y: depth * -22,
+  rotation: depth * 5,
   scale: 1 - depth * 0.06,
-  opacity: depth > 3 ? 0 : 1 - depth * 0.12,
+  opacity: depth > 3 ? 0 : 1 - depth * 0.15,
   zIndex: 10 - depth,
 });
 
-export default function ProjectDeck({ embedded = false, focus = null }) {
+export default function ProjectDeck({ focus = null }) {
   const { t } = useI18n();
-  const { projects, projectsUi, sectionTitles } = t;
+  const { projects, projectsUi } = t;
   const [order, setOrder] = useState(() => projects.map((_, i) => i));
   const cardRefs = useRef([]);
+  const fillRefs = useRef([]);
   const deckRef = useRef(null);
   const busy = useRef(false);
-  const paused = useRef(false);
-  const reduce = useRef(false);
+  const pauses = useRef(new Set());
+  const timer = useRef(null);
+  const reduce = useRef(typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  useEffect(() => {
-    const base = projects.map((_, i) => i);
-    // si el grafo pide un proyecto concreto, ponerlo arriba del mazo
-    if (focus != null && focus < base.length) setOrder([...base.slice(focus), ...base.slice(0, focus)]);
-    else setOrder(base);
-  }, [projects, focus]);
-
-  useEffect(() => {
-    reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rotateTo = useCallback((index) => {
+    setOrder((o) => {
+      const base = o.slice().sort((a, b) => a - b);
+      const k = base.indexOf(index);
+      return [...base.slice(k), ...base.slice(0, k)];
+    });
   }, []);
 
-  // Coloca cada tarjeta según su profundidad en el mazo
+  useEffect(() => {
+    if (focus != null && focus < projects.length) rotateTo(focus);
+    else setOrder(projects.map((_, i) => i));
+  }, [projects, focus, rotateTo]);
+
+  // Posición de cada tarjeta según su lugar en el mazo
   useLayoutEffect(() => {
     order.forEach((projectIndex, depth) => {
       const el = cardRefs.current[projectIndex];
       if (!el) return;
-      const target = layer(depth);
-      if (reduce.current) gsap.set(el, target);
-      else gsap.to(el, { ...target, duration: 0.6, ease: "expo.out", overwrite: "auto" });
+      if (reduce.current) gsap.set(el, layer(depth));
+      else gsap.to(el, { ...layer(depth), rotationX: 0, rotationY: 0, duration: 0.6, ease: "expo.out", overwrite: "auto" });
     });
   }, [order]);
 
-  // Lleva la tarjeta de arriba al fondo, con un pequeño vuelo hacia `dir`
-  const next = useCallback((dir = 1) => {
+  // Vuelo de la tarjeta superior y cambio de orden
+  const go = useCallback((targetIndex, dir = 1) => {
     if (busy.current) return;
     const topIndex = order[0];
+    if (targetIndex === topIndex) return;
     const el = cardRefs.current[topIndex];
-    if (!el || reduce.current) {
-      setOrder((o) => [...o.slice(1), o[0]]);
-      return;
-    }
+    if (!el || reduce.current) { rotateTo(targetIndex); return; }
     busy.current = true;
     gsap.to(el, {
-      x: dir * 420,
-      y: 40,
-      rotation: dir * 18,
-      opacity: 0,
-      duration: 0.35,
-      ease: "power2.in",
-      onComplete: () => {
-        gsap.set(el, { zIndex: 0 });
-        setOrder((o) => [...o.slice(1), o[0]]);
-        busy.current = false;
-      },
+      x: dir * 380, y: 30, rotation: dir * 16, opacity: 0, duration: 0.32, ease: "power2.in",
+      onComplete: () => { gsap.set(el, { zIndex: 0 }); rotateTo(targetIndex); busy.current = false; },
     });
-  }, [order]);
+  }, [order, rotateTo]);
 
-  const prev = useCallback(() => {
-    if (busy.current) return;
-    setOrder((o) => [o[o.length - 1], ...o.slice(0, -1)]);
+  const next = useCallback((dir = 1) => {
+    const n = projects.length;
+    go((order[0] + (dir > 0 ? 1 : n - 1)) % n, dir);
+  }, [go, order, projects.length]);
+
+  // Barra de progreso del proyecto activo (avanza sola)
+  useEffect(() => {
+    fillRefs.current.forEach((f) => f && gsap.set(f, { scaleX: 0 }));
+    const fill = fillRefs.current[order[0]];
+    if (!fill) return undefined;
+    if (reduce.current) { gsap.set(fill, { scaleX: 1 }); return undefined; }
+    timer.current = gsap.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: AUTO_S, ease: "none", onComplete: () => next(1) });
+    if (pauses.current.size) timer.current.pause();
+    return () => timer.current?.kill();
+  }, [order, next]);
+
+  const pause = (why) => { pauses.current.add(why); timer.current?.pause(); };
+  const resume = (why) => { pauses.current.delete(why); if (!pauses.current.size) timer.current?.resume(); };
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? resume("view") : pause("view")), { threshold: 0.3 });
+    if (deckRef.current) io.observe(deckRef.current);
+    return () => io.disconnect();
   }, []);
 
-  // Rotación automática (solo visible en pantalla y sin interacción)
-  useEffect(() => {
-    if (reduce.current) return undefined;
-    let visible = false;
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 });
-    if (deckRef.current) io.observe(deckRef.current);
-    const id = setInterval(() => {
-      if (visible && !paused.current && !document.hidden) next(1);
-    }, AUTO_MS);
-    return () => { clearInterval(id); io.disconnect(); };
-  }, [next]);
-
-  // Arrastre de la tarjeta superior
+  // Arrastre de la tarjeta superior + inclinación 3D con el mouse
   const drag = useRef(null);
-  const onPointerDown = (e, projectIndex) => {
-    if (projectIndex !== order[0] || busy.current) return;
-    const el = cardRefs.current[projectIndex];
-    drag.current = { startX: e.clientX, startY: e.clientY, el, moved: false };
-    el.setPointerCapture(e.pointerId);
-    paused.current = true;
+  const onPointerDown = (e, i) => {
+    if (i !== order[0] || busy.current) return;
+    drag.current = { x: e.clientX, y: e.clientY, el: cardRefs.current[i] };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    pause("drag");
   };
-  const onPointerMove = (e) => {
+  const onPointerMove = (e, i) => {
     const d = drag.current;
-    if (!d) return;
-    const dx = e.clientX - d.startX;
-    const dy = e.clientY - d.startY;
-    if (Math.abs(dx) > 4) d.moved = true;
-    gsap.set(d.el, { x: dx, y: dy * 0.3, rotation: dx * 0.06 });
+    if (d) {
+      const dx = e.clientX - d.x;
+      gsap.set(d.el, { x: dx, y: (e.clientY - d.y) * 0.3, rotation: dx * 0.06 });
+      return;
+    }
+    if (i !== order[0] || reduce.current || e.pointerType !== "mouse") return;
+    const el = cardRefs.current[i];
+    const r = el.getBoundingClientRect();
+    gsap.to(el, {
+      rotationY: ((e.clientX - r.left) / r.width - 0.5) * 10,
+      rotationX: -((e.clientY - r.top) / r.height - 0.5) * 8,
+      transformPerspective: 900, duration: 0.4, ease: "power2.out",
+    });
   };
   const onPointerUp = (e) => {
     const d = drag.current;
     if (!d) return;
     drag.current = null;
-    paused.current = false;
-    const dx = e.clientX - d.startX;
+    resume("drag");
+    const dx = e.clientX - d.x;
     if (Math.abs(dx) > THROW_PX) next(Math.sign(dx));
     else gsap.to(d.el, { ...layer(0), duration: 0.5, ease: "elastic.out(1, 0.6)" });
   };
-
-  // Inclinación 3D que sigue al mouse sobre la tarjeta superior
-  const onTilt = (e, projectIndex) => {
-    if (drag.current || projectIndex !== order[0] || reduce.current) return;
-    const el = cardRefs.current[projectIndex];
-    const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    gsap.to(el, { rotationY: px * 12, rotationX: -py * 10, duration: 0.4, ease: "power2.out" });
-  };
-  const onTiltLeave = (projectIndex) => {
-    const el = cardRefs.current[projectIndex];
-    if (el) gsap.to(el, { rotationY: 0, rotationX: 0, duration: 0.5, ease: "power2.out" });
+  const onLeave = (i) => {
+    const el = cardRefs.current[i];
+    if (el && !drag.current) gsap.to(el, { rotationX: 0, rotationY: 0, duration: 0.5, ease: "power2.out" });
   };
 
   const onKeyDown = (e) => {
     if (e.key === "ArrowRight") { e.preventDefault(); next(1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); next(-1); }
   };
 
-  const current = projects[order[0]];
-
   return (
-    <section id={embedded ? undefined : "proyectos"} className="section deck-section">
-      {!embedded && <SectionHeading index="01" title={sectionTitles.projects} />}
-
-      <div className="deck-layout">
-        <div
-          className="deck"
-          ref={deckRef}
-          role="region"
-          aria-roledescription="carrusel"
-          aria-label={sectionTitles.projects}
-          tabIndex={0}
-          onKeyDown={onKeyDown}
-          onMouseEnter={() => { paused.current = true; }}
-          onMouseLeave={() => { paused.current = false; }}
-          onFocus={() => { paused.current = true; }}
-          onBlur={() => { paused.current = false; }}
-        >
-          {projects.map((project, i) => {
-            const isTop = order[0] === i;
-            return (
-              <article
-                key={project.id}
-                ref={(el) => { cardRefs.current[i] = el; }}
-                className={`deck__card${isTop ? " deck__card--top" : ""}`}
-                aria-hidden={!isTop}
-                onPointerDown={(e) => onPointerDown(e, i)}
-                onPointerMove={(e) => { onPointerMove(e); onTilt(e, i); }}
-                onPointerUp={onPointerUp}
-                onPointerCancel={onPointerUp}
-                onMouseLeave={() => onTiltLeave(i)}
-              >
-                <div className={`deck__visual project-card__visual--${project.visual}`}>
-                  {project.image ? <img src={project.image} alt="" draggable="false" /> : <ProjectVisual type={project.visual} />}
+    <section className="section deck-section">
+      <div
+        className="deck"
+        ref={deckRef}
+        role="region"
+        aria-roledescription="carrusel"
+        aria-label={t.sectionTitles.projects}
+        tabIndex={0}
+        onKeyDown={onKeyDown}
+        onMouseEnter={() => pause("hover")}
+        onMouseLeave={() => resume("hover")}
+        onFocus={() => pause("focus")}
+        onBlur={() => resume("focus")}
+      >
+        {projects.map((p, i) => {
+          const isTop = order[0] === i;
+          const accent = ACCENTS[p.visual] || "#22c3ff";
+          const link = p.link || p.github;
+          return (
+            <article
+              key={p.id}
+              ref={(el) => { cardRefs.current[i] = el; }}
+              className={`deck__card${isTop ? " deck__card--top" : ""}`}
+              style={{ "--accent": accent }}
+              aria-hidden={!isTop}
+              onPointerDown={(e) => onPointerDown(e, i)}
+              onPointerMove={(e) => onPointerMove(e, i)}
+              onPointerUp={onPointerUp}
+              onPointerCancel={onPointerUp}
+              onMouseLeave={() => onLeave(i)}
+            >
+              <div className={`deck__visual project-card__visual--${p.visual}`}>
+                {p.image ? <img src={p.image} alt="" draggable="false" /> : <ProjectVisual type={p.visual} />}
+                <span className="deck__index">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <div className="deck__body">
+                <span className="deck__period">{p.period}</span>
+                <h3>{p.title}</h3>
+                <p className="deck__desc">{p.description}</p>
+                <ul className="deck__chips">
+                  {p.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+                <div className="deck__foot">
+                  {link ? (
+                    <a href={link} target="_blank" rel="noreferrer" className="deck__link" tabIndex={isTop ? 0 : -1}>
+                      {projectsUi.exploreLabel}
+                    </a>
+                  ) : (
+                    <span className="deck__private">{projectsUi.githubDisabledLabel}</span>
+                  )}
                 </div>
-                <div className="deck__body">
-                  <span className="deck__period">{project.period}</span>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary || project.description}</p>
-                  <p className="deck__tags">{project.tags.join(" / ")}</p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        <div className="deck__side">
-          <p className="deck__count" aria-live="polite">
-            <span>{String(order[0] + 1).padStart(2, "0")}</span> / {String(projects.length).padStart(2, "0")}
-            <span className="sr-only"> — {current?.title}</span>
-          </p>
-          <p className="deck__hint">{projectsUi.deckHint}</p>
-          <div className="deck__controls">
-            <button type="button" className="deck__btn" onClick={prev} aria-label={projectsUi.prevLabel}>←</button>
-            <button type="button" className="deck__btn" onClick={() => next(1)} aria-label={projectsUi.nextLabel}>→</button>
-          </div>
-          <Link to="/proyectos" className="featured__all" onClick={() => window.scrollTo({ top: 0 })}>
-            {projectsUi.seeAllLabel}
-          </Link>
-        </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
+
+      <div className="deck__nav">
+        <button type="button" className="deck__btn" onClick={() => next(-1)} aria-label={projectsUi.prevLabel}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <ol className="deck__stories">
+          {projects.map((p, i) => (
+            <li key={p.id}>
+              <button
+                type="button"
+                className={`deck__story${order[0] === i ? " deck__story--on" : ""}`}
+                style={{ "--accent": ACCENTS[p.visual] || "#22c3ff" }}
+                aria-current={order[0] === i}
+                onClick={() => go(i, i > order[0] ? 1 : -1)}
+              >
+                <span className="deck__bar"><span ref={(el) => { fillRefs.current[i] = el; }} /></span>
+                <span className="deck__story-title">{p.title.split(" — ")[0]}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <button type="button" className="deck__btn" onClick={() => next(1)} aria-label={projectsUi.nextLabel}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      </div>
+      <p className="deck__hint">{projectsUi.deckHint}</p>
     </section>
   );
 }

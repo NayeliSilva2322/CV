@@ -278,10 +278,6 @@
     grid-template-columns: 1fr !important;
   }
 
-  .deck {
-    height: 420px;
-  }
-
   .deck__card {
     width: calc(100% - 110px);
   }

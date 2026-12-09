@@ -10,7 +10,7 @@ import "./SkillSphere.css";
 // - Con "reducir movimiento" la esfera queda quieta (se puede seguir arrastrando).
 // - La lista del panel es el contenido accesible; la esfera es decorativa.
 
-const TONES = ["#22c3ff", "#ff7a29", "#7fdcff", "#ffb27a", "#8be0c0", "#c3b6ff"];
+const TONES = ["#22c3ff", "#ff7a29", "#8be0c0", "#c3b6ff", "#ffd166", "#ff8fb1"];
 
 export default function SkillSphere({ embedded = false, focus = null }) {
   const { t } = useI18n();
@@ -151,12 +151,14 @@ export default function SkillSphere({ embedded = false, focus = null }) {
                 style={{ "--tone": TONES[i % TONES.length] }}
                 onClick={() => setActive(i)}
               >
+                <span className="sphere__swatch" aria-hidden="true" />
                 {g.category}
               </button>
             ))}
           </div>
 
-          <div className="sphere__detail" role="tabpanel" key={active}>
+          <div className="sphere__detail" role="tabpanel" key={active} style={{ "--tone": TONES[active % TONES.length] }}>
+            <p className="sphere__title" style={{ "--tone": TONES[active % TONES.length] }}>{group.category}</p>
             <p className="sphere__note">{group.note}</p>
             <ul className="sphere__core" aria-label={t.skillsUi.coreLabel}>
               {group.core.map((item) => <li key={item}>{item}</li>)}

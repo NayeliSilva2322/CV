@@ -15,6 +15,7 @@ export const en = {
     { id: "experiencia", label: "Experience" },
     { id: "skills", label: "Skills" },
     { id: "investigacion", label: "Research" },
+    { id: "voluntariado", label: "Volunteering" },
     { id: "sobre-mi", label: "About me" },
     { id: "contacto", label: "Contact & CV" },
   ],
@@ -64,7 +65,7 @@ export const en = {
   },
 
   hero: {
-    lead: "I build AI systems end to end — from data ingestion and modeling to LLM agents, RAG, and Computer Vision in production. Today, applying generative AI to the textile supply chain at WTS.",
+    lead: "I build AI systems end to end — from data ingestion and modeling to LLM agents, RAG, GraphRAG, and Computer Vision in production. Today, applying generative AI to the textile supply chain at WTS.",
     highlights: [
       { value: "CVPR 2026", label: "PiuraNet poster at LatinX in AI" },
       { value: "−98%", label: "validation time with agents + RAG" },
@@ -73,8 +74,8 @@ export const en = {
     status: "Now: AI Analytics Engineer at WTS · Lima",
     ctaMore: "Learn more",
     ctaCv: "Download CV",
-    tags: ["LatinX in AI @ CVPR 2026", "AI agents + RAG", "Computer Vision"],
-    ticker: ["AI agents", "RAG", "LangGraph", "Computer Vision", "Deep Learning", "Azure Data Factory", "MLOps", "Nowcasting", "AI for the textile industry"],
+    tags: ["Research", "AI agents · RAG · GraphRAG", "Computer Vision"],
+    ticker: ["AI agents", "RAG", "GraphRAG", "LangGraph", "Computer Vision", "Deep Learning", "Azure Data Factory", "MLOps", "Nowcasting", "AI for the textile industry"],
     ctaProjects: "View projects",
     ctaContact: "Get in touch",
   },
@@ -151,7 +152,7 @@ export const en = {
     {
       category: "Generative AI & agents",
       note: "Multimodal agents at WTS; LangGraph + RAG at UDEP",
-      core: ["LLMs", "Agentic AI", "RAG", "LangGraph"],
+      core: ["LLMs", "Agentic AI", "RAG", "GraphRAG", "LangGraph"],
       items: ["Tool Calling", "Prompt Engineering", "Embeddings & semantic search", "Fine-tuning / LoRA", "NLP", "OpenAI API", "Gemini"],
     },
     {
@@ -242,7 +243,7 @@ export const en = {
     backLabel: "Back to home",
   },
   projectsUi: {
-    deckHint: "Drag the top card to the side, use the arrows, or wait: the deck rotates on its own.",
+    deckHint: "Drag the card, use the arrows, or tap a project. The deck advances on its own.",
     prevLabel: "Previous project",
     nextLabel: "Next project",
     seeAllLabel: "See all projects in detail",
@@ -260,6 +261,31 @@ export const en = {
     backLabel: "Back to overview",
   },
 
+  volunteering: [
+    {
+      org: "My Agents LATAM",
+      role: "Digital Communications Lead",
+      period: "Dec. 2026 – Present",
+      area: "Science and technology",
+      text: "I lead digital communications for My Agents LATAM, a Latin American community focused on AI agents: social media, digital content, and organizing .NET Conf 2026 Lima, including post-event communications for attendees.",
+    },
+    {
+      org: "Aspire Institute",
+      role: "Aspire Leader — Cohort 2",
+      period: "Mar. 2025 – May 2025",
+      area: "Education",
+      text: "Selected for the Aspire Leaders Program, a nonprofit initiative that grew out of Harvard University. Built a Deep Learning solution for a socioeconomic challenge and completed leadership training built on Harvard Business School resources. One of 5,463 finalists out of 26,441 participants.",
+    },
+    {
+      org: "Lalaquiz Social Project",
+      role: "Volunteer",
+      period: "2023",
+      area: "Education",
+      text: "Supported fundraising initiatives to build a school greenhouse in a rural community in Lalaquiz, Piura.",
+    },
+  ],
+
+  volunteeringUi: { title: "Volunteering" },
   researchUi: { flipHint: "Tap a card to flip it and see where and when." },
 
   research: [
@@ -305,13 +331,6 @@ export const en = {
       place: "Ecuador",
       date: "2023",
       type: "Fellowship",
-    },
-    {
-      title: "Digital Communications Lead — community behind .NET Conf 2026 Lima",
-      venue: "My Agents LATAM",
-      place: "Peru",
-      date: "2026",
-      type: "Community",
     },
     {
       title: "IEEE Member",

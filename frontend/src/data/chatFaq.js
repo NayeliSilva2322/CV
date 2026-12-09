@@ -108,9 +108,9 @@ export const chatFaq = {
       },
       skills_ia: {
         q: "IA generativa y agentes",
-        a: "LLMs, Agentic AI, RAG, Tool Calling, Prompt Engineering, embeddings y búsqueda semántica, fine-tuning con LoRA, NLP, OpenAI API, Gemini y orquestación con LangGraph. Despliega con FastAPI, Flask y Docker.",
+        a: "LLMs, Agentic AI, RAG, GraphRAG, Tool Calling, Prompt Engineering, embeddings y búsqueda semántica, fine-tuning con LoRA, NLP, OpenAI API, Gemini y orquestación con LangGraph. Despliega con FastAPI, Flask y Docker.",
         next: ["skills_cv", "exp_udep", "proyectos"],
-        keywords: ["llm", "agente", "agentes", "rag", "langgraph", "genai", "generativa", "prompt"],
+        keywords: ["llm", "agente", "agentes", "rag", "graphrag", "grafo", "langgraph", "genai", "generativa", "prompt"],
       },
       skills_cv: {
         q: "Machine Learning y Computer Vision",
@@ -131,10 +131,10 @@ export const chatFaq = {
         keywords: ["educacion", "formacion", "estudios", "universidad", "udep", "bachiller", "certificacion", "titulo"],
       },
       comunidad: {
-        q: "¿Participa en comunidades?",
-        a: "Sí. Es Digital Communications Lead en My Agents LATAM, la comunidad que organizó .NET Conf 2026 Lima, donde busca democratizar y difundir la IA y los agentes de IA. También es miembro de IEEE.",
+        q: "¿Hace voluntariado?",
+        a: "Sí:\n• Digital Communications Lead en My Agents LATAM (desde dic. 2026): comunidad latinoamericana de agentes de IA; organizó .NET Conf 2026 Lima.\n• Aspire Leader, Cohorte 2 — Aspire Institute (2025): solución con Deep Learning para un reto socioeconómico; una de 5,463 finalistas entre 26,441.\n• Voluntaria en el Proyecto Social Lalaquiz (2023): recaudación de fondos para un invernadero escolar rural en Piura.\nTambién es miembro de IEEE.",
         next: ["contacto", "investigacion", "quien"],
-        keywords: ["comunidad", "voluntariado", "my agents", "ieee", "net conf", "dotnet"],
+        keywords: ["comunidad", "voluntariado", "voluntaria", "my agents", "aspire", "lalaquiz", "ieee", "net conf", "dotnet"],
       },
       disponibilidad: {
         q: "¿Está abierta a colaboraciones?",
@@ -249,9 +249,9 @@ export const chatFaq = {
       },
       skills_ia: {
         q: "Generative AI & agents",
-        a: "LLMs, Agentic AI, RAG, Tool Calling, Prompt Engineering, embeddings and semantic search, LoRA fine-tuning, NLP, OpenAI API, Gemini, and orchestration with LangGraph. She deploys with FastAPI, Flask, and Docker.",
+        a: "LLMs, Agentic AI, RAG, GraphRAG, Tool Calling, Prompt Engineering, embeddings and semantic search, LoRA fine-tuning, NLP, OpenAI API, Gemini, and orchestration with LangGraph. She deploys with FastAPI, Flask, and Docker.",
         next: ["skills_cv", "exp_udep", "proyectos"],
-        keywords: ["llm", "agent", "agents", "rag", "langgraph", "genai", "generative", "prompt"],
+        keywords: ["llm", "agent", "agents", "rag", "graphrag", "graph", "langgraph", "genai", "generative", "prompt"],
       },
       skills_cv: {
         q: "Machine Learning & Computer Vision",
@@ -272,10 +272,10 @@ export const chatFaq = {
         keywords: ["education", "degree", "university", "udep", "studies", "certification"],
       },
       comunidad: {
-        q: "Is she part of any communities?",
-        a: "Yes. She is Digital Communications Lead at My Agents LATAM, the community behind .NET Conf 2026 Lima, where she works to democratize and spread AI and AI agents. She is also an IEEE member.",
+        q: "Does she volunteer?",
+        a: "Yes:\n• Digital Communications Lead at My Agents LATAM (since Dec. 2026): a Latin American AI-agents community; organized .NET Conf 2026 Lima.\n• Aspire Leader, Cohort 2 — Aspire Institute (2025): Deep Learning solution for a socioeconomic challenge; one of 5,463 finalists out of 26,441.\n• Volunteer at the Lalaquiz Social Project (2023): fundraising for a rural school greenhouse in Piura.\nShe is also an IEEE member.",
         next: ["contacto", "investigacion", "quien"],
-        keywords: ["community", "volunteer", "volunteering", "my agents", "ieee", "net conf", "dotnet"],
+        keywords: ["community", "volunteer", "volunteering", "my agents", "aspire", "lalaquiz", "ieee", "net conf", "dotnet"],
       },
       disponibilidad: {
         q: "Is she open to collaborations?",

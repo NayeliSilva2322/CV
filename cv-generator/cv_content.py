@@ -31,7 +31,7 @@ CONTENT = {
             "education": "Educación",
             "recognition": "Reconocimientos e investigación",
             "certifications": "Certificaciones",
-            "community": "Comunidad y voluntariado",
+            "community": "Voluntariado y comunidad",
             "skills": "Habilidades",
         },
         "summary": (
@@ -137,7 +137,6 @@ CONTENT = {
             "<b>Proyecto financiado</b> — Concurso de Tesis de Pregrado, CONCYTEC (2025).",
             "<b>Summit of AI in LatAm – Sala'26</b> (Ecuador, 2026): sesión de póster académico.",
             "<b>PhawAI</b> — Connecting Peruvian Researchers in AI (2025) y <b>TaReCDa Regional Workshop</b> (Ecuador, 2023): becaria con travel grant.",
-            "<b>Aspire Leaders Program</b> (2025): solución de IA para una problemática socioeconómica regional.",
         ],
         "certifications": [
             "Oracle Cloud Infrastructure AI Foundations Associate (Jun. 2026)",
@@ -145,11 +144,13 @@ CONTENT = {
             "Data Science — ONE Tech Foundation, Oracle Next Education & Alura Latam (Ene. 2025 – Mar. 2026)",
         ],
         "community": [
-            "<b>My Agents LATAM</b> — Digital Communications Lead; comunidad organizadora de .NET Conf 2026 Lima.",
+            "<b>My Agents LATAM</b> — Digital Communications Lead (Dic. 2026 – Actualidad): comunicaciones digitales de una comunidad latinoamericana de agentes de IA; organización de .NET Conf 2026 Lima.",
+            "<b>Aspire Institute</b> — Aspire Leader, Cohorte 2 (Mar. – May. 2025): solución con Deep Learning para un reto socioeconómico y formación en liderazgo; una de 5,463 finalistas entre 26,441 participantes.",
+            "<b>Proyecto Social Lalaquiz</b> — Voluntaria (2023): recaudación de fondos para un invernadero escolar en una comunidad rural de Piura.",
             "Miembro de <b>IEEE</b>.",
         ],
         "skills": [
-            ("IA generativa y agentes", "LLMs, Agentic AI, LangGraph, RAG, Tool Calling, Prompt Engineering, Embeddings, Semantic Search, Fine-tuning (LoRA), NLP, OpenAI API, Gemini"),
+            ("IA generativa y agentes", "LLMs, Agentic AI, LangGraph, RAG, GraphRAG, Tool Calling, Prompt Engineering, Embeddings, Semantic Search, Fine-tuning (LoRA), NLP, OpenAI API, Gemini"),
             ("ML y Computer Vision", "PyTorch, TensorFlow, Scikit-learn, Hugging Face Transformers, OpenCV, series temporales, detección de anomalías"),
             ("Ingeniería y APIs", "Python, SQL, JavaScript, C++, FastAPI, Flask, REST APIs, Microservices, Docker, Git/GitHub"),
             ("Datos y cloud", "PostgreSQL, pgvector, SQL Server, MySQL, Pandas, NumPy, Dask, Airflow, Microsoft Azure (Azure Data Factory), OCI, AWS, HPC (Slurm), CUDA/GPU"),
@@ -172,7 +173,7 @@ CONTENT = {
             "education": "Education",
             "recognition": "Research & recognition",
             "certifications": "Certifications",
-            "community": "Community & volunteering",
+            "community": "Volunteering & community",
             "skills": "Skills",
         },
         "summary": (
@@ -278,7 +279,6 @@ CONTENT = {
             "<b>Funded research project</b> — CONCYTEC Undergraduate Thesis Competition (2025).",
             "<b>Summit of AI in LatAm – Sala'26</b> (Ecuador, 2026): academic poster session.",
             "<b>PhawAI</b> — Connecting Peruvian Researchers in AI (2025) and <b>TaReCDa Regional Workshop</b> (Ecuador, 2023): fellow with travel grant.",
-            "<b>Aspire Leaders Program</b> (2025): AI solution for a regional socioeconomic issue.",
         ],
         "certifications": [
             "Oracle Cloud Infrastructure AI Foundations Associate (Jun. 2026)",
@@ -286,11 +286,13 @@ CONTENT = {
             "Data Science — ONE Tech Foundation, Oracle Next Education & Alura Latam (Jan. 2025 – Mar. 2026)",
         ],
         "community": [
-            "<b>My Agents LATAM</b> — Digital Communications Lead; community behind .NET Conf 2026 Lima.",
+            "<b>My Agents LATAM</b> — Digital Communications Lead (Dec. 2026 – Present): digital communications for a Latin American AI-agents community; organized .NET Conf 2026 Lima.",
+            "<b>Aspire Institute</b> — Aspire Leader, Cohort 2 (Mar. – May 2025): Deep Learning solution for a socioeconomic challenge and leadership training; one of 5,463 finalists out of 26,441 participants.",
+            "<b>Lalaquiz Social Project</b> — Volunteer (2023): fundraising for a school greenhouse in a rural community in Piura.",
             "<b>IEEE</b> member.",
         ],
         "skills": [
-            ("Generative AI & agents", "LLMs, Agentic AI, LangGraph, RAG, Tool Calling, Prompt Engineering, Embeddings, Semantic Search, Fine-tuning (LoRA), NLP, OpenAI API, Gemini"),
+            ("Generative AI & agents", "LLMs, Agentic AI, LangGraph, RAG, GraphRAG, Tool Calling, Prompt Engineering, Embeddings, Semantic Search, Fine-tuning (LoRA), NLP, OpenAI API, Gemini"),
             ("ML & Computer Vision", "PyTorch, TensorFlow, Scikit-learn, Hugging Face Transformers, OpenCV, time series, anomaly detection"),
             ("Engineering & APIs", "Python, SQL, JavaScript, C++, FastAPI, Flask, REST APIs, Microservices, Docker, Git/GitHub"),
             ("Data & cloud", "PostgreSQL, pgvector, SQL Server, MySQL, Pandas, NumPy, Dask, Airflow, Microsoft Azure (Azure Data Factory), OCI, AWS, HPC (Slurm), CUDA/GPU"),

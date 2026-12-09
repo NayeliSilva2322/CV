@@ -6,6 +6,7 @@ import Experience from "../sections/Experience";
 import SkillSphere from "../sections/SkillSphere";
 import Research from "../sections/Research";
 import About from "../sections/About";
+import Volunteering from "../sections/Volunteering";
 import ContactCV from "../sections/ContactCV";
 import { HUB_IDS, announceHub } from "./graphNav";
 import "./GraphExplorer.css";
@@ -30,6 +31,7 @@ const PANELS = {
   experiencia: Experience,
   skills: SkillSphere,
   investigacion: Research,
+  voluntariado: Volunteering,
   "sobre-mi": About,
   contacto: ContactCV,
 };
@@ -53,6 +55,7 @@ export default function GraphExplorer({ active = true, onBack }) {
       experiencia: t.sectionTitles.experience,
       skills: "Skills",
       investigacion: t.nav.find((n) => n.id === "investigacion")?.label,
+      voluntariado: t.nav.find((n) => n.id === "voluntariado")?.label,
       "sobre-mi": t.nav.find((n) => n.id === "sobre-mi")?.label,
       contacto: t.nav.find((n) => n.id === "contacto")?.label,
     };
@@ -61,6 +64,7 @@ export default function GraphExplorer({ active = true, onBack }) {
       experiencia: t.experience.map((j) => j.role.split(" — ")[0]),
       skills: t.skillGroups.map((g) => g.category),
       investigacion: t.research.slice(0, 5).map((r) => r.venue.split(" — ")[0]),
+      voluntariado: t.volunteering.map((v) => v.org),
       "sobre-mi": t.profile.education.map((e) => e.school.split(" (")[0]),
       contacto: ["Email", "LinkedIn", "GitHub"],
     };
