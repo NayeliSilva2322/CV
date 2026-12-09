@@ -96,6 +96,13 @@ CONTENT = {
                 ],
             },
             {
+                "title": "Agente de soporte técnico multimodal (GitHub: customer-support-ai-agent)",
+                "date": "",
+                "bullets": [
+                    "Pipeline de triaje, diagnóstico, plan y respuesta con Gemini sobre texto e imagen; RAG de conocimiento, memoria a largo plazo, FastAPI, Streamlit, SQLite, Langfuse y Docker Compose.",
+                ],
+            },
+            {
                 "title": "BioSpace — NASA Space Apps Challenge",
                 "date": "Oct. 2025",
                 "bullets": [
@@ -139,9 +146,10 @@ CONTENT = {
             "<b>PhawAI</b> — Connecting Peruvian Researchers in AI (2025) y <b>TaReCDa Regional Workshop</b> (Ecuador, 2023): becaria con travel grant.",
         ],
         "certifications": [
-            "Oracle Cloud Infrastructure AI Foundations Associate (Jun. 2026)",
+            "AI Agent Orchestration and Scaling — Edureka; AI Agents with Model Context Protocol & TypeScript — Vanderbilt University; Fundamentals of Building AI Agents — IBM (Coursera, Sept. – Oct. 2026)",
+            "Oracle Cloud Infrastructure Certified Foundations Associate (Jun. 2026)",
+            "Formación SQL con MySQL Server de Oracle y Programa ONE Tech Foundation G9 — Data Science, Alura Latam (2026)",
             "Introduction to Deep Learning — NVIDIA Deep Learning Institute (Feb. 2025)",
-            "Data Science — ONE Tech Foundation, Oracle Next Education & Alura Latam (Ene. 2025 – Mar. 2026)",
         ],
         "community": [
             "<b>My Agents LATAM</b> — Digital Communications Lead (Dic. 2026 – Actualidad): comunicaciones digitales de una comunidad latinoamericana de agentes de IA; organización de .NET Conf 2026 Lima.",
@@ -238,6 +246,13 @@ CONTENT = {
                 ],
             },
             {
+                "title": "Multimodal technical-support agent (GitHub: customer-support-ai-agent)",
+                "date": "",
+                "bullets": [
+                    "Triage, diagnosis, plan, and Gemini answer pipeline over text and images; knowledge RAG, long-term memory, FastAPI, Streamlit, SQLite, Langfuse, and Docker Compose.",
+                ],
+            },
+            {
                 "title": "BioSpace — NASA Space Apps Challenge",
                 "date": "Oct. 2025",
                 "bullets": [
@@ -281,9 +296,10 @@ CONTENT = {
             "<b>PhawAI</b> — Connecting Peruvian Researchers in AI (2025) and <b>TaReCDa Regional Workshop</b> (Ecuador, 2023): fellow with travel grant.",
         ],
         "certifications": [
-            "Oracle Cloud Infrastructure AI Foundations Associate (Jun. 2026)",
+            "AI Agent Orchestration and Scaling — Edureka; AI Agents with Model Context Protocol & TypeScript — Vanderbilt University; Fundamentals of Building AI Agents — IBM (Coursera, Sept. – Oct. 2026)",
+            "Oracle Cloud Infrastructure Certified Foundations Associate (Jun. 2026)",
+            "SQL with Oracle MySQL Server and ONE Tech Foundation G9 Program — Data Science, Alura Latam (2026)",
             "Introduction to Deep Learning — NVIDIA Deep Learning Institute (Feb. 2025)",
-            "Data Science — ONE Tech Foundation, Oracle Next Education & Alura Latam (Jan. 2025 – Mar. 2026)",
         ],
         "community": [
             "<b>My Agents LATAM</b> — Digital Communications Lead (Dec. 2026 – Present): digital communications for a Latin American AI-agents community; organized .NET Conf 2026 Lima.",

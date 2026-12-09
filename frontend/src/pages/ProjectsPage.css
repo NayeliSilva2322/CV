@@ -327,3 +327,9 @@
 .media-lightbox__fallback {
   position: relative;
 }
+
+.project-card__visual--agent { background: radial-gradient(circle at 60% 40%, #12302a, #07070a 70%); }
+.project-card__visual--shield { background: radial-gradient(circle at 70% 50%, #10263a, #07070a 70%); }
+.project-card__visual--people { background: radial-gradient(circle at 50% 60%, #142233, #07070a 70%); }
+.project-card__visual--wave { background: radial-gradient(circle at 40% 50%, #0f2a33, #07070a 70%); }
+.project-card__visual--chart { background: radial-gradient(circle at 60% 60%, #2a1c10, #07070a 70%); }

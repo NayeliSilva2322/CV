@@ -115,7 +115,14 @@
 }
 
 .gx__node--root {
-  cursor: default;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gx__node--root:hover .gx__root-ring {
+    stroke: var(--accent-sky);
+    stroke-width: 3;
+  }
 }
 
 .gx__dot {
@@ -156,6 +163,22 @@
 
 .gx__node--leaf.gx__node--lit .gx__dot {
   fill: rgba(34, 195, 255, 0.25);
+}
+
+.gx__edge--related {
+  stroke: var(--accent-orange);
+  stroke-width: 1.6;
+  opacity: 0.95;
+}
+
+.gx__node--related .gx__dot {
+  fill: rgba(255, 122, 41, 0.3);
+  stroke: var(--accent-orange);
+  stroke-width: 2.5;
+}
+
+.gx__node--related .gx__label {
+  fill: var(--accent-orange);
 }
 
 .gx__node--focus .gx__dot {
@@ -311,5 +334,79 @@
 
   .gx__panel-body {
     overflow: visible;
+  }
+}
+
+/* ===== Pantalla completa sin scroll de página (escritorio) ===== */
+@media (min-width: 901px) {
+  .gx {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1.2rem;
+  }
+
+  .gx__intro {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    max-width: none;
+    margin-bottom: 0.8rem;
+    padding-right: 7rem;
+  }
+
+  .gx__back {
+    margin-bottom: 0;
+  }
+
+  .gx__intro h2 {
+    margin-bottom: 0;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  }
+
+  .gx__intro p {
+    flex-basis: 100%;
+    font-size: var(--fs-small);
+  }
+
+  .gx__layout {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .gx__graph {
+    position: relative;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .gx__svg {
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    max-height: none;
+  }
+
+  .gx__hint {
+    margin-top: 0.3rem;
+  }
+
+  .gx__panel {
+    position: relative;
+    top: 0;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+  }
+
+  .gx__panel-body {
+    flex: 1;
+    min-height: 0;
   }
 }

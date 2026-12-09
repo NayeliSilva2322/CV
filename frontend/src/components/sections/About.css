@@ -79,3 +79,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+.about__cred {
+  align-self: flex-start;
+  margin-top: 0.2rem;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--accent-sky);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about__cred:focus-visible {
+  outline: 2px solid var(--accent-sky);
+  outline-offset: 2px;
+}

@@ -12,11 +12,19 @@ import "./SkillSphere.css";
 
 const TONES = ["#22c3ff", "#ff7a29", "#8be0c0", "#c3b6ff", "#ffd166", "#ff8fb1"];
 
-export default function SkillSphere({ embedded = false, focus = null }) {
+export default function SkillSphere({ embedded = false, focus = null, skill = null, related = [], onPickSkill, onClearSkill, onOpen }) {
   const { t } = useI18n();
   const groups = t.skillGroups;
   const [active, setActive] = useState(focus ?? 0);
   useEffect(() => { if (focus != null) setActive(focus); }, [focus]);
+  // Al elegir una herramienta, mostrar su categoría
+  useEffect(() => {
+    if (!skill) return;
+    const gi = groups.findIndex((g) => [...g.core, ...g.items].some((x) => x.toLowerCase() === skill.toLowerCase()));
+    if (gi >= 0) setActive(gi);
+  }, [skill, groups]);
+  const pickRef = useRef(onPickSkill);
+  pickRef.current = onPickSkill;
   const stageRef = useRef(null);
   const tagRefs = useRef([]);
 
@@ -77,8 +85,10 @@ export default function SkillSphere({ embedded = false, focus = null }) {
       raf = visible ? requestAnimationFrame(loop) : 0;
     };
 
+    let downAt = null;
     const onDown = (e) => {
       dragging = true;
+      downAt = { x: e.clientX, y: e.clientY, target: e.target };
       last = { x: e.clientX, y: e.clientY };
       stage.setPointerCapture(e.pointerId);
     };
@@ -93,7 +103,16 @@ export default function SkillSphere({ embedded = false, focus = null }) {
       vx = -dy * 0.004;
       if (reduce) render();
     };
-    const onUp = () => { dragging = false; last = null; };
+    const onUp = (e) => {
+      dragging = false;
+      last = null;
+      // un toque sin arrastre sobre una herramienta la selecciona
+      if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 5) {
+        const tag = downAt.target.closest?.(".sphere__tag");
+        if (tag) pickRef.current?.(tag.dataset.label);
+      }
+      downAt = null;
+    };
 
     stage.addEventListener("pointerdown", onDown);
     stage.addEventListener("pointermove", onMove);
@@ -130,7 +149,8 @@ export default function SkillSphere({ embedded = false, focus = null }) {
             <span
               key={`${tag.label}-${i}`}
               ref={(el) => { tagRefs.current[i] = el; }}
-              className={`sphere__tag${tag.gi === active ? " sphere__tag--on" : ""}${tag.core ? " sphere__tag--core" : ""}`}
+              data-label={tag.label}
+              className={`sphere__tag${tag.gi === active ? " sphere__tag--on" : ""}${tag.core ? " sphere__tag--core" : ""}${skill && tag.label.toLowerCase() === skill.toLowerCase() ? " sphere__tag--picked" : ""}`}
               style={{ "--tone": TONES[tag.gi % TONES.length] }}
             >
               {tag.label}
@@ -140,6 +160,34 @@ export default function SkillSphere({ embedded = false, focus = null }) {
         </div>
 
         <div className="sphere__panel">
+          {onPickSkill && (
+            <div className={`sphere__related${skill ? " sphere__related--on" : ""}`} aria-live="polite">
+              {skill ? (
+                <>
+                  <div className="sphere__related-head">
+                    <p><span>{t.skillsUi.relatedTitle}</span> <strong>{skill}</strong></p>
+                    <button type="button" className="sphere__clear" onClick={onClearSkill}>{t.skillsUi.clearFilter}</button>
+                  </div>
+                  {related.length ? (
+                    <ul className="sphere__links">
+                      {related.map((r) => (
+                        <li key={`${r.hub}-${r.index}`}>
+                          <button type="button" onClick={() => onOpen?.(r.hub, r.index)}>
+                            <span className="sphere__link-hub">{t.nav.find((n) => n.id === r.hub)?.label}</span>
+                            {r.label}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="sphere__none">{t.skillsUi.noRelated}</p>
+                  )}
+                </>
+              ) : (
+                <p className="sphere__none">{t.skillsUi.pickHint}</p>
+              )}
+            </div>
+          )}
           <div className="sphere__cats" role="tablist" aria-label={t.sectionTitles.skills}>
             {groups.map((g, i) => (
               <button
@@ -161,7 +209,18 @@ export default function SkillSphere({ embedded = false, focus = null }) {
             <p className="sphere__title" style={{ "--tone": TONES[active % TONES.length] }}>{group.category}</p>
             <p className="sphere__note">{group.note}</p>
             <ul className="sphere__core" aria-label={t.skillsUi.coreLabel}>
-              {group.core.map((item) => <li key={item}>{item}</li>)}
+              {group.core.map((item) => (
+                <li key={item}>
+                  <button
+                    type="button"
+                    className={`sphere__pick${skill === item ? " sphere__pick--on" : ""}`}
+                    aria-pressed={skill === item}
+                    onClick={() => onPickSkill?.(item)}
+                  >
+                    {item}
+                  </button>
+                </li>
+              ))}
             </ul>
             {group.items.length > 0 && (
               <p className="sphere__more">

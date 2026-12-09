@@ -45,6 +45,11 @@ export default function About({ embedded = false }) {
               <li key={cert.name}>
                 <span className="about__list-title">{cert.name}</span>
                 <span className="about__list-period">{cert.date}</span>
+                {cert.url && (
+                  <a className="about__cred" href={cert.url} target="_blank" rel="noreferrer">
+                    {about.credentialLabel} ↗
+                  </a>
+                )}
               </li>
             ))}
           </ul>

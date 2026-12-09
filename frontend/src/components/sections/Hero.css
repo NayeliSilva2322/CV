@@ -132,7 +132,7 @@
 
 .ov__name {
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 8vw, 7.2rem);
+  font-size: clamp(3rem, min(8vw, 11vh), 7.2rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.035em;
@@ -451,5 +451,14 @@
   .ov__rings span,
   .ov__ticker-track {
     animation: none;
+  }
+}
+
+/* Escritorio: exactamente una pantalla, sin scroll */
+@media (min-width: 961px) {
+  .ov {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
   }
 }

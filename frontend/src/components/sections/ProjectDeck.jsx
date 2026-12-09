@@ -14,7 +14,7 @@ import "./ProjectDeck.css";
 
 const AUTO_S = 6;
 const THROW_PX = 110;
-const ACCENTS = { radar: "#22c3ff", space: "#a48bff", legal: "#ff9d4d" };
+const ACCENTS = { radar: "#22c3ff", space: "#a48bff", legal: "#ff9d4d", agent: "#3ddc97", shield: "#5cc8ff", people: "#ffd166", wave: "#8be0c0", chart: "#ff7a29" };
 
 const layer = (depth) => ({
   x: depth * 34,
@@ -25,10 +25,12 @@ const layer = (depth) => ({
   zIndex: 10 - depth,
 });
 
-export default function ProjectDeck({ focus = null }) {
+export default function ProjectDeck({ focus = null, onPickSkill, onOpen }) {
   const { t } = useI18n();
   const { projects, projectsUi } = t;
   const [order, setOrder] = useState(() => projects.map((_, i) => i));
+  // Proyecto abierto en vista de detalle (null = mazo)
+  const [detail, setDetail] = useState(focus);
   const cardRefs = useRef([]);
   const fillRefs = useRef([]);
   const deckRef = useRef(null);
@@ -45,8 +47,9 @@ export default function ProjectDeck({ focus = null }) {
     });
   }, []);
 
+  // Desde el grafo: una rama de proyecto abre directamente su detalle
   useEffect(() => {
-    if (focus != null && focus < projects.length) rotateTo(focus);
+    if (focus != null && focus < projects.length) { rotateTo(focus); setDetail(focus); }
     else setOrder(projects.map((_, i) => i));
   }, [projects, focus, rotateTo]);
 
@@ -142,6 +145,20 @@ export default function ProjectDeck({ focus = null }) {
     if (e.key === "ArrowLeft") { e.preventDefault(); next(-1); }
   };
 
+  if (detail != null && projects[detail]) {
+    return (
+      <ProjectDetail
+        project={projects[detail]}
+        accent={ACCENTS[projects[detail].visual] || "#22c3ff"}
+        ui={projectsUi}
+        research={t.research}
+        onBack={() => { rotateTo(detail); setDetail(null); }}
+        onPickSkill={onPickSkill}
+        onOpen={onOpen}
+      />
+    );
+  }
+
   return (
     <section className="section deck-section">
       <div
@@ -186,9 +203,18 @@ export default function ProjectDeck({ focus = null }) {
                   {p.tags.map((tag) => <li key={tag}>{tag}</li>)}
                 </ul>
                 <div className="deck__foot">
+                  <button
+                    type="button"
+                    className="deck__details"
+                    tabIndex={isTop ? 0 : -1}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={() => setDetail(i)}
+                  >
+                    {projectsUi.detailsLabel}
+                  </button>
                   {link ? (
-                    <a href={link} target="_blank" rel="noreferrer" className="deck__link" tabIndex={isTop ? 0 : -1}>
-                      {projectsUi.exploreLabel}
+                    <a href={link} target="_blank" rel="noreferrer" className="deck__link" tabIndex={isTop ? 0 : -1} onPointerDown={(e) => e.stopPropagation()}>
+                      GitHub ↗
                     </a>
                   ) : (
                     <span className="deck__private">{projectsUi.githubDisabledLabel}</span>
@@ -215,7 +241,7 @@ export default function ProjectDeck({ focus = null }) {
                 onClick={() => go(i, i > order[0] ? 1 : -1)}
               >
                 <span className="deck__bar"><span ref={(el) => { fillRefs.current[i] = el; }} /></span>
-                <span className="deck__story-title">{p.title.split(" — ")[0]}</span>
+                <span className="deck__story-title">{String(i + 1).padStart(2, "0")}</span>
               </button>
             </li>
           ))}
@@ -224,7 +250,77 @@ export default function ProjectDeck({ focus = null }) {
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
       </div>
+      <p className="deck__caption">{projects[order[0]]?.title.split(" — ")[0]}</p>
       <p className="deck__hint">{projectsUi.deckHint}</p>
     </section>
+  );
+}
+
+// Vista de detalle: el reto, cómo se resolvió, resultados y tecnologías.
+// Las tecnologías llevan a Skills filtrado; la investigación, a su tarjeta.
+function ProjectDetail({ project: p, accent, ui, research, onBack, onPickSkill, onOpen }) {
+  const rootRef = useRef(null);
+  useLayoutEffect(() => {
+    const el = rootRef.current;
+    el?.querySelector(".pd__back")?.focus({ preventScroll: true });
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.from(el.querySelectorAll(".pd__hero, .pd__block"), { y: 18, opacity: 0, duration: 0.5, stagger: 0.06, ease: "expo.out" });
+  }, [p.id]);
+  const d = p.details || {};
+  return (
+    <article className="pd" ref={rootRef} style={{ "--accent": accent }}>
+      <button type="button" className="pd__back" onClick={onBack}>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        {ui.backToDeck}
+      </button>
+      <div className={`pd__hero project-card__visual--${p.visual}`}>
+        {p.image ? <img src={p.image} alt="" /> : <ProjectVisual type={p.visual} />}
+      </div>
+      <header className="pd__block">
+        {p.period && <span className="pd__period">{p.period}</span>}
+        <h3 className="pd__title">{p.title}</h3>
+        <p className="pd__summary">{p.summary}</p>
+      </header>
+      {d.problem && (
+        <section className="pd__block">
+          <h4>{ui.problemLabel}</h4>
+          <p>{d.problem}</p>
+        </section>
+      )}
+      {d.approach?.length > 0 && (
+        <section className="pd__block">
+          <h4>{ui.approachLabel}</h4>
+          <ul className="pd__list">{d.approach.map((x) => <li key={x}>{x}</li>)}</ul>
+        </section>
+      )}
+      {d.results?.length > 0 && (
+        <section className="pd__block">
+          <h4>{ui.resultsLabel}</h4>
+          <ul className="pd__list pd__list--results">{d.results.map((x) => <li key={x}>{x}</li>)}</ul>
+        </section>
+      )}
+      {p.skills?.length > 0 && (
+        <section className="pd__block">
+          <h4>{ui.stackLabel}</h4>
+          <div className="pd__skills">
+            {p.skills.map((s) => (
+              <button type="button" key={s} className="pd__skill" onClick={() => onPickSkill?.(s)}>{s}</button>
+            ))}
+          </div>
+        </section>
+      )}
+      <div className="pd__block pd__actions">
+        {(p.github || p.link) ? (
+          <a className="pd__cta" href={p.github || p.link} target="_blank" rel="noreferrer">{ui.githubCta} ↗</a>
+        ) : (
+          <span className="pd__private">{ui.githubDisabledLabel}</span>
+        )}
+        {p.research?.map((ri) => research[ri] && (
+          <button type="button" key={ri} className="pd__ghost" onClick={() => onOpen?.("investigacion", ri)}>
+            {ui.researchCta}: {research[ri].venue.split(" — ")[0]}
+          </button>
+        ))}
+      </div>
+    </article>
   );
 }

@@ -41,6 +41,8 @@ export default function GraphExplorer({ active = true, onBack }) {
   const [hub, setHub] = useState("proyectos");
   const [focus, setFocus] = useState(null);
   const [hover, setHover] = useState(null);
+  // Herramienta elegida en la esfera de Skills (filtro cruzado)
+  const [skill, setSkill] = useState(null);
   const svgRef = useRef(null);
   const nodeEls = useRef({});
   const edgeEls = useRef({});
@@ -75,7 +77,7 @@ export default function GraphExplorer({ active = true, onBack }) {
       nodes.push({ id: hid, kind: "hub", hub: hid, label: titles[hid], base, r: R_HUB });
       edges.push({ id: `root-${hid}`, a: "root", b: hid, hub: hid });
       const list = leaves[hid];
-      const spread = Math.min(0.85, 0.24 * list.length);
+      const spread = Math.min(1.5, 0.24 * list.length);
       list.forEach((label, i) => {
         const off = list.length === 1 ? 0 : -spread / 2 + (spread * i) / (list.length - 1);
         const id = `${hid}:${i}`;
@@ -85,6 +87,31 @@ export default function GraphExplorer({ active = true, onBack }) {
     });
     return { nodes, edges, titles };
   }, [t]);
+
+  // Qué proyectos, puestos y voluntariados usan una herramienta
+  const related = useMemo(() => {
+    if (!skill) return [];
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const terms = new Set([skill]);
+    skill.split(" / ").forEach((x) => terms.add(x.trim()));
+    const words = skill.split(" ");
+    if (words.length > 1 && words[words.length - 1].length > 3) terms.add(words[words.length - 1]);
+    const rx = [...terms].map((x) => new RegExp(`(^|[^\\p{L}])${esc(x)}($|[^\\p{L}])`, "iu"));
+    const hit = (text) => rx.some((re) => re.test(text));
+    const out = [];
+    t.projects.forEach((p, i) => {
+      const own = [...(p.skills || []), ...p.tags].some((x) => x.toLowerCase() === skill.toLowerCase());
+      if (own || hit(`${p.description} ${(p.details?.approach || []).join(" ")}`)) out.push({ hub: "proyectos", index: i, label: p.title.split(" — ")[0] });
+    });
+    t.experience.forEach((j, i) => {
+      if (hit(`${j.role} ${j.bullets.join(" ")}`)) out.push({ hub: "experiencia", index: i, label: `${j.role.split(" — ")[0]} · ${j.company.split(" — ")[0]}` });
+    });
+    t.volunteering.forEach((v, i) => {
+      if (hit(v.text)) out.push({ hub: "voluntariado", index: i, label: v.org });
+    });
+    return out;
+  }, [skill, t]);
+  const relatedIds = useMemo(() => new Set(related.map((x) => `${x.hub}:${x.index}`)), [related]);
 
   const posOf = useCallback((node, time) => {
     const a = node.base - angle.current.value;
@@ -157,6 +184,11 @@ export default function GraphExplorer({ active = true, onBack }) {
     }
   }, [graph]);
 
+  const pickSkill = useCallback((label) => {
+    setSkill(label);
+    if (hub !== "skills") select("skills");
+  }, [hub, select]);
+
   // Ángulo inicial y peticiones desde el menú lateral
   useEffect(() => {
     const node = graph.nodes.find((n) => n.id === hub);
@@ -211,12 +243,13 @@ export default function GraphExplorer({ active = true, onBack }) {
     if (!d || !d.moved) activate(node);
   };
   const activate = (node) => {
+    if (node.kind === "root") { onBack?.(); return; }
     if (node.kind === "hub") select(node.hub);
     else if (node.kind === "leaf") select(node.hub, node.index);
   };
 
   const Panel = PANELS[hub];
-  const isLit = (n) => n.kind === "root" || n.hub === hub || n.id === hover;
+  const isLit = (n) => n.kind === "root" || n.hub === hub || n.id === hover || relatedIds.has(n.id);
 
   return (
     <section id="explorar" className="gx">
@@ -249,7 +282,7 @@ export default function GraphExplorer({ active = true, onBack }) {
               <line
                 key={e.id}
                 ref={(el) => { edgeEls.current[e.id] = el; }}
-                className={`gx__edge${e.hub === hub ? " gx__edge--on" : ""}`}
+                className={`gx__edge${e.hub === hub ? " gx__edge--on" : ""}${relatedIds.has(e.b) ? " gx__edge--related" : ""}`}
               />
             ))}
 
@@ -261,16 +294,17 @@ export default function GraphExplorer({ active = true, onBack }) {
                 isLit(n) ? "gx__node--lit" : "",
                 n.id === hub ? "gx__node--active" : "",
                 selectedLeaf ? "gx__node--focus" : "",
+                relatedIds.has(n.id) ? "gx__node--related" : "",
               ].join(" ");
-              const showLabel = n.kind !== "leaf" || n.hub === hub || n.id === hover;
+              const showLabel = n.kind !== "leaf" || n.hub === hub || n.id === hover || relatedIds.has(n.id);
               return (
                 <g
                   key={n.id}
                   ref={(el) => { nodeEls.current[n.id] = el; }}
                   className={cls}
-                  role={n.kind === "root" ? undefined : "button"}
-                  tabIndex={n.kind === "root" ? undefined : 0}
-                  aria-label={n.kind === "root" ? undefined : n.label}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={n.kind === "root" ? t.graph.backLabel : n.label}
                   aria-pressed={n.kind === "hub" ? n.id === hub : undefined}
                   onPointerDown={(e) => onNodeDown(e, n)}
                   onPointerMove={onNodeMove}
@@ -313,7 +347,15 @@ export default function GraphExplorer({ active = true, onBack }) {
             <h3>{graph.titles[hub]}</h3>
           </div>
           <div className="gx__panel-body" key={hub}>
-            <Panel embedded focus={focus} />
+            <Panel
+              embedded
+              focus={focus}
+              skill={skill}
+              related={related}
+              onPickSkill={pickSkill}
+              onClearSkill={() => setSkill(null)}
+              onOpen={select}
+            />
           </div>
         </aside>
       </div>

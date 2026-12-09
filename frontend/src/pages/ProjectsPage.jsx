@@ -5,6 +5,7 @@ import { useI18n } from "../i18n";
 import Tag from "../components/ui/Tag";
 import Reveal from "../components/ui/Reveal";
 import ProjectVisual from "../components/ui/ProjectVisual";
+import Footer from "../components/layout/Footer";
 import "./ProjectsPage.css";
 
 function BackArrow() {
@@ -180,6 +181,7 @@ export default function ProjectsPage() {
           </div>
         </div>
       )}
+      <Footer />
     </div>
   );
 }

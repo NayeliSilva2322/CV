@@ -1,3 +1,5 @@
+import { projectsEs } from "../data/projectsData.js";
+
 
 export const es = {
   meta: {
@@ -47,15 +49,14 @@ export const es = {
       },
     ],
     certifications: [
-      { name: "Oracle Cloud Infrastructure AI Foundations Associate", date: "Jun. 2026" },
-      {
-        name: "Introduction to Deep Learning — NVIDIA Deep Learning Institute",
-        date: "Feb. 2025",
-      },
-      {
-        name: "Data Science — ONE Tech Foundation, Oracle Next Education & Alura Latam",
-        date: "Ene. 2025 – Mar. 2026",
-      },
+      { name: "AI Agent Orchestration and Scaling — Edureka (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/verify/7RJZ8U4OTKD0" },
+      { name: "AI Agents with Model Context Protocol & TypeScript — Vanderbilt University (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/records/B82L92CDPMJ6" },
+      { name: "Fundamentals of Building AI Agents — IBM (Coursera)", date: "Sept. 2026", url: "https://www.coursera.org/account/accomplishments/records/4B0LIAZTHTMZ" },
+      { name: "Formación SQL con MySQL Server de Oracle — ONE, Alura Latam", date: "Ago. 2026", url: "https://app.aluracursos.com/degree/certificate/856d7573-a044-48e6-89b5-bbd32f8df3d8" },
+      { name: "Oracle Cloud Infrastructure Certified Foundations Associate — Oracle", date: "Jun. 2026", url: "" },
+      { name: "Programa ONE Tech Foundation G9 — Data Science, Alura Latam", date: "Mar. 2026", url: "https://app.aluracursos.com/program/certificate/fe67ae9b-c58a-409d-9206-d371c1020568" },
+      { name: "Capacidades del Sistema Satelital Peruano en la Gestión de Riesgo de Desastres y Cambio Climático — CONIDA", date: "Ene. 2026", url: "" },
+      { name: "Introduction to Deep Learning — NVIDIA Deep Learning Institute", date: "Feb. 2025", url: "" },
     ],
   },
 
@@ -87,10 +88,11 @@ export const es = {
 
   about: {
     educationLabel: "Educación",
+    credentialLabel: "Ver credencial",
     certificationsLabel: "Certificaciones",
   },
 
-  skillsUi: { coreLabel: "Uso principal", moreLabel: "También", dragHint: "Arrastra la esfera para girarla" },
+  skillsUi: { coreLabel: "Uso principal", moreLabel: "También", dragHint: "Arrastra la esfera para girarla", relatedTitle: "Dónde uso", clearFilter: "Quitar filtro", pickHint: "Toca una herramienta de la esfera para ver en qué proyectos y trabajos la uso.", noRelated: "No hay elementos enlazados con esta herramienta todavía." },
 
   experienceUi: { showMore: "Ver más logros", showLess: "Ver menos" },
 
@@ -182,53 +184,7 @@ export const es = {
     },
   ],
 
-  projects: [
-    {
-      id: "piuranet-precipitation",
-      title: "Predicción de Precipitaciones con Redes Neuronales Profundas",
-      place: "Piura, Perú",
-      period: "Jun. 2025 – May. 2026",
-      description:
-        "Diseño, desarrollo y evaluación de modelos de Deep Learning para precipitation nowcasting (U-Net, Swin Transformer, ConvLSTM, cGAN y modelos de difusión) sobre datos multidimensionales de radar meteorológico, con pipelines de preprocesamiento en Airflow y seguimiento de experimentos con MLflow. Resultados presentados en LatinX in AI Workshop @ CVPR 2026 y WiCV @ ECCV 2026.",
-      tags: ["Deep Learning", "PyTorch", "Airflow", "MLflow", "Computer Vision"],
-      summary: "Nowcasting de lluvias con U-Net, ConvLSTM, Swin Transformer y modelos de difusión sobre radar meteorológico. Tesis financiada por CONCYTEC, presentada en CVPR y ECCV 2026.",
-      visual: "radar",
-      github: "",
-      link: "",
-      image: "",
-      video: "",
-    },
-    {
-      id: "biospace-nasa-space-apps",
-      title: "BioSpace — NASA Space Apps Challenge",
-      place: "",
-      period: "Oct. 2025",
-      description:
-        "Solución de IA para clasificación y análisis de artículos científicos de biología espacial con SciBERT y BioMedBERT. Incluye embeddings, búsqueda semántica y un sistema RAG sobre pgvector, integrado con FastAPI, PostgreSQL, Docker y Azure.",
-      tags: ["RAG", "pgvector", "FastAPI", "Docker", "Azure"],
-      summary: "Clasificación de artículos de biología espacial con SciBERT y BioMedBERT, más un RAG sobre pgvector. Ranking nacional y mención honrosa.",
-      visual: "space",
-      github: "",
-      link: "",
-      image: "",
-      video: "",
-    },
-    {
-      id: "llm-rag-legal",
-      title: "LLM & RAG para Documentos Legales — Sistema Judicial de Piura",
-      place: "",
-      period: "Ago. 2023 – Dic. 2023",
-      description:
-        "Aplicación basada en LLMs para consulta inteligente de documentos jurídicos, con pipeline de RAG (embeddings, búsqueda semántica y recuperación de contexto) y fine-tuning con LoRA sobre un LLM open-source adaptado al dominio legal. Integración mediante APIs REST y backend conectado a base de datos.",
-      tags: ["RAG", "LoRA", "Fine-tuning", "REST APIs"],
-      summary: "Consulta de documentos jurídicos con un pipeline RAG y fine-tuning LoRA de un LLM open-source adaptado al dominio legal.",
-      visual: "legal",
-      github: "",
-      link: "",
-      image: "",
-      video: "",
-    },
-  ],
+  projects: projectsEs,
   projectsPage: {
     eyebrow: "Proyectos",
     title: "Proyectos",
@@ -242,6 +198,14 @@ export const es = {
     prevLabel: "Proyecto anterior",
     nextLabel: "Siguiente proyecto",
     seeAllLabel: "Ver todos los proyectos con detalle",
+    detailsLabel: "Ver detalles",
+    backToDeck: "Volver a proyectos",
+    problemLabel: "El reto",
+    approachLabel: "Cómo lo resolví",
+    resultsLabel: "Resultados",
+    stackLabel: "Tecnologías — toca una para ver dónde más la uso",
+    githubCta: "Ver código en GitHub",
+    researchCta: "Ver en Investigación",
     exploreLabel: "Explora aquí",
     githubLabel: "Ver en GitHub",
     githubDisabledLabel: "Proyecto privado",
@@ -281,7 +245,7 @@ export const es = {
   ],
 
   volunteeringUi: { title: "Voluntariado" },
-  researchUi: { flipHint: "Toca una tarjeta para girarla y ver dónde y cuándo." },
+  researchUi: { allLabel: "Todo", projectCta: "Ver proyecto" },
 
   research: [
     {

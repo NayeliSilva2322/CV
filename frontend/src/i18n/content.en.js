@@ -1,3 +1,5 @@
+import { projectsEn } from "../data/projectsData.js";
+
 // ---------------------------------------------------------------------------
 // Full site content in ENGLISH. Mirrors content.es.js field by field so the
 // UI can switch languages by swapping this whole "box". All facts are the
@@ -52,15 +54,14 @@ export const en = {
       },
     ],
     certifications: [
-      { name: "Oracle Cloud Infrastructure AI Foundations Associate", date: "Jun. 2026" },
-      {
-        name: "Introduction to Deep Learning — NVIDIA Deep Learning Institute",
-        date: "Feb. 2025",
-      },
-      {
-        name: "Data Science — ONE Tech Foundation, Oracle Next Education & Alura Latam",
-        date: "Jan. 2025 – Mar. 2026",
-      },
+      { name: "AI Agent Orchestration and Scaling — Edureka (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/verify/7RJZ8U4OTKD0" },
+      { name: "AI Agents with Model Context Protocol & TypeScript — Vanderbilt University (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/records/B82L92CDPMJ6" },
+      { name: "Fundamentals of Building AI Agents — IBM (Coursera)", date: "Sept. 2026", url: "https://www.coursera.org/account/accomplishments/records/4B0LIAZTHTMZ" },
+      { name: "SQL with Oracle MySQL Server — ONE, Alura Latam", date: "Aug. 2026", url: "https://app.aluracursos.com/degree/certificate/856d7573-a044-48e6-89b5-bbd32f8df3d8" },
+      { name: "Oracle Cloud Infrastructure Certified Foundations Associate — Oracle", date: "Jun. 2026", url: "" },
+      { name: "ONE Tech Foundation G9 Program — Data Science, Alura Latam", date: "Mar. 2026", url: "https://app.aluracursos.com/program/certificate/fe67ae9b-c58a-409d-9206-d371c1020568" },
+      { name: "Peruvian Satellite System Capabilities for Disaster Risk Management and Climate Change — CONIDA", date: "Jan. 2026", url: "" },
+      { name: "Introduction to Deep Learning — NVIDIA Deep Learning Institute", date: "Feb. 2025", url: "" },
     ],
   },
 
@@ -92,10 +93,11 @@ export const en = {
 
   about: {
     educationLabel: "Education",
+    credentialLabel: "View credential",
     certificationsLabel: "Certifications",
   },
 
-  skillsUi: { coreLabel: "Main stack", moreLabel: "Also", dragHint: "Drag the sphere to spin it" },
+  skillsUi: { coreLabel: "Main stack", moreLabel: "Also", dragHint: "Drag the sphere to spin it", relatedTitle: "Where I use", clearFilter: "Clear filter", pickHint: "Tap a tool on the sphere to see which projects and roles use it.", noRelated: "Nothing is linked to this tool yet." },
 
   experienceUi: { showMore: "Show more achievements", showLess: "Show less" },
 
@@ -187,53 +189,7 @@ export const en = {
     },
   ],
 
-  projects: [
-    {
-      id: "piuranet-precipitation",
-      title: "Precipitation Forecasting with Deep Neural Networks",
-      place: "Piura, Peru",
-      period: "Jun. 2025 – May 2026",
-      description:
-        "Design, development, and evaluation of Deep Learning models for precipitation nowcasting (U-Net, Swin Transformer, ConvLSTM, cGAN, and diffusion models) on multidimensional weather-radar data, with preprocessing pipelines in Airflow and experiment tracking with MLflow. Results presented at the LatinX in AI Workshop @ CVPR 2026 and WiCV @ ECCV 2026.",
-      tags: ["Deep Learning", "PyTorch", "Airflow", "MLflow", "Computer Vision"],
-      summary: "Rainfall nowcasting with U-Net, ConvLSTM, Swin Transformer, and diffusion models on weather radar. CONCYTEC-funded thesis presented at CVPR and ECCV 2026.",
-      visual: "radar",
-      github: "",
-      link: "",
-      image: "",
-      video: "",
-    },
-    {
-      id: "biospace-nasa-space-apps",
-      title: "BioSpace — NASA Space Apps Challenge",
-      place: "",
-      period: "Oct. 2025",
-      description:
-        "AI solution for classifying and analyzing space-biology research articles with SciBERT and BioMedBERT. Includes embeddings, semantic search, and a RAG system on pgvector, integrated with FastAPI, PostgreSQL, Docker, and Azure.",
-      tags: ["RAG", "pgvector", "FastAPI", "Docker", "Azure"],
-      summary: "Space-biology paper classification with SciBERT and BioMedBERT, plus a RAG on pgvector. National ranking and honorable mention.",
-      visual: "space",
-      github: "",
-      link: "",
-      image: "",
-      video: "",
-    },
-    {
-      id: "llm-rag-legal",
-      title: "LLM & RAG for Legal Documents — Piura Judicial System",
-      place: "",
-      period: "Aug. 2023 – Dec. 2023",
-      description:
-        "LLM-based application for intelligent legal-document search, with a RAG pipeline (embeddings, semantic search, and context retrieval) and LoRA fine-tuning of an open-source LLM adapted to the legal domain. Integrated via REST APIs and a backend connected to a database.",
-      tags: ["RAG", "LoRA", "Fine-tuning", "REST APIs"],
-      summary: "Legal-document search with a RAG pipeline and LoRA fine-tuning of an open-source LLM adapted to the legal domain.",
-      visual: "legal",
-      github: "",
-      link: "",
-      image: "",
-      video: "",
-    },
-  ],
+  projects: projectsEn,
   projectsPage: {
     eyebrow: "Projects",
     title: "Projects",
@@ -247,6 +203,14 @@ export const en = {
     prevLabel: "Previous project",
     nextLabel: "Next project",
     seeAllLabel: "See all projects in detail",
+    detailsLabel: "View details",
+    backToDeck: "Back to projects",
+    problemLabel: "The challenge",
+    approachLabel: "How I solved it",
+    resultsLabel: "Results",
+    stackLabel: "Technologies — tap one to see where else I use it",
+    githubCta: "View code on GitHub",
+    researchCta: "See in Research",
     exploreLabel: "Explore here",
     githubLabel: "View on GitHub",
     githubDisabledLabel: "Private project",
@@ -286,7 +250,7 @@ export const en = {
   ],
 
   volunteeringUi: { title: "Volunteering" },
-  researchUi: { flipHint: "Tap a card to flip it and see where and when." },
+  researchUi: { allLabel: "All", projectCta: "View project" },
 
   research: [
     {

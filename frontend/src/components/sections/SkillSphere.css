@@ -22,6 +22,7 @@
 }
 
 .sphere__tag {
+  cursor: pointer;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -185,4 +186,125 @@
 .gx__panel .sphere {
   max-width: 400px;
   margin: 0 auto 1.4rem;
+}
+
+.sphere__tag--picked {
+  color: #1a0b00 !important;
+  background: var(--accent-orange) !important;
+  border-color: var(--accent-orange) !important;
+  box-shadow: 0 0 24px rgba(255, 122, 41, 0.6) !important;
+  opacity: 1 !important;
+}
+
+.sphere__core li {
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.sphere__pick {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  min-height: 34px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--tone, #22c3ff) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone, #22c3ff) 40%, transparent);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sphere__pick--on {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #1a0b00;
+}
+
+.sphere__pick:focus-visible,
+.sphere__clear:focus-visible,
+.sphere__links button:focus-visible {
+  outline: 2px solid var(--accent-sky);
+  outline-offset: 2px;
+}
+
+.sphere__related {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px dashed var(--line);
+}
+
+.sphere__related--on {
+  border: 1px solid rgba(255, 122, 41, 0.5);
+  background: rgba(255, 122, 41, 0.06);
+}
+
+.sphere__related-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.sphere__related-head p {
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+
+.sphere__related-head strong {
+  color: var(--accent-orange);
+}
+
+.sphere__clear {
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  min-height: 30px;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.sphere__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sphere__links button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sphere__links button:hover { border-color: var(--accent-orange); }
+  .sphere__pick:hover { background: color-mix(in srgb, var(--tone, #22c3ff) 26%, transparent); }
+}
+
+.sphere__link-hub {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--accent-orange);
+}
+
+.sphere__none {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
 }

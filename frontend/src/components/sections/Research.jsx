@@ -1,58 +1,86 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
 import SectionHeading from "../ui/SectionHeading";
 import "./Research.css";
 
-// Investigación como tarjetas que giran en 3D: al frente el logro, al reverso
-// dónde y cuándo. Se giran con clic, Enter o Espacio.
-export default function Research({ embedded = false, focus = null }) {
+// Investigación: un logro destacado arriba, filtros por tipo y tarjetas con
+// lugar y fecha a la vista. Si un logro sale de un proyecto, la tarjeta lleva
+// a ese proyecto dentro del grafo.
+const TYPE_TONES = ["#22c3ff", "#ff7a29", "#8be0c0", "#c3b6ff", "#ffd166", "#ff8fb1"];
+
+export default function Research({ embedded = false, focus = null, onOpen }) {
   const { t } = useI18n();
-  const [flipped, setFlipped] = useState(() => new Set());
+  const items = t.research;
+  const types = useMemo(() => [...new Set(items.map((r) => r.type))], [items]);
+  const [filter, setFilter] = useState(null);
   const listRef = useRef(null);
-  // desde el grafo: girar y mostrar la tarjeta pedida
+
+  // proyecto relacionado con cada logro (según projects[].research)
+  const projectFor = useMemo(() => {
+    const map = {};
+    t.projects.forEach((p, pi) => (p.research || []).forEach((ri) => { map[ri] = pi; }));
+    return map;
+  }, [t.projects]);
+
   useEffect(() => {
     if (focus == null) return;
-    setFlipped(new Set([focus]));
-    listRef.current?.children[focus]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [focus]);
-  const toggle = (i) =>
-    setFlipped((s) => {
-      const n = new Set(s);
-      if (n.has(i)) n.delete(i);
-      else n.add(i);
-      return n;
+    setFilter(null);
+    requestAnimationFrame(() => {
+      listRef.current?.querySelector(`[data-index="${focus}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
+  }, [focus]);
+
+  const tone = (type) => TYPE_TONES[types.indexOf(type) % TYPE_TONES.length];
+  const [featured, ...rest] = items.map((r, i) => ({ ...r, i }));
+  const visible = (filter ? [featured, ...rest].filter((r) => r.type === filter) : rest);
+
+  const card = (r, big = false) => {
+    const pi = projectFor[r.i];
+    return (
+      <li
+        key={r.i}
+        data-index={r.i}
+        className={`rs__card${big ? " rs__card--featured" : ""}${focus === r.i ? " rs__card--focus" : ""}`}
+        style={{ "--tone": tone(r.type) }}
+      >
+        <div className="rs__top">
+          <span className="rs__type"><span className="rs__dot" />{r.type}</span>
+          <span className="rs__date">{r.date}</span>
+        </div>
+        <p className="rs__title">{r.title}</p>
+        <p className="rs__venue">{r.venue}{r.place ? ` · ${r.place}` : ""}</p>
+        {pi != null && onOpen && (
+          <button type="button" className="rs__link" onClick={() => onOpen("proyectos", pi)}>
+            {t.researchUi.projectCta}: {t.projects[pi].title.split(" — ")[0]} →
+          </button>
+        )}
+      </li>
+    );
+  };
 
   return (
-    <section id={embedded ? undefined : "investigacion"} className="section research">
+    <section id={embedded ? undefined : "investigacion"} className="section rs">
       {!embedded && <SectionHeading index="04" title={t.sectionTitles.research} />}
-      <p className="research__hint">{t.researchUi.flipHint}</p>
 
-      <ul className="flip-grid" ref={listRef}>
-        {t.research.map((item, i) => {
-          const isOn = flipped.has(i);
-          return (
-            <li key={item.title} className="flip">
-              <button
-                type="button"
-                className={`flip__inner${isOn ? " flip__inner--on" : ""}`}
-                aria-pressed={isOn}
-                onClick={() => toggle(i)}
-              >
-                <span className="flip__face flip__front">
-                  <span className="flip__type">{item.type}</span>
-                  <span className="flip__title">{item.title}</span>
-                  <span className="flip__turn" aria-hidden="true">↻</span>
-                </span>
-                <span className="flip__face flip__back" aria-hidden={!isOn}>
-                  <span className="flip__venue">{item.venue}</span>
-                  {item.place && <span className="flip__meta">{item.place}</span>}
-                  <span className="flip__date">{item.date}</span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
+      <div className="rs__filters" role="group" aria-label={t.sectionTitles.research}>
+        {[null, ...types].map((ty) => (
+          <button
+            key={ty || "all"}
+            type="button"
+            aria-pressed={filter === ty}
+            className={`rs__filter${filter === ty ? " rs__filter--on" : ""}`}
+            style={ty ? { "--tone": tone(ty) } : undefined}
+            onClick={() => setFilter(ty)}
+          >
+            {ty ? <span className="rs__dot" /> : null}
+            {ty || t.researchUi.allLabel}
+          </button>
+        ))}
+      </div>
+
+      <ul className="rs__list" ref={listRef}>
+        {!filter && card(featured, true)}
+        {visible.map((r) => card(r))}
       </ul>
     </section>
   );
