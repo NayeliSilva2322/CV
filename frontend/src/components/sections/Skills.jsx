@@ -1,7 +1,5 @@
 import { useI18n } from "../../i18n";
 import SectionHeading from "../ui/SectionHeading";
-import Tag from "../ui/Tag";
-import Reveal from "../ui/Reveal";
 import "./Skills.css";
 
 export default function Skills() {
@@ -11,27 +9,29 @@ export default function Skills() {
     <section id="skills" className="section skills">
       <SectionHeading index="04" title={t.sectionTitles.skills} />
 
-      <div className="skills__grid">
-        {t.skillGroups.map((group, i) => (
-          <Reveal
-            as="div"
-            className={`skills__group skills__group--${group.tone}`}
-            delay={i * 70}
-            key={group.category}
-          >
-            <p className="skills__category">
-              <span className="skills__dot" /> {group.category}
-            </p>
-            <div className="skills__tags">
-              {group.items.map((item) => (
-                <Tag key={item} tone={group.tone}>
-                  {item}
-                </Tag>
-              ))}
-            </div>
-          </Reveal>
+      <dl className="skills__list">
+        {t.skillGroups.map((group) => (
+          <div className="skills__row" key={group.category}>
+            <dt className="skills__head">
+              <span className="skills__category">{group.category}</span>
+              {group.note && <span className="skills__note">{group.note}</span>}
+            </dt>
+            <dd className="skills__body">
+              <ul className="skills__core" aria-label={t.skillsUi.coreLabel}>
+                {group.core.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              {group.items.length > 0 && (
+                <p className="skills__more">
+                  <span className="skills__more-label">{t.skillsUi.moreLabel}:</span>{" "}
+                  {group.items.join(", ")}
+                </p>
+              )}
+            </dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }
