@@ -1,3 +1,5 @@
+import { projectsEn } from "../data/projectsData.js";
+
 // ---------------------------------------------------------------------------
 // Full site content in ENGLISH. Mirrors content.es.js field by field so the
 // UI can switch languages by swapping this whole "box". All facts are the
@@ -11,18 +13,19 @@ export const en = {
 
   nav: [
     { id: "inicio", label: "Overview" },
-    { id: "sobre-mi", label: "About me" },
+    { id: "proyectos", label: "Projects" },
     { id: "experiencia", label: "Experience" },
     { id: "skills", label: "Skills" },
     { id: "investigacion", label: "Research" },
+    { id: "voluntariado", label: "Volunteering" },
+    { id: "sobre-mi", label: "About me" },
     { id: "contacto", label: "Contact & CV" },
-    { id: "proyectos", label: "Projects" },
   ],
-  sidebarStatus: "Available for new projects",
+  sidebarStatus: "AI Analytics Engineer @ WTS",
 
   profile: {
     name: "Cyndi Silva Abanto",
-    role: "AI Engineer · Data Scientist & Agentic Systems",
+    role: "AI Analytics Engineer @ WTS · Data Scientist & Agentic Systems",
     degree: "B.Sc. in Industrial and Systems Engineering",
     location: "Lima, Peru",
     phone: "+51 916 702 985",
@@ -30,10 +33,10 @@ export const en = {
     linkedin: "https://www.linkedin.com/in/cyndi-nayeli-silva-abanto/", // TODO: paste your LinkedIn URL
     github: "https://github.com/NayeliSilva2322", // TODO: paste your GitHub URL
     summary: [
-      "Data Scientist and AI Engineer with experience developing and integrating AI, LLM, and Computer Vision solutions. I've built end-to-end applications — from data ingestion and processing to model deployment and integration with vector databases and cloud services.",
-      "Experienced in workflow automation and orchestration with LangGraph and NoCode platforms, API development with FastAPI and Flask, containerization with Docker, and experiment tracking and evaluation with MLflow.",
-      "I complement my technical background with requirements management, Agile/Scrum methodologies, and technical training, helping multidisciplinary teams adopt AI solutions.",
-      "International participation at CVPR 2026 and applied AI research projects.",
+      "AI Analytics Engineer and Data Scientist specialized in generative AI, agentic systems (LLM agents, RAG), and Computer Vision. At WTS (World Textile Sourcing) I apply multimodal AI agents and Azure Data Factory pipelines to the textile supply chain, focusing on efficiency and sustainability.",
+      "I build end-to-end solutions: large-scale data ingestion and processing (up to 15 TB), Deep Learning models, FastAPI services, agent orchestration with LangGraph, Docker containers, and experiment tracking with MLflow.",
+      "I focus on measurable results: cut document validation from ~2 hours to ~2 minutes with LangGraph agents + RAG, and reduced manual work by ~30% by automating data pipelines.",
+      "Applied research funded by CONCYTEC, with work presented at LatinX in AI @ CVPR 2026 and WiCV @ ECCV 2026. I pair technical work with Agile/Scrum, requirements management, and communicating AI to multidisciplinary teams.",
     ],
     traits: ["Proactive", "Disciplined", "Goal-oriented", "Communicative"],
     education: [
@@ -51,20 +54,29 @@ export const en = {
       },
     ],
     certifications: [
-      { name: "Oracle Cloud Infrastructure AI Foundations Associate", date: "Jun. 2026" },
-      {
-        name: "Introduction to Deep Learning — NVIDIA Deep Learning Institute",
-        date: "Feb. 2025",
-      },
-      {
-        name: "Data Science — ONE Tech Foundation, Oracle Next Education & Alura Latam",
-        date: "Jan. 2025 – Mar. 2026",
-      },
+      { name: "AI Agent Orchestration and Scaling — Edureka (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/verify/7RJZ8U4OTKD0" },
+      { name: "AI Agents with Model Context Protocol & TypeScript — Vanderbilt University (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/records/B82L92CDPMJ6" },
+      { name: "Fundamentals of Building AI Agents — IBM (Coursera)", date: "Sept. 2026", url: "https://www.coursera.org/account/accomplishments/records/4B0LIAZTHTMZ" },
+      { name: "SQL with Oracle MySQL Server — ONE, Alura Latam", date: "Aug. 2026", url: "https://app.aluracursos.com/degree/certificate/856d7573-a044-48e6-89b5-bbd32f8df3d8" },
+      { name: "Oracle Cloud Infrastructure Certified Foundations Associate — Oracle", date: "Jun. 2026", url: "" },
+      { name: "ONE Tech Foundation G9 Program — Data Science, Alura Latam", date: "Mar. 2026", url: "https://app.aluracursos.com/program/certificate/fe67ae9b-c58a-409d-9206-d371c1020568" },
+      { name: "Peruvian Satellite System Capabilities for Disaster Risk Management and Climate Change — CONIDA", date: "Jan. 2026", url: "" },
+      { name: "Introduction to Deep Learning — NVIDIA Deep Learning Institute", date: "Feb. 2025", url: "" },
     ],
   },
 
   hero: {
-    lead: "I build AI systems end to end — from data ingestion and modeling to LLM agents, RAG, and production deployment.",
+    lead: "I build AI systems end to end — from data ingestion and modeling to LLM agents, RAG, GraphRAG, and Computer Vision in production. Today, applying generative AI to the textile supply chain at WTS.",
+    highlights: [
+      { value: "CVPR 2026", label: "PiuraNet poster at LatinX in AI" },
+      { value: "−98%", label: "validation time with agents + RAG" },
+      { value: "15 TB", label: "of weather data processed" },
+    ],
+    status: "Now: AI Analytics Engineer at WTS · Lima",
+    ctaMore: "Learn more",
+    ctaCv: "Download CV",
+    tags: ["Research", "AI agents · RAG · GraphRAG", "Computer Vision"],
+    ticker: ["AI agents", "RAG", "GraphRAG", "LangGraph", "Computer Vision", "Deep Learning", "Azure Data Factory", "MLOps", "Nowcasting", "AI for the textile industry"],
     ctaProjects: "View projects",
     ctaContact: "Get in touch",
   },
@@ -81,10 +93,26 @@ export const en = {
 
   about: {
     educationLabel: "Education",
+    credentialLabel: "View credential",
     certificationsLabel: "Certifications",
   },
 
+  skillsUi: { coreLabel: "Main stack", moreLabel: "Also", dragHint: "Drag to spin · tap a tool to filter", filterLabel: "Filter:", clearFilter: "Clear filter" },
+
+  experienceUi: { showMore: "Show more achievements", showLess: "Show less" },
+
   experience: [
+    {
+      company: "WTS — World Textile Sourcing, Inc.",
+      place: "Lima, Peru (hybrid)",
+      role: "AI Analytics Engineer",
+      period: "Sept. 2026 – Present",
+      bullets: [
+        "Develop generative AI solutions applied to the textile supply chain.",
+        "Design and implement multimodal AI agents to automate operational processes.",
+        "Build data pipelines in Azure Data Factory to integrate business data sources.",
+      ],
+    },
     {
       company: "Estación Científica Ramón Múgica",
       place: "Piura, Peru",
@@ -124,108 +152,44 @@ export const en = {
 
   skillGroups: [
     {
-      category: "Generative AI & Agentic Systems",
-      tone: "sky",
-      items: [
-        "LLMs",
-        "Agentic AI",
-        "RAG",
-        "Tool Calling",
-        "Prompt Engineering",
-        "Embeddings & Semantic Search",
-        "Fine-tuning / LoRA",
-        "NLP",
-        "OpenAI API",
-        "Gemini",
-      ],
+      category: "Generative AI & agents",
+      note: "Multimodal agents at WTS; LangGraph + RAG at UDEP",
+      core: ["LLMs", "Agentic AI", "RAG", "GraphRAG", "LangGraph"],
+      items: ["Tool Calling", "Prompt Engineering", "Embeddings & semantic search", "Fine-tuning / LoRA", "NLP", "OpenAI API", "Gemini"],
     },
     {
       category: "Machine Learning & Computer Vision",
-      tone: "orange",
-      items: ["PyTorch", "TensorFlow", "Scikit-learn", "Hugging Face Transformers", "OpenCV"],
+      note: "PiuraNet: U-Net, ConvLSTM, Swin Transformer, and diffusion",
+      core: ["PyTorch", "Hugging Face Transformers", "Computer Vision"],
+      items: ["TensorFlow", "Scikit-learn", "OpenCV", "Time series", "Anomaly detection"],
     },
     {
-      category: "Software Engineering & APIs",
-      tone: "sky",
-      items: ["Python", "JavaScript", "FastAPI", "Flask", "REST APIs", "Microservices", "Docker", "Git/GitHub"],
+      category: "Data & cloud",
+      note: "Up to 15 TB with Dask; Azure Data Factory pipelines",
+      core: ["SQL", "PostgreSQL", "Microsoft Azure", "Azure Data Factory"],
+      items: ["pgvector", "SQL Server", "MySQL", "Pandas / NumPy / Dask", "OCI", "AWS"],
     },
     {
-      category: "Data & Cloud",
-      tone: "orange",
-      items: [
-        "SQL",
-        "PostgreSQL",
-        "pgvector",
-        "SQL Server",
-        "MySQL",
-        "Pandas / NumPy / Dask",
-        "Microsoft Azure",
-        "OCI",
-        "AWS",
-      ],
+      category: "Software engineering & APIs",
+      note: "Backends for BioSpace and the legal system",
+      core: ["Python", "FastAPI", "Docker"],
+      items: ["JavaScript", "Flask", "REST APIs", "Microservices", "Git / GitHub"],
     },
     {
-      category: "MLOps & Experimentation",
-      tone: "sky",
-      items: ["MLflow", "Experiment Tracking", "Model Evaluation", "Reproducibility"],
+      category: "MLOps",
+      note: "Experiment traceability and reproducibility in PiuraNet",
+      core: ["MLflow", "Airflow"],
+      items: ["Experiment tracking", "Model evaluation", "Reproducibility"],
     },
     {
-      category: "Management & Methodologies",
-      tone: "orange",
-      items: [
-        "Agile / Scrum",
-        "PMI",
-        "Requirements Engineering",
-        "Process Modeling",
-        "Technical Documentation",
-      ],
+      category: "Management & methodologies",
+      note: "Project Management Office at UDEP",
+      core: ["Agile / Scrum", "PMI"],
+      items: ["Requirements engineering", "Process modeling (UML)", "Power BI", "Power Platform", "Technical documentation"],
     },
   ],
 
-  projects: [
-    {
-      id: "piuranet-precipitation",
-      title: "Precipitation Forecasting with Deep Neural Networks",
-      place: "Piura, Peru",
-      period: "Jun. 2025 – May 2026",
-      description:
-        "Design, development, and evaluation of Deep Learning models for precipitation nowcasting (U-Net, Swin Transformer, ConvLSTM, cGAN, and diffusion models) on multidimensional weather-radar data, with preprocessing pipelines in Airflow and experiment tracking with MLflow. Results presented at the LatinX in AI Workshop @ CVPR 2026 and WiCV @ ECCV 2026.",
-      tags: ["Deep Learning", "PyTorch", "Airflow", "MLflow", "Computer Vision"],
-      visual: "radar",
-      github: "",
-      link: "",
-      image: "",
-      video: "",
-    },
-    {
-      id: "biospace-nasa-space-apps",
-      title: "BioSpace — NASA Space Apps Challenge",
-      place: "",
-      period: "Oct. 2025",
-      description:
-        "AI solution for classifying and analyzing space-biology research articles with SciBERT and BioMedBERT. Includes embeddings, semantic search, and a RAG system on pgvector, integrated with FastAPI, PostgreSQL, Docker, and Azure.",
-      tags: ["RAG", "pgvector", "FastAPI", "Docker", "Azure"],
-      visual: "space",
-      github: "",
-      link: "",
-      image: "",
-      video: "",
-    },
-    {
-      id: "llm-rag-legal",
-      title: "LLM & RAG for Legal Documents — Piura Judicial System",
-      place: "",
-      period: "Aug. 2023 – Dec. 2023",
-      description:
-        "LLM-based application for intelligent legal-document search, with a RAG pipeline (embeddings, semantic search, and context retrieval) and LoRA fine-tuning of an open-source LLM adapted to the legal domain. Integrated via REST APIs and a backend connected to a database.",
-      tags: ["RAG", "LoRA", "Fine-tuning", "REST APIs"],
-      visual: "legal",
-      github: "",
-      link: "",
-      image: "",
-      video: "",
-    },
-  ],
+  projects: projectsEn,
   projectsPage: {
     eyebrow: "Projects",
     title: "Projects",
@@ -235,11 +199,58 @@ export const en = {
     backLabel: "Back to home",
   },
   projectsUi: {
+    deckHint: "Drag the card, use the arrows, or tap a project. The deck advances on its own.",
+    prevLabel: "Previous project",
+    nextLabel: "Next project",
+    seeAllLabel: "See all projects in detail",
+    detailsLabel: "View details",
+    backToDeck: "Back to projects",
+    problemLabel: "The challenge",
+    approachLabel: "How I solved it",
+    resultsLabel: "Results",
+    stackLabel: "Technologies",
+    githubCta: "View code on GitHub",
+    researchCta: "See in Research",
     exploreLabel: "Explore here",
     githubLabel: "View on GitHub",
     githubDisabledLabel: "Private project",
     closeMediaLabel: "Close enlarged view",
   },
+
+  graph: {
+    title: "Explore my profile",
+    lead: "Each node is part of my work. Pick a topic or one of its branches and the panel shows the detail.",
+    hint: "Tap a node to open it · drag nodes to play with the graph",
+    ariaLabel: "Profile graph",
+    backLabel: "Back to overview",
+  },
+
+  volunteering: [
+    {
+      org: "My Agents LATAM",
+      role: "Digital Communications Lead",
+      period: "Dec. 2026 – Present",
+      area: "Science and technology",
+      text: "I lead digital communications for My Agents LATAM, a Latin American community focused on AI agents: social media, digital content, and organizing .NET Conf 2026 Lima, including post-event communications for attendees.",
+    },
+    {
+      org: "Aspire Institute",
+      role: "Aspire Leader — Cohort 2",
+      period: "Mar. 2025 – May 2025",
+      area: "Education",
+      text: "Selected for the Aspire Leaders Program, a nonprofit initiative that grew out of Harvard University. Built a Deep Learning solution for a socioeconomic challenge and completed leadership training built on Harvard Business School resources. One of 5,463 finalists out of 26,441 participants.",
+    },
+    {
+      org: "Lalaquiz Social Project",
+      role: "Volunteer",
+      period: "2023",
+      area: "Education",
+      text: "Supported fundraising initiatives to build a school greenhouse in a rural community in Lalaquiz, Piura.",
+    },
+  ],
+
+  volunteeringUi: { title: "Volunteering" },
+  researchUi: { allLabel: "All", projectCta: "View project" },
 
   research: [
     {
@@ -285,12 +296,19 @@ export const en = {
       date: "2023",
       type: "Fellowship",
     },
+    {
+      title: "IEEE Member",
+      venue: "IEEE",
+      place: "",
+      date: "Current",
+      type: "Membership",
+    },
   ],
 
   contactCv: {
     windowPath: "cyndi@portfolio: ~/contact-and-cv",
     contactLabel: "Contact",
-    contactLead: "Have an AI, data, or automation project in mind? Reach out — I'd love to talk.",
+    contactLead: "Have an AI, data, or automation project, a research collaboration, or a talk in mind? Reach out — I'd love to talk.",
     linkLabels: { email: "Email", phone: "Phone", linkedin: "LinkedIn", github: "GitHub" },
     viewProfileLabel: "View profile",
     cvLabel: "Curriculum Vitae",
@@ -304,16 +322,23 @@ export const en = {
 
   aiChat: {
     anchorIntro:
-      "This portfolio includes an assistant connected to my own RAG system (embeddings + semantic retrieval over my experience and projects). The backend lives separately, in /rag-backend. Open it from the floating button in the bottom-right corner.",
+      "This portfolio includes an assistant with guided FAQs about my experience, projects, and research. Open it from the floating button in the bottom-right corner.",
     openButton: "Open assistant",
     closeLabel: "Close chat",
+    restartLabel: "Restart",
     panelHeader: "Assistant · Cyndi Silva Abanto",
     welcomeMessage:
-      "Hi, I'm this portfolio's assistant. Ask me about Cyndi's experience, projects, or research.",
+      "Hi! 👋 I'm the assistant for Cyndi's portfolio. Pick a topic to get started or type your question.",
+    fallbackMessage:
+      "I don't have an exact answer for that, but I can tell you about these topics. For anything specific, email Cyndi at nabanto18@gmail.com.",
+    thanksMessage:
+      "You're welcome! If you'd like to keep the conversation going with Cyndi, here's how to reach her.",
+    menuLabel: "Main menu",
+    suggestionsLabel: "Suggested questions",
     placeholder: "Type your question…",
     sendLabel: "Send",
     errorMessage:
-      "I couldn't reach the assistant yet. Connect the RAG backend in /rag-backend and set VITE_RAG_API_URL.",
+      "Couldn't reach the advanced assistant. Try the suggested questions.",
   },
 
   languageToggle: {

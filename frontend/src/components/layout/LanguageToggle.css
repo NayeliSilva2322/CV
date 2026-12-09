@@ -2,7 +2,7 @@
   position: fixed;
   top: 1.2rem;
   right: 1.2rem;
-  z-index: 55;
+  z-index: 70;
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -41,8 +41,4 @@
   background: var(--line);
 }
 
-@media (max-width: 900px) {
-  .lang-toggle {
-    right: 4.6rem;
-  }
-}
+

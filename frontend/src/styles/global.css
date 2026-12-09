@@ -120,3 +120,50 @@ img {
   background: var(--line);
   border-radius: 8px;
 }
+
+/* En pantallas táctiles el :hover se dispara al tocar: sin desplazamientos */
+@media (hover: none) {
+  .btn:hover,
+  .tag:hover,
+  .project-card:hover,
+  .chat-widget__chip:hover,
+  .chat-widget__fab:hover,
+  .ai-chat-anchor__cta:hover,
+  .lang-toggle:hover {
+    transform: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sin barras de scroll visibles: la web se navega por pantallas.
+   El contenido sigue siendo desplazable donde hace falta (móvil, panel). */
+html,
+body,
+.home__graph,
+.gx__panel-body {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.home__graph::-webkit-scrollbar,
+.gx__panel-body::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 961px) {
+  body:has(.ov) {
+    overflow: hidden;
+  }
+}

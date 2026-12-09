@@ -4,7 +4,7 @@ import Button from "../ui/Button";
 import Reveal from "../ui/Reveal";
 import "./ContactCV.css";
 
-export default function ContactCV() {
+export default function ContactCV({ embedded = false }) {
   const { t } = useI18n();
   const { profile, contactCv, sectionTitles } = t;
 
@@ -28,8 +28,8 @@ export default function ContactCV() {
   ].filter(Boolean);
 
   return (
-    <section id="contacto" className="section contact-cv">
-      <SectionHeading index="05" title={sectionTitles.contact} />
+    <section id={embedded ? undefined : "contacto"} className="section contact-cv">
+      {!embedded && <SectionHeading index="06" title={sectionTitles.contact} />}
 
       <Reveal as="div" className="window">
         <div className="window__bar">

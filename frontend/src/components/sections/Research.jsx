@@ -1,29 +1,86 @@
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
 import SectionHeading from "../ui/SectionHeading";
-import Reveal from "../ui/Reveal";
 import "./Research.css";
 
-export default function Research() {
+// Investigación: un logro destacado arriba, filtros por tipo y tarjetas con
+// lugar y fecha a la vista. Si un logro sale de un proyecto, la tarjeta lleva
+// a ese proyecto dentro del grafo.
+const TYPE_TONES = ["#22c3ff", "#ff7a29", "#8be0c0", "#c3b6ff", "#ffd166", "#ff8fb1"];
+
+export default function Research({ embedded = false, focus = null, onOpen }) {
   const { t } = useI18n();
+  const items = t.research;
+  const types = useMemo(() => [...new Set(items.map((r) => r.type))], [items]);
+  const [filter, setFilter] = useState(null);
+  const listRef = useRef(null);
+
+  // proyecto relacionado con cada logro (según projects[].research)
+  const projectFor = useMemo(() => {
+    const map = {};
+    t.projects.forEach((p, pi) => (p.research || []).forEach((ri) => { map[ri] = pi; }));
+    return map;
+  }, [t.projects]);
+
+  useEffect(() => {
+    if (focus == null) return;
+    setFilter(null);
+    requestAnimationFrame(() => {
+      listRef.current?.querySelector(`[data-index="${focus}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+  }, [focus]);
+
+  const tone = (type) => TYPE_TONES[types.indexOf(type) % TYPE_TONES.length];
+  const [featured, ...rest] = items.map((r, i) => ({ ...r, i }));
+  const visible = (filter ? [featured, ...rest].filter((r) => r.type === filter) : rest);
+
+  const card = (r, big = false) => {
+    const pi = projectFor[r.i];
+    return (
+      <li
+        key={r.i}
+        data-index={r.i}
+        className={`rs__card${big ? " rs__card--featured" : ""}${focus === r.i ? " rs__card--focus" : ""}`}
+        style={{ "--tone": tone(r.type) }}
+      >
+        <div className="rs__top">
+          <span className="rs__type"><span className="rs__dot" />{r.type}</span>
+          <span className="rs__date">{r.date}</span>
+        </div>
+        <p className="rs__title">{r.title}</p>
+        <p className="rs__venue">{r.venue}{r.place ? ` · ${r.place}` : ""}</p>
+        {pi != null && onOpen && (
+          <button type="button" className="rs__link" onClick={() => onOpen("proyectos", pi)}>
+            {t.researchUi.projectCta}: {t.projects[pi].title.split(" — ")[0]} →
+          </button>
+        )}
+      </li>
+    );
+  };
 
   return (
-    <section id="investigacion" className="section research">
-      <SectionHeading index="04" title={t.sectionTitles.research} />
+    <section id={embedded ? undefined : "investigacion"} className="section rs">
+      {!embedded && <SectionHeading index="04" title={t.sectionTitles.research} />}
 
-      <ul className="research__list">
-        {t.research.map((item, i) => (
-          <Reveal as="li" className="research__item" delay={i * 60} key={item.title}>
-            <span className="research__type">{item.type}</span>
-            <div className="research__body">
-              <p className="research__title">{item.title}</p>
-              <p className="research__venue">
-                {item.venue}
-                {item.place ? ` · ${item.place}` : ""}
-              </p>
-            </div>
-            <span className="research__date">{item.date}</span>
-          </Reveal>
+      <div className="rs__filters" role="group" aria-label={t.sectionTitles.research}>
+        {[null, ...types].map((ty) => (
+          <button
+            key={ty || "all"}
+            type="button"
+            aria-pressed={filter === ty}
+            className={`rs__filter${filter === ty ? " rs__filter--on" : ""}`}
+            style={ty ? { "--tone": tone(ty) } : undefined}
+            onClick={() => setFilter(ty)}
+          >
+            {ty ? <span className="rs__dot" /> : null}
+            {ty || t.researchUi.allLabel}
+          </button>
         ))}
+      </div>
+
+      <ul className="rs__list" ref={listRef}>
+        {!filter && card(featured, true)}
+        {visible.map((r) => card(r))}
       </ul>
     </section>
   );

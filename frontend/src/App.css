@@ -3,13 +3,22 @@
 }
 
 .app__main {
-  margin-left: var(--sidebar-w);
   width: 100%;
   min-width: 0;
 }
 
-@media (max-width: 900px) {
-  .app__main {
-    margin-left: 0;
-  }
+/* Pantalla 2 (grafo): capa a pantalla completa con su propio scroll */
+.home__graph {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--void);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.home__hero {
+  transform-origin: 50% 40%;
 }

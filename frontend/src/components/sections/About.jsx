@@ -3,13 +3,13 @@ import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
 import "./About.css";
 
-export default function About() {
+export default function About({ embedded = false }) {
   const { t } = useI18n();
   const { profile, about, sectionTitles } = t;
 
   return (
-    <section id="sobre-mi" className="section about">
-      <SectionHeading index="01" title={sectionTitles.about} />
+    <section id={embedded ? undefined : "sobre-mi"} className="section about">
+      {!embedded && <SectionHeading index="05" title={sectionTitles.about} />}
 
       <div className="about__grid">
         <Reveal as="div" className="about__text">
@@ -45,6 +45,11 @@ export default function About() {
               <li key={cert.name}>
                 <span className="about__list-title">{cert.name}</span>
                 <span className="about__list-period">{cert.date}</span>
+                {cert.url && (
+                  <a className="about__cred" href={cert.url} target="_blank" rel="noreferrer">
+                    {about.credentialLabel} ↗
+                  </a>
+                )}
               </li>
             ))}
           </ul>
