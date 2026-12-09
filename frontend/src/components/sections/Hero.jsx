@@ -40,6 +40,17 @@ export default function Hero() {
             </Button>
           </div>
 
+          {t.hero.highlights?.length > 0 && (
+            <ul className="hero__highlights">
+              {t.hero.highlights.map((item) => (
+                <li key={item.value}>
+                  <span className="hero__highlight-value">{item.value}</span>
+                  <span className="hero__highlight-label">{item.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
           <div className="hero__meta">
             <span>{profile.location}</span>
             <span className="hero__meta-sep">·</span>

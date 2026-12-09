@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useI18n } from "../i18n";
 import Tag from "../components/ui/Tag";
 import Reveal from "../components/ui/Reveal";
+import ProjectVisual from "../components/ui/ProjectVisual";
 import "./ProjectsPage.css";
 
 function BackArrow() {
@@ -91,7 +92,7 @@ export default function ProjectsPage() {
               ) : project.image ? (
                 <img src={project.image} alt={project.title} />
               ) : (
-                <span className="project-card__visual-label">{project.visual}</span>
+                <ProjectVisual type={project.visual} />
               )}
             </div>
 
@@ -156,7 +157,7 @@ export default function ProjectsPage() {
                 <div
                   className={`media-lightbox__fallback project-card__visual--${selectedMedia.project.visual}`}
                 >
-                  <span>{selectedMedia.project.visual}</span>
+                  <ProjectVisual type={selectedMedia.project.visual} />
                 </div>
               )}
             </div>

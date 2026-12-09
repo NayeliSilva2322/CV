@@ -311,3 +311,19 @@
     min-height: 190px;
   }
 }
+
+/* Ilustración SVG del proyecto (sustituye al antiguo patrón ::after) */
+.project-card__visual .project-visual,
+.media-lightbox__fallback .project-visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.project-card__visual::after,
+.media-lightbox__fallback::after {
+  display: none;
+}
+.media-lightbox__fallback {
+  position: relative;
+}

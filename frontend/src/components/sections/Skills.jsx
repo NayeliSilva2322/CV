@@ -9,7 +9,7 @@ export default function Skills() {
 
   return (
     <section id="skills" className="section skills">
-      <SectionHeading index="03" title={t.sectionTitles.skills} />
+      <SectionHeading index="04" title={t.sectionTitles.skills} />
 
       <div className="skills__grid">
         {t.skillGroups.map((group, i) => (

@@ -55,12 +55,6 @@ export default function Sidebar() {
   const handleNavigate = (id) => {
     setOpen(false);
 
-    if (id === "proyectos") {
-      navigate("/proyectos");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-
     if (onProjectsPage) {
       navigate(`/#${id}`);
       return;

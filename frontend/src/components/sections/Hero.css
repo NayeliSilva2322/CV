@@ -57,7 +57,8 @@
 .hero__content .hero__name,
 .hero__content .hero__lead,
 .hero__content .hero__actions,
-.hero__content .hero__meta {
+.hero__content .hero__meta,
+.hero__content .hero__highlights {
   opacity: 0;
   transform: translateY(16px);
   animation: hero-in 0.7s var(--ease-out) forwards;
@@ -67,7 +68,8 @@
 .hero__content .hero__name { animation-delay: 0.15s; }
 .hero__content .hero__lead { animation-delay: 0.3s; }
 .hero__content .hero__actions { animation-delay: 0.45s; }
-.hero__content .hero__meta { animation-delay: 0.55s; }
+.hero__content .hero__highlights { animation-delay: 0.52s; }
+.hero__content .hero__meta { animation-delay: 0.6s; }
 
 @keyframes hero-in {
   to {
@@ -106,6 +108,7 @@
   .hero__content .hero__lead,
   .hero__content .hero__actions,
   .hero__content .hero__meta,
+  .hero__content .hero__highlights,
   .hero__name {
     animation: none;
     opacity: 1;
@@ -127,6 +130,7 @@
 }
 
 .hero__meta {
+  margin-top: 1.4rem;
   font-family: var(--font-mono);
   font-size: var(--fs-small);
   color: var(--text-muted);
@@ -195,5 +199,43 @@
 
   .hero__photo {
     max-height: 280px;
+  }
+}
+
+/* Logros clave bajo los botones */
+.hero__highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 0;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--line);
+  max-width: 560px;
+}
+
+.hero__highlights li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hero__highlight-value {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.hero__highlight-label {
+  font-size: var(--fs-micro);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+@media (max-width: 520px) {
+  .hero__highlights {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
   }
 }

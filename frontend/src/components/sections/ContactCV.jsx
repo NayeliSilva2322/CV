@@ -29,7 +29,7 @@ export default function ContactCV() {
 
   return (
     <section id="contacto" className="section contact-cv">
-      <SectionHeading index="05" title={sectionTitles.contact} />
+      <SectionHeading index="06" title={sectionTitles.contact} />
 
       <Reveal as="div" className="window">
         <div className="window__bar">

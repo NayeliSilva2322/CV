@@ -8,10 +8,10 @@ export const es = {
     { id: "inicio", label: "Presentación" },
     { id: "sobre-mi", label: "Sobre mi" },
     { id: "experiencia", label: "Experiencia" },
+    { id: "proyectos", label: "Proyectos" },
     { id: "skills", label: "Skills" },
     { id: "investigacion", label: "Investigación" },
     { id: "contacto", label: "Contacto & CV" },
-    { id: "proyectos", label: "Proyectos" },
   ],
   sidebarStatus: "AI Analytics Engineer @ WTS",
 
@@ -60,6 +60,11 @@ export const es = {
 
   hero: {
     lead: "Construyo sistemas de IA de punta a punta — desde la ingesta y modelamiento de datos hasta agentes con LLMs, RAG y Computer Vision en producción. Hoy, aplicando IA generativa a la cadena de suministro textil en WTS.",
+    highlights: [
+      { value: "CVPR 2026", label: "Póster PiuraNet en LatinX in AI" },
+      { value: "−98%", label: "tiempo de validación con agentes + RAG" },
+      { value: "15 TB", label: "de datos meteorológicos procesados" },
+    ],
     ctaProjects: "Ver proyectos",
     ctaContact: "Contactar",
   },
@@ -78,6 +83,8 @@ export const es = {
     educationLabel: "Educación",
     certificationsLabel: "Certificaciones",
   },
+
+  experienceUi: { showMore: "Ver más logros", showLess: "Ver menos" },
 
   experience: [
     {
@@ -198,6 +205,7 @@ export const es = {
       description:
         "Diseño, desarrollo y evaluación de modelos de Deep Learning para precipitation nowcasting (U-Net, Swin Transformer, ConvLSTM, cGAN y modelos de difusión) sobre datos multidimensionales de radar meteorológico, con pipelines de preprocesamiento en Airflow y seguimiento de experimentos con MLflow. Resultados presentados en LatinX in AI Workshop @ CVPR 2026 y WiCV @ ECCV 2026.",
       tags: ["Deep Learning", "PyTorch", "Airflow", "MLflow", "Computer Vision"],
+      summary: "Nowcasting de lluvias con U-Net, ConvLSTM, Swin Transformer y modelos de difusión sobre radar meteorológico. Tesis financiada por CONCYTEC, presentada en CVPR y ECCV 2026.",
       visual: "radar",
       github: "",
       link: "",
@@ -212,6 +220,7 @@ export const es = {
       description:
         "Solución de IA para clasificación y análisis de artículos científicos de biología espacial con SciBERT y BioMedBERT. Incluye embeddings, búsqueda semántica y un sistema RAG sobre pgvector, integrado con FastAPI, PostgreSQL, Docker y Azure.",
       tags: ["RAG", "pgvector", "FastAPI", "Docker", "Azure"],
+      summary: "Clasificación de artículos de biología espacial con SciBERT y BioMedBERT, más un RAG sobre pgvector. Ranking nacional y mención honrosa.",
       visual: "space",
       github: "",
       link: "",
@@ -226,6 +235,7 @@ export const es = {
       description:
         "Aplicación basada en LLMs para consulta inteligente de documentos jurídicos, con pipeline de RAG (embeddings, búsqueda semántica y recuperación de contexto) y fine-tuning con LoRA sobre un LLM open-source adaptado al dominio legal. Integración mediante APIs REST y backend conectado a base de datos.",
       tags: ["RAG", "LoRA", "Fine-tuning", "REST APIs"],
+      summary: "Consulta de documentos jurídicos con un pipeline RAG y fine-tuning LoRA de un LLM open-source adaptado al dominio legal.",
       visual: "legal",
       github: "",
       link: "",
@@ -242,6 +252,7 @@ export const es = {
     backLabel: "Volver al inicio",
   },
   projectsUi: {
+    seeAllLabel: "Ver todos los proyectos con detalle",
     exploreLabel: "Explora aquí",
     githubLabel: "Ver en GitHub",
     githubDisabledLabel: "Proyecto privado",

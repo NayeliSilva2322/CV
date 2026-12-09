@@ -8,7 +8,7 @@ export default function Research() {
 
   return (
     <section id="investigacion" className="section research">
-      <SectionHeading index="04" title={t.sectionTitles.research} />
+      <SectionHeading index="05" title={t.sectionTitles.research} />
 
       <ul className="research__list">
         {t.research.map((item, i) => (
