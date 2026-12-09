@@ -337,7 +337,7 @@
 .ov__stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 760px;
+  max-width: min(640px, 100%);
   border-top: 1px solid var(--line);
   margin-top: 1rem;
 }
@@ -437,6 +437,31 @@
 
   .ov__stats {
     grid-template-columns: 1fr;
+  }
+
+  /* Botones apilados: uno por fila, mismo ancho, sin solaparse */
+  .ov__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+  }
+
+  .ov__cta {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .ov__ghost,
+  .ov__link {
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  .ov__link {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
   }
 
   .ov__stat + .ov__stat {

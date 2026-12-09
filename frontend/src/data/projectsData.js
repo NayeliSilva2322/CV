@@ -8,6 +8,7 @@ const GH = "https://github.com/NayeliSilva2322";
 export const projectsEs = [
   {
     id: "piuranet-precipitation",
+    image: "/projects/piuranet-radar.webp",
     title: "PiuraNet — Predicción de precipitaciones con Deep Learning",
     period: "Jun. 2025 – May. 2026",
     visual: "radar",
@@ -35,6 +36,7 @@ export const projectsEs = [
   },
   {
     id: "customer-support-agent",
+    image: "/projects/support-agent-flow.webp",
     title: "Agente de soporte técnico multimodal",
     period: "",
     visual: "agent",
@@ -88,6 +90,7 @@ export const projectsEs = [
   },
   {
     id: "phishing-smishing",
+    image: "/projects/phishing-shield.webp",
     title: "Detección de phishing y smishing con NLP",
     period: "Feb. 2025",
     visual: "shield",
@@ -159,6 +162,7 @@ export const projectsEs = [
   },
   {
     id: "people-counter",
+    image: "/projects/people-counter-heatmap.webp",
     title: "Detección y conteo de personas con YOLO",
     period: "",
     visual: "people",

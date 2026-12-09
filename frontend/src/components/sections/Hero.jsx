@@ -30,7 +30,7 @@ export default function Hero({ onOpen, hidden = false }) {
           .from(".ov__name-line > span", { yPercent: 110, duration: 1.1, stagger: 0.12 }, 0.1)
           .from(".ov__eyebrow", { opacity: 0, x: -16, duration: 0.8 }, 0.35)
           .from(".ov__lead", { opacity: 0, y: 18, duration: 0.9 }, 0.5)
-          .from(".ov__actions > *", { opacity: 0, y: 14, duration: 0.7, stagger: 0.08 }, 0.65)
+          .from(".ov__actions", { opacity: 0, y: 14, duration: 0.7 }, 0.65)
           .from(".ov__stat", { opacity: 0, y: 20, duration: 0.8, stagger: 0.08 }, 0.8)
           .from(".ov__portrait", { opacity: 0, scale: 0.94, duration: 1.3 }, 0.3)
           .from(".ov__radar", { opacity: 0, duration: 1.6, ease: "power2.out" }, 0.5)
