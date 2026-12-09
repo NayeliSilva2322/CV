@@ -4,7 +4,7 @@ import { useScrollCinema } from "../hooks/useScrollCinema";
 import Hero from "../components/sections/Hero";
 import About from "../components/sections/About";
 import Experience from "../components/sections/Experience";
-import FeaturedProjects from "../components/sections/FeaturedProjects";
+import ProjectDeck from "../components/sections/ProjectDeck";
 import Skills from "../components/sections/Skills";
 import Research from "../components/sections/Research";
 import ContactCV from "../components/sections/ContactCV";
@@ -30,7 +30,7 @@ export default function Home() {
       <Hero />
       <About />
       <Experience />
-      <FeaturedProjects />
+      <ProjectDeck />
       <Skills />
       <Research />
       <ContactCV />

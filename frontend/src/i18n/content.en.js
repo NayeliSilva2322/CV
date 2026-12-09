@@ -237,6 +237,9 @@ export const en = {
     backLabel: "Back to home",
   },
   projectsUi: {
+    deckHint: "Drag the top card to the side, use the arrows, or wait: the deck rotates on its own.",
+    prevLabel: "Previous project",
+    nextLabel: "Next project",
     seeAllLabel: "See all projects in detail",
     exploreLabel: "Explore here",
     githubLabel: "View on GitHub",

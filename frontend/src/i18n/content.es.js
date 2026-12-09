@@ -232,6 +232,9 @@ export const es = {
     backLabel: "Volver al inicio",
   },
   projectsUi: {
+    deckHint: "Arrastra la tarjeta de arriba hacia un lado, usa las flechas o espera: el mazo rota solo.",
+    prevLabel: "Proyecto anterior",
+    nextLabel: "Siguiente proyecto",
     seeAllLabel: "Ver todos los proyectos con detalle",
     exploreLabel: "Explora aquí",
     githubLabel: "Ver en GitHub",

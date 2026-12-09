@@ -76,6 +76,10 @@ export function useScrollCinema(rootRef, deps = []) {
       });
     });
 
+    // Otras secciones (p. ej. Experiencia) crean pins propios: ordenar y recalcular
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+
     // Los cambios de idioma o de layout mueven las posiciones de los triggers
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener("load", refresh);
