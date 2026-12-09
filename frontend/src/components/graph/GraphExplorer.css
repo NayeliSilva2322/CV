@@ -60,7 +60,7 @@
 
 .gx__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(420px, 1.15fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -209,7 +209,7 @@
 
 .gx__node--hub .gx__label {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
   fill: var(--text-primary);
 }
@@ -222,7 +222,7 @@
 }
 
 .gx__node--leaf .gx__label {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .gx__node:focus-visible .gx__dot,
@@ -410,3 +410,35 @@
     min-height: 0;
   }
 }
+
+/* Ramas: aparecen al abrir un tema */
+.gx__node--leaf .gx__node-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gx-leaf-in 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes gx-leaf-in {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+.gx__edge--leaf {
+  stroke-dasharray: 400;
+  animation: gx-edge-in 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes gx-edge-in {
+  from { stroke-dashoffset: 400; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gx__node--leaf .gx__node-body,
+  .gx__edge--leaf { animation: none; }
+}
+
+/* El mazo de proyectos dentro del panel, más compacto */
+.gx__panel .deck { height: 560px; }
+.gx__panel .deck__card { top: 44px; }
+.gx__panel .deck__visual { height: 150px; }
+.gx__panel .deck__desc { -webkit-line-clamp: 3; }

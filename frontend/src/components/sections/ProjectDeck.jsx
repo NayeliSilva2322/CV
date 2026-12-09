@@ -25,7 +25,7 @@ const layer = (depth) => ({
   zIndex: 10 - depth,
 });
 
-export default function ProjectDeck({ focus = null, onPickSkill, onOpen }) {
+export default function ProjectDeck({ focus = null, onOpen }) {
   const { t } = useI18n();
   const { projects, projectsUi } = t;
   const [order, setOrder] = useState(() => projects.map((_, i) => i));
@@ -153,7 +153,6 @@ export default function ProjectDeck({ focus = null, onPickSkill, onOpen }) {
         ui={projectsUi}
         research={t.research}
         onBack={() => { rotateTo(detail); setDetail(null); }}
-        onPickSkill={onPickSkill}
         onOpen={onOpen}
       />
     );
@@ -258,7 +257,7 @@ export default function ProjectDeck({ focus = null, onPickSkill, onOpen }) {
 
 // Vista de detalle: el reto, cómo se resolvió, resultados y tecnologías.
 // Las tecnologías llevan a Skills filtrado; la investigación, a su tarjeta.
-function ProjectDetail({ project: p, accent, ui, research, onBack, onPickSkill, onOpen }) {
+function ProjectDetail({ project: p, accent, ui, research, onBack, onOpen }) {
   const rootRef = useRef(null);
   useLayoutEffect(() => {
     const el = rootRef.current;
@@ -304,7 +303,7 @@ function ProjectDetail({ project: p, accent, ui, research, onBack, onPickSkill, 
           <h4>{ui.stackLabel}</h4>
           <div className="pd__skills">
             {p.skills.map((s) => (
-              <button type="button" key={s} className="pd__skill" onClick={() => onPickSkill?.(s)}>{s}</button>
+              <span key={s} className="pd__skill">{s}</span>
             ))}
           </div>
         </section>

@@ -208,7 +208,7 @@ export const en = {
     problemLabel: "The challenge",
     approachLabel: "How I solved it",
     resultsLabel: "Results",
-    stackLabel: "Technologies — tap one to see where else I use it",
+    stackLabel: "Technologies",
     githubCta: "View code on GitHub",
     researchCta: "See in Research",
     exploreLabel: "Explore here",

@@ -203,7 +203,7 @@ export const es = {
     problemLabel: "El reto",
     approachLabel: "Cómo lo resolví",
     resultsLabel: "Resultados",
-    stackLabel: "Tecnologías — toca una para ver dónde más la uso",
+    stackLabel: "Tecnologías",
     githubCta: "Ver código en GitHub",
     researchCta: "Ver en Investigación",
     exploreLabel: "Explora aquí",

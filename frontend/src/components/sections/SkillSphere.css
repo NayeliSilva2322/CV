@@ -22,7 +22,6 @@
 }
 
 .sphere__tag {
-  cursor: pointer;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -196,11 +195,6 @@
   opacity: 1 !important;
 }
 
-.sphere__core li {
-  padding: 0;
-  background: none;
-  border: none;
-}
 
 .sphere__pick {
   font-family: var(--font-body);

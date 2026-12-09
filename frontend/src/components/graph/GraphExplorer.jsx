@@ -19,12 +19,12 @@ import "./GraphExplorer.css";
 // - Los nodos flotan suavemente y se pueden arrastrar (vuelven con un resorte).
 // - Con "reducir movimiento": sin flotación ni giro animado.
 
-const VB_W = 900;
-const VB_H = 720;
-const CX = 420;
-const CY = 360;
-const R_HUB = 200;
-const R_LEAF = 330;
+const VB_W = 740;
+const VB_H = 600;
+const CX = 230;
+const CY = 300;
+const R_HUB = 150;
+const R_BRANCH = 195; // las ramas salen en abanico desde su tema
 
 const PANELS = {
   proyectos: ProjectDeck,
@@ -41,8 +41,6 @@ export default function GraphExplorer({ active = true, onBack }) {
   const [hub, setHub] = useState("proyectos");
   const [focus, setFocus] = useState(null);
   const [hover, setHover] = useState(null);
-  // Herramienta elegida en la esfera de Skills (filtro cruzado)
-  const [skill, setSkill] = useState(null);
   const svgRef = useRef(null);
   const nodeEls = useRef({});
   const edgeEls = useRef({});
@@ -77,46 +75,31 @@ export default function GraphExplorer({ active = true, onBack }) {
       nodes.push({ id: hid, kind: "hub", hub: hid, label: titles[hid], base, r: R_HUB });
       edges.push({ id: `root-${hid}`, a: "root", b: hid, hub: hid });
       const list = leaves[hid];
-      const spread = Math.min(1.5, 0.24 * list.length);
+      const spread = Math.min(2.1, 0.36 * list.length);
       list.forEach((label, i) => {
         const off = list.length === 1 ? 0 : -spread / 2 + (spread * i) / (list.length - 1);
         const id = `${hid}:${i}`;
-        nodes.push({ id, kind: "leaf", hub: hid, index: i, label, base: base + off, r: R_LEAF });
+        nodes.push({ id, kind: "leaf", hub: hid, index: i, label, base, off, r: R_BRANCH });
         edges.push({ id: `${hid}-${id}`, a: hid, b: id, hub: hid });
       });
     });
     return { nodes, edges, titles };
   }, [t]);
 
-  // Qué proyectos, puestos y voluntariados usan una herramienta
-  const related = useMemo(() => {
-    if (!skill) return [];
-    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const terms = new Set([skill]);
-    skill.split(" / ").forEach((x) => terms.add(x.trim()));
-    const words = skill.split(" ");
-    if (words.length > 1 && words[words.length - 1].length > 3) terms.add(words[words.length - 1]);
-    const rx = [...terms].map((x) => new RegExp(`(^|[^\\p{L}])${esc(x)}($|[^\\p{L}])`, "iu"));
-    const hit = (text) => rx.some((re) => re.test(text));
-    const out = [];
-    t.projects.forEach((p, i) => {
-      const own = [...(p.skills || []), ...p.tags].some((x) => x.toLowerCase() === skill.toLowerCase());
-      if (own || hit(`${p.description} ${(p.details?.approach || []).join(" ")}`)) out.push({ hub: "proyectos", index: i, label: p.title.split(" — ")[0] });
-    });
-    t.experience.forEach((j, i) => {
-      if (hit(`${j.role} ${j.bullets.join(" ")}`)) out.push({ hub: "experiencia", index: i, label: `${j.role.split(" — ")[0]} · ${j.company.split(" — ")[0]}` });
-    });
-    t.volunteering.forEach((v, i) => {
-      if (hit(v.text)) out.push({ hub: "voluntariado", index: i, label: v.org });
-    });
-    return out;
-  }, [skill, t]);
-  const relatedIds = useMemo(() => new Set(related.map((x) => `${x.hub}:${x.index}`)), [related]);
-
   const posOf = useCallback((node, time) => {
     const a = node.base - angle.current.value;
-    let x = CX + Math.cos(a) * node.r;
-    let y = CY + Math.sin(a) * node.r * 0.92;
+    let x;
+    let y;
+    if (node.kind === "leaf") {
+      // posición del tema y, desde ahí, la rama en abanico
+      const hx = CX + Math.cos(a) * R_HUB;
+      const hy = CY + Math.sin(a) * R_HUB;
+      x = hx + Math.cos(a + node.off) * node.r;
+      y = hy + Math.sin(a + node.off) * node.r;
+    } else {
+      x = CX + Math.cos(a) * node.r;
+      y = CY + Math.sin(a) * node.r;
+    }
     const o = offsets.current[node.id];
     if (o) { x += o.x; y += o.y; }
     if (time != null && node.kind !== "root") {
@@ -184,11 +167,6 @@ export default function GraphExplorer({ active = true, onBack }) {
     }
   }, [graph]);
 
-  const pickSkill = useCallback((label) => {
-    setSkill(label);
-    if (hub !== "skills") select("skills");
-  }, [hub, select]);
-
   // Ángulo inicial y peticiones desde el menú lateral
   useEffect(() => {
     const node = graph.nodes.find((n) => n.id === hub);
@@ -249,7 +227,7 @@ export default function GraphExplorer({ active = true, onBack }) {
   };
 
   const Panel = PANELS[hub];
-  const isLit = (n) => n.kind === "root" || n.hub === hub || n.id === hover || relatedIds.has(n.id);
+  const isLit = (n) => n.kind === "root" || n.hub === hub || n.id === hover;
 
   return (
     <section id="explorar" className="gx">
@@ -274,19 +252,19 @@ export default function GraphExplorer({ active = true, onBack }) {
               </radialGradient>
               <clipPath id="gx-avatar"><circle r="46" /></clipPath>
             </defs>
-            <circle cx={CX} cy={CY} r={R_LEAF + 40} fill="url(#gx-glow)" pointerEvents="none" />
+            <circle cx={CX} cy={CY} r={R_HUB + 120} fill="url(#gx-glow)" pointerEvents="none" />
             <circle cx={CX} cy={CY} r={R_HUB} className="gx__orbit" />
-            <circle cx={CX} cy={CY} r={R_LEAF} className="gx__orbit gx__orbit--outer" />
+            
 
-            {graph.edges.map((e) => (
+            {graph.edges.filter((e) => !e.b.includes(":") || e.hub === hub).map((e) => (
               <line
                 key={e.id}
                 ref={(el) => { edgeEls.current[e.id] = el; }}
-                className={`gx__edge${e.hub === hub ? " gx__edge--on" : ""}${relatedIds.has(e.b) ? " gx__edge--related" : ""}`}
+                className={`gx__edge${e.hub === hub ? " gx__edge--on" : ""}${e.b.includes(":") ? " gx__edge--leaf" : ""}`}
               />
             ))}
 
-            {graph.nodes.map((n) => {
+            {graph.nodes.filter((n) => n.kind !== "leaf" || n.hub === hub).map((n) => {
               const selectedLeaf = n.kind === "leaf" && n.hub === hub && n.index === focus;
               const cls = [
                 "gx__node",
@@ -294,9 +272,8 @@ export default function GraphExplorer({ active = true, onBack }) {
                 isLit(n) ? "gx__node--lit" : "",
                 n.id === hub ? "gx__node--active" : "",
                 selectedLeaf ? "gx__node--focus" : "",
-                relatedIds.has(n.id) ? "gx__node--related" : "",
               ].join(" ");
-              const showLabel = n.kind !== "leaf" || n.hub === hub || n.id === hover || relatedIds.has(n.id);
+              const showLabel = true;
               return (
                 <g
                   key={n.id}
@@ -315,6 +292,7 @@ export default function GraphExplorer({ active = true, onBack }) {
                     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(n); }
                   }}
                 >
+                  <g className="gx__node-body" style={n.kind === "leaf" ? { animationDelay: `${n.index * 45}ms` } : undefined}>
                   {n.kind !== "root" && <circle r={n.kind === "hub" ? 44 : 22} className="gx__hit" />}
                   {n.kind === "root" ? (
                     <>
@@ -334,6 +312,7 @@ export default function GraphExplorer({ active = true, onBack }) {
                       {n.label.length > 24 ? `${n.label.slice(0, 23)}…` : n.label}
                     </text>
                   )}
+                  </g>
                 </g>
               );
             })}
@@ -347,15 +326,7 @@ export default function GraphExplorer({ active = true, onBack }) {
             <h3>{graph.titles[hub]}</h3>
           </div>
           <div className="gx__panel-body" key={hub}>
-            <Panel
-              embedded
-              focus={focus}
-              skill={skill}
-              related={related}
-              onPickSkill={pickSkill}
-              onClearSkill={() => setSkill(null)}
-              onOpen={select}
-            />
+            <Panel embedded focus={focus} onOpen={select} />
           </div>
         </aside>
       </div>
