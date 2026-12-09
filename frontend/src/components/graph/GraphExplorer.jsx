@@ -34,7 +34,7 @@ const PANELS = {
   contacto: ContactCV,
 };
 
-export default function GraphExplorer() {
+export default function GraphExplorer({ active = true, onBack }) {
   const { t, lang } = useI18n();
   const [hub, setHub] = useState("proyectos");
   const [focus, setFocus] = useState(null);
@@ -127,9 +127,10 @@ export default function GraphExplorer() {
     });
     if (svgRef.current) io.observe(svgRef.current);
     draw();
-    raf = requestAnimationFrame(loop);
+    if (active) raf = requestAnimationFrame(loop);
+    else visible = false;
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
-  }, [graph, posOf]);
+  }, [graph, posOf, active]);
 
   // ---- Selección: girar el grafo para acercar el tema elegido al panel ----
   const select = useCallback((hubId, leafIndex = null) => {
@@ -147,7 +148,7 @@ export default function GraphExplorer() {
     if (reduce) angle.current.value = target;
     else gsap.to(angle.current, { value: target, duration: 1.1, ease: "expo.inOut" });
     // en móvil, llevar al panel
-    if (window.matchMedia("(max-width: 900px)").matches) {
+    if (window.matchMedia("(max-width: 900px)").matches && leafIndex != null) {
       panelRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
   }, [graph]);
@@ -216,7 +217,13 @@ export default function GraphExplorer() {
   return (
     <section id="explorar" className="gx">
       <header className="gx__intro">
-        <h2>{t.graph.title}</h2>
+        {onBack && (
+          <button type="button" className="gx__back" onClick={onBack}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            {t.graph.backLabel}
+          </button>
+        )}
+        <h2 id="gx-title">{t.graph.title}</h2>
         <p>{t.graph.lead}</p>
       </header>
 

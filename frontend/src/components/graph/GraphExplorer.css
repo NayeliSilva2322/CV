@@ -1,13 +1,49 @@
 .gx {
   position: relative;
   min-height: 100vh;
-  padding: 4.5rem var(--gutter) 3rem;
+  padding: 1.4rem clamp(1.25rem, 4vw, 3.5rem) 3rem;
   box-sizing: border-box;
 }
 
 .gx__intro {
   max-width: 62ch;
   margin-bottom: 1.5rem;
+}
+
+.gx__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem 0 0.9rem;
+  margin-bottom: 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.gx__back svg {
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gx__back:hover {
+    border-color: var(--accent-sky);
+  }
+  .gx__back:hover svg {
+    transform: translateX(-3px);
+  }
+}
+
+.gx__back:focus-visible {
+  outline: 2px solid var(--accent-sky);
+  outline-offset: 3px;
 }
 
 .gx__intro h2 {
