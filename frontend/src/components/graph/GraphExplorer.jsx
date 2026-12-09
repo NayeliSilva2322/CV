@@ -41,6 +41,8 @@ export default function GraphExplorer({ active = true, onBack }) {
   const [hub, setHub] = useState("proyectos");
   const [focus, setFocus] = useState(null);
   const [hover, setHover] = useState(null);
+  // Herramienta elegida en la esfera de Skills: { label, gi } (3.er nivel del grafo)
+  const [skill, setSkill] = useState(null);
   const svgRef = useRef(null);
   const nodeEls = useRef({});
   const edgeEls = useRef({});
@@ -83,14 +85,28 @@ export default function GraphExplorer({ active = true, onBack }) {
         edges.push({ id: `${hid}-${id}`, a: hid, b: id, hub: hid });
       });
     });
+    if (skill && hub === "skills") {
+      const parent = nodes.find((n) => n.id === `skills:${skill.gi}`);
+      if (parent) {
+        nodes.push({ id: "tool", kind: "tool", hub: "skills", label: skill.label, base: parent.base, off: parent.off, r: parent.r, parent: parent.id });
+        edges.push({ id: "tool-edge", a: parent.id, b: "tool", hub: "skills" });
+      }
+    }
     return { nodes, edges, titles };
-  }, [t]);
+  }, [t, skill, hub]);
 
   const posOf = useCallback((node, time) => {
     const a = node.base - angle.current.value;
     let x;
     let y;
-    if (node.kind === "leaf") {
+    if (node.kind === "tool") {
+      // 3.er nivel: sigue la dirección de su rama, un poco más afuera
+      const hx = CX + Math.cos(a) * R_HUB;
+      const hy = CY + Math.sin(a) * R_HUB;
+      const la = a + node.off;
+      x = hx + Math.cos(la) * (node.r + 105);
+      y = hy + Math.sin(la) * (node.r + 105);
+    } else if (node.kind === "leaf") {
       // posición del tema y, desde ahí, la rama en abanico
       const hx = CX + Math.cos(a) * R_HUB;
       const hy = CY + Math.sin(a) * R_HUB;
@@ -148,6 +164,7 @@ export default function GraphExplorer({ active = true, onBack }) {
 
   // ---- Selección: girar el grafo para acercar el tema elegido al panel ----
   const select = useCallback((hubId, leafIndex = null) => {
+    if (hubId !== "skills") setSkill(null);
     setHub(hubId);
     setFocus(leafIndex);
     announceHub(hubId);
@@ -167,12 +184,24 @@ export default function GraphExplorer({ active = true, onBack }) {
     }
   }, [graph]);
 
+  // Un clic fuera de la esfera / del filtro quita la herramienta elegida
+  useEffect(() => {
+    if (!skill) return undefined;
+    const onDown = (e) => {
+      if (e.target.closest?.("[data-skill-keep]")) return;
+      setSkill(null);
+    };
+    window.addEventListener("pointerdown", onDown);
+    return () => window.removeEventListener("pointerdown", onDown);
+  }, [skill]);
+
   // Ángulo inicial y peticiones desde el menú lateral
+  // (solo al montar y al cambiar de idioma: el giro animado lo hace select)
   useEffect(() => {
     const node = graph.nodes.find((n) => n.id === hub);
     if (node) angle.current.value = node.base;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [graph]);
+  }, [t]);
 
   useEffect(() => {
     const onReq = (e) => { if (HUB_IDS.includes(e.detail)) select(e.detail); };
@@ -196,7 +225,7 @@ export default function GraphExplorer({ active = true, onBack }) {
     return pt.matrixTransform(svg.getScreenCTM().inverse());
   };
   const onNodeDown = (e, node) => {
-    if (node.kind === "root") return;
+    if (node.kind === "root" || node.kind === "tool") return;
     const p = toSvg(e);
     const o = offsets.current[node.id] || (offsets.current[node.id] = { x: 0, y: 0 });
     gsap.killTweensOf(o);
@@ -221,6 +250,7 @@ export default function GraphExplorer({ active = true, onBack }) {
     if (!d || !d.moved) activate(node);
   };
   const activate = (node) => {
+    if (node.kind === "tool") return;
     if (node.kind === "root") { onBack?.(); return; }
     if (node.kind === "hub") select(node.hub);
     else if (node.kind === "leaf") select(node.hub, node.index);
@@ -228,6 +258,7 @@ export default function GraphExplorer({ active = true, onBack }) {
 
   const Panel = PANELS[hub];
   const isLit = (n) => n.kind === "root" || n.hub === hub || n.id === hover;
+  const toolParent = skill && hub === "skills" ? `skills:${skill.gi}` : null;
 
   return (
     <section id="explorar" className="gx">
@@ -256,22 +287,22 @@ export default function GraphExplorer({ active = true, onBack }) {
             <circle cx={CX} cy={CY} r={R_HUB} className="gx__orbit" />
             
 
-            {graph.edges.filter((e) => !e.b.includes(":") || e.hub === hub).map((e) => (
+            {graph.edges.filter((e) => !(e.b.includes(":") || e.b === "tool") || e.hub === hub).map((e) => (
               <line
                 key={e.id}
                 ref={(el) => { edgeEls.current[e.id] = el; }}
-                className={`gx__edge${e.hub === hub ? " gx__edge--on" : ""}${e.b.includes(":") ? " gx__edge--leaf" : ""}`}
+                className={`gx__edge${e.hub === hub ? " gx__edge--on" : ""}${e.b.includes(":") ? " gx__edge--leaf" : ""}${e.b === "tool" ? " gx__edge--tool" : ""}`}
               />
             ))}
 
-            {graph.nodes.filter((n) => n.kind !== "leaf" || n.hub === hub).map((n) => {
+            {graph.nodes.filter((n) => (n.kind !== "leaf" && n.kind !== "tool") || n.hub === hub).map((n) => {
               const selectedLeaf = n.kind === "leaf" && n.hub === hub && n.index === focus;
               const cls = [
                 "gx__node",
                 `gx__node--${n.kind}`,
                 isLit(n) ? "gx__node--lit" : "",
                 n.id === hub ? "gx__node--active" : "",
-                selectedLeaf ? "gx__node--focus" : "",
+                selectedLeaf || n.id === toolParent ? "gx__node--focus" : "",
               ].join(" ");
               const showLabel = true;
               return (
@@ -279,8 +310,9 @@ export default function GraphExplorer({ active = true, onBack }) {
                   key={n.id}
                   ref={(el) => { nodeEls.current[n.id] = el; }}
                   className={cls}
-                  role="button"
-                  tabIndex={0}
+                  role={n.kind === "tool" ? undefined : "button"}
+                  tabIndex={n.kind === "tool" ? undefined : 0}
+                  data-skill-keep={n.kind === "tool" ? "" : undefined}
                   aria-label={n.kind === "root" ? t.graph.backLabel : n.label}
                   aria-pressed={n.kind === "hub" ? n.id === hub : undefined}
                   onPointerDown={(e) => onNodeDown(e, n)}
@@ -293,20 +325,20 @@ export default function GraphExplorer({ active = true, onBack }) {
                   }}
                 >
                   <g className="gx__node-body" style={n.kind === "leaf" ? { animationDelay: `${n.index * 45}ms` } : undefined}>
-                  {n.kind !== "root" && <circle r={n.kind === "hub" ? 44 : 22} className="gx__hit" />}
+                  {n.kind !== "root" && n.kind !== "tool" && <circle r={n.kind === "hub" ? 44 : 22} className="gx__hit" />}
                   {n.kind === "root" ? (
                     <>
                       <circle r="52" className="gx__root-ring" />
                       <image href="/profile/photo.png" x="-46" y="-46" width="92" height="92" clipPath="url(#gx-avatar)" preserveAspectRatio="xMidYMin slice" />
                     </>
                   ) : (
-                    <circle r={n.kind === "hub" ? 26 : 8} className="gx__dot" />
+                    <circle r={n.kind === "hub" ? 26 : n.kind === "tool" ? 11 : 8} className="gx__dot" />
                   )}
                   {n.kind === "hub" && <circle r="34" className="gx__halo" />}
                   {showLabel && (
                     <text
                       className="gx__label"
-                      y={n.kind === "root" ? 80 : n.kind === "hub" ? 54 : 30}
+                      y={n.kind === "root" ? 80 : n.kind === "hub" ? 54 : n.kind === "tool" ? 34 : 30}
                       textAnchor="middle"
                     >
                       {n.label.length > 24 ? `${n.label.slice(0, 23)}…` : n.label}
@@ -326,7 +358,14 @@ export default function GraphExplorer({ active = true, onBack }) {
             <h3>{graph.titles[hub]}</h3>
           </div>
           <div className="gx__panel-body" key={hub}>
-            <Panel embedded focus={focus} onOpen={select} />
+            <Panel
+              embedded
+              focus={focus}
+              onOpen={select}
+              skill={skill?.label || null}
+              onPickSkill={(label, gi) => setSkill({ label, gi })}
+              onClearSkill={() => setSkill(null)}
+            />
           </div>
         </aside>
       </div>

@@ -97,7 +97,7 @@ export const en = {
     certificationsLabel: "Certifications",
   },
 
-  skillsUi: { coreLabel: "Main stack", moreLabel: "Also", dragHint: "Drag the sphere to spin it", relatedTitle: "Where I use", clearFilter: "Clear filter", pickHint: "Tap a tool on the sphere to see which projects and roles use it.", noRelated: "Nothing is linked to this tool yet." },
+  skillsUi: { coreLabel: "Main stack", moreLabel: "Also", dragHint: "Drag to spin · tap a tool to filter", filterLabel: "Filter:", clearFilter: "Clear filter" },
 
   experienceUi: { showMore: "Show more achievements", showLess: "Show less" },
 

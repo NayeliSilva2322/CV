@@ -22,6 +22,7 @@
 }
 
 .sphere__tag {
+  cursor: pointer;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -301,4 +302,58 @@
 .sphere__none {
   font-size: var(--fs-small);
   color: var(--text-muted);
+}
+
+/* Filtro activo: herramienta elegida */
+.sphere__tag--dim {
+  filter: saturate(0.3);
+}
+
+.sphere__core li.is-picked {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #1a0b00;
+}
+
+.sphere__more-item {
+  color: var(--text-secondary);
+}
+
+.sphere__more-picked {
+  color: var(--accent-orange);
+  font-weight: 600;
+}
+
+.sphere__filter {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 122, 41, 0.6);
+  background: rgba(255, 122, 41, 0.1);
+  font-size: var(--fs-small);
+  color: var(--text-secondary);
+}
+
+.sphere__filter strong {
+  color: var(--accent-orange);
+}
+
+.sphere__filter button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 122, 41, 0.2);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.sphere__filter button:focus-visible {
+  outline: 2px solid var(--accent-sky);
+  outline-offset: 2px;
 }

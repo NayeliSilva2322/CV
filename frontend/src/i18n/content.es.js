@@ -92,7 +92,7 @@ export const es = {
     certificationsLabel: "Certificaciones",
   },
 
-  skillsUi: { coreLabel: "Uso principal", moreLabel: "También", dragHint: "Arrastra la esfera para girarla", relatedTitle: "Dónde uso", clearFilter: "Quitar filtro", pickHint: "Toca una herramienta de la esfera para ver en qué proyectos y trabajos la uso.", noRelated: "No hay elementos enlazados con esta herramienta todavía." },
+  skillsUi: { coreLabel: "Uso principal", moreLabel: "También", dragHint: "Arrastra para girar · toca una herramienta para filtrar", filterLabel: "Filtro:", clearFilter: "Quitar filtro" },
 
   experienceUi: { showMore: "Ver más logros", showLess: "Ver menos" },
 

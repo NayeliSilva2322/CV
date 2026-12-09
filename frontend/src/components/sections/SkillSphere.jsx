@@ -12,11 +12,22 @@ import "./SkillSphere.css";
 
 const TONES = ["#22c3ff", "#ff7a29", "#8be0c0", "#c3b6ff", "#ffd166", "#ff8fb1"];
 
-export default function SkillSphere({ embedded = false, focus = null }) {
+export default function SkillSphere({ embedded = false, focus = null, skill = null, onPickSkill, onClearSkill }) {
   const { t } = useI18n();
   const groups = t.skillGroups;
   const [active, setActive] = useState(focus ?? 0);
   useEffect(() => { if (focus != null) setActive(focus); }, [focus]);
+  // Al elegir una herramienta, mostrar su categoría
+  useEffect(() => {
+    if (!skill) return;
+    const gi = groups.findIndex((g) => [...g.core, ...g.items].includes(skill));
+    if (gi >= 0) setActive(gi);
+  }, [skill, groups]);
+  // Mientras hay una herramienta elegida, la esfera se queda quieta
+  const frozen = useRef(false);
+  frozen.current = Boolean(skill);
+  const pickRef = useRef(onPickSkill);
+  pickRef.current = onPickSkill;
   const stageRef = useRef(null);
   const tagRefs = useRef([]);
 
@@ -66,6 +77,7 @@ export default function SkillSphere({ embedded = false, focus = null }) {
     };
 
     const loop = () => {
+      if (frozen.current && !dragging) { vx = 0; vy = 0; render(); raf = visible ? requestAnimationFrame(loop) : 0; return; }
       if (!dragging) {
         ry += vy;
         rx += vx;
@@ -77,7 +89,9 @@ export default function SkillSphere({ embedded = false, focus = null }) {
       raf = visible ? requestAnimationFrame(loop) : 0;
     };
 
+    let downAt = null;
     const onDown = (e) => {
+      downAt = { x: e.clientX, y: e.clientY, target: e.target };
       dragging = true;
       last = { x: e.clientX, y: e.clientY };
       stage.setPointerCapture(e.pointerId);
@@ -93,7 +107,16 @@ export default function SkillSphere({ embedded = false, focus = null }) {
       vx = -dy * 0.004;
       if (reduce) render();
     };
-    const onUp = () => { dragging = false; last = null; };
+    const onUp = (e) => {
+      dragging = false;
+      last = null;
+      // un toque sin arrastre sobre una herramienta la elige
+      if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 5) {
+        const tag = downAt.target.closest?.(".sphere__tag");
+        if (tag) pickRef.current?.(tag.dataset.label, Number(tag.dataset.gi));
+      }
+      downAt = null;
+    };
 
     stage.addEventListener("pointerdown", onDown);
     stage.addEventListener("pointermove", onMove);
@@ -125,12 +148,14 @@ export default function SkillSphere({ embedded = false, focus = null }) {
       {!embedded && <SectionHeading index="03" title={t.sectionTitles.skills} />}
 
       <div className="sphere-layout">
-        <div className="sphere" ref={stageRef} aria-hidden="true">
+        <div className={`sphere${skill ? " sphere--frozen" : ""}`} ref={stageRef} aria-hidden="true" data-skill-keep="">
           {tags.map((tag, i) => (
             <span
               key={`${tag.label}-${i}`}
               ref={(el) => { tagRefs.current[i] = el; }}
-              className={`sphere__tag${tag.gi === active ? " sphere__tag--on" : ""}${tag.core ? " sphere__tag--core" : ""}`}
+              data-label={tag.label}
+              data-gi={tag.gi}
+              className={`sphere__tag${tag.gi === active ? " sphere__tag--on" : ""}${tag.core ? " sphere__tag--core" : ""}${skill === tag.label ? " sphere__tag--picked" : ""}${skill && skill !== tag.label ? " sphere__tag--dim" : ""}`}
               style={{ "--tone": TONES[tag.gi % TONES.length] }}
             >
               {tag.label}
@@ -158,14 +183,24 @@ export default function SkillSphere({ embedded = false, focus = null }) {
           </div>
 
           <div className="sphere__detail" role="tabpanel" key={active} style={{ "--tone": TONES[active % TONES.length] }}>
+            {skill && (
+              <div className="sphere__filter" data-skill-keep="">
+                <span>{t.skillsUi.filterLabel}</span>
+                <strong>{skill}</strong>
+                <button type="button" onClick={onClearSkill} aria-label={t.skillsUi.clearFilter}>✕</button>
+              </div>
+            )}
             <p className="sphere__title" style={{ "--tone": TONES[active % TONES.length] }}>{group.category}</p>
             <p className="sphere__note">{group.note}</p>
             <ul className="sphere__core" aria-label={t.skillsUi.coreLabel}>
-              {group.core.map((item) => <li key={item}>{item}</li>)}
+              {group.core.map((item) => <li key={item} className={skill === item ? "is-picked" : undefined}>{item}</li>)}
             </ul>
             {group.items.length > 0 && (
               <p className="sphere__more">
-                <span>{t.skillsUi.moreLabel}:</span> {group.items.join(", ")}
+                <span>{t.skillsUi.moreLabel}:</span>{" "}
+                {group.items.map((it, k) => (
+                  <span key={it} className={skill === it ? "sphere__more-picked" : "sphere__more-item"}>{it}{k < group.items.length - 1 ? ", " : ""}</span>
+                ))}
               </p>
             )}
           </div>

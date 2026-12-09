@@ -442,3 +442,29 @@
 .gx__panel .deck__card { top: 44px; }
 .gx__panel .deck__visual { height: 150px; }
 .gx__panel .deck__desc { -webkit-line-clamp: 3; }
+
+/* 3.er nivel: herramienta elegida en la esfera */
+.gx__node--tool { cursor: default; }
+.gx__node--tool .gx__dot {
+  fill: var(--accent-orange);
+  stroke: #ffd2b5;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 8px rgba(255, 122, 41, 0.8));
+}
+.gx__node--tool .gx__label {
+  fill: var(--accent-orange);
+  font-weight: 600;
+  font-size: 19px;
+}
+.gx__node--tool .gx__node-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gx-leaf-in 0.45s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.gx__edge--tool {
+  stroke: var(--accent-orange);
+  stroke-width: 2;
+  opacity: 1;
+  stroke-dasharray: 400;
+  animation: gx-edge-in 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
