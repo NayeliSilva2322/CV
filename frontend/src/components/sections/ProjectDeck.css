@@ -112,7 +112,7 @@
 }
 
 .deck__chips li {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   padding: 0.22rem 0.6rem;
   border-radius: 999px;
   color: var(--accent);
@@ -122,9 +122,10 @@
 
 .deck__foot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.6rem 1rem;
   margin-top: 0.4rem;
   padding-top: 0.8rem;
   border-top: 1px solid var(--line);
@@ -132,6 +133,10 @@
 }
 
 .deck__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 0.3rem;
   color: var(--accent);
   font-weight: 600;
 }
@@ -188,7 +193,7 @@
 }
 
 .deck__story-title {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   line-height: 1.35;
   display: -webkit-box;
@@ -256,17 +261,22 @@
   text-underline-offset: 4px;
 }
 
-@media (max-width: 560px) {
-  .deck {
-    height: 700px;
-  }
+/* Mazo angosto: la tarjeta ocupa casi todo el ancho */
+.deck--compact .deck__card {
+  width: calc(100% - 30px);
+  max-width: none;
+}
 
-  .deck__card {
-    width: calc(100% - 70px);
-  }
+.deck--compact .deck__body {
+  padding: 0.4rem 1.05rem 1.1rem;
+}
+
+.deck--compact .deck__body h3 {
+  font-size: 1.12rem;
 }
 
 .deck__details {
+  white-space: nowrap;
   font-family: var(--font-body);
   font-size: var(--fs-small);
   font-weight: 600;

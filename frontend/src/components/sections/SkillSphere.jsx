@@ -57,8 +57,13 @@ export default function SkillSphere({ embedded = false, focus = null, skill = nu
     let raf = 0;
     let visible = true;
 
+    // anchos de las etiquetas (para que ninguna se salga del borde en pantallas angostas)
+    let widths = [];
+    let lastW = 0;
     const render = () => {
-      const radius = Math.min(stage.clientWidth, stage.clientHeight) * 0.44;
+      const W = stage.clientWidth;
+      const radius = Math.min(W, stage.clientHeight) * 0.44;
+      if (W !== lastW) { lastW = W; widths = tags.map((_, i) => tagRefs.current[i]?.offsetWidth || 0); }
       const cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry);
       tags.forEach((tag, i) => {
         const el = tagRefs.current[i];
@@ -70,7 +75,9 @@ export default function SkillSphere({ embedded = false, focus = null, skill = nu
         const z2 = tag.y * sx + z1 * cx;
         const depth = (z2 + 1) / 2; // 0 atrás, 1 adelante
         const scale = 0.55 + depth * 0.6;
-        el.style.transform = `translate(-50%, -50%) translate3d(${(x1 * radius).toFixed(1)}px, ${(y2 * radius).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        const lim = Math.max(0, W / 2 - (widths[i] * scale) / 2 - 4);
+        const px = Math.max(-lim, Math.min(lim, x1 * radius));
+        el.style.transform = `translate(-50%, -50%) translate3d(${px.toFixed(1)}px, ${(y2 * radius).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = (0.08 + depth * depth * 0.92).toFixed(2);
         el.style.zIndex = String(Math.round(depth * 100));
       });

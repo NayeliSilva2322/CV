@@ -199,10 +199,16 @@
   background: #5cd6ff;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 900px) {
   .chat-widget {
     right: 1rem;
     bottom: 1rem;
+  }
+
+  /* botón más discreto en pantallas pequeñas: tapa menos contenido */
+  .chat-widget__fab {
+    width: 50px;
+    height: 50px;
   }
 }
 

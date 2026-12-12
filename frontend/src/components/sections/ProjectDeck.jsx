@@ -16,10 +16,11 @@ const AUTO_S = 6;
 const THROW_PX = 110;
 const ACCENTS = { radar: "#22c3ff", space: "#a48bff", legal: "#ff9d4d", agent: "#3ddc97", shield: "#5cc8ff", people: "#ffd166", wave: "#8be0c0", chart: "#ff7a29" };
 
-const layer = (depth) => ({
-  x: depth * 34,
-  y: depth * -22,
-  rotation: depth * 5,
+// En mazos angostos (celular) las tarjetas de atrás asoman menos
+const layer = (depth, compact = false) => ({
+  x: depth * (compact ? 9 : 34),
+  y: depth * (compact ? -12 : -22),
+  rotation: depth * (compact ? 1.5 : 5),
   scale: 1 - depth * 0.06,
   opacity: depth > 3 ? 0 : 1 - depth * 0.15,
   zIndex: 10 - depth,
@@ -38,6 +39,24 @@ export default function ProjectDeck({ focus = null, onOpen }) {
   const pauses = useRef(new Set());
   const timer = useRef(null);
   const reduce = useRef(typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [compact, setCompact] = useState(false);
+
+  // Ancho del mazo -> modo compacto; alto del mazo = tarjeta más alta (nada se monta sobre la navegación)
+  useLayoutEffect(() => {
+    const deck = deckRef.current;
+    if (!deck) return undefined;
+    const fit = () => {
+      setCompact(deck.clientWidth < 520);
+      const top = cardRefs.current[0]?.offsetTop || 0;
+      const tallest = Math.max(0, ...cardRefs.current.map((el) => el?.offsetHeight || 0));
+      if (tallest) deck.style.height = `${top + tallest + 12}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(deck);
+    cardRefs.current.forEach((el) => el && ro.observe(el));
+    return () => ro.disconnect();
+  }, [detail, projects]);
 
   const rotateTo = useCallback((index) => {
     setOrder((o) => {
@@ -58,10 +77,10 @@ export default function ProjectDeck({ focus = null, onOpen }) {
     order.forEach((projectIndex, depth) => {
       const el = cardRefs.current[projectIndex];
       if (!el) return;
-      if (reduce.current) gsap.set(el, layer(depth));
-      else gsap.to(el, { ...layer(depth), rotationX: 0, rotationY: 0, duration: 0.6, ease: "expo.out", overwrite: "auto" });
+      if (reduce.current) gsap.set(el, layer(depth, compact));
+      else gsap.to(el, { ...layer(depth, compact), rotationX: 0, rotationY: 0, duration: 0.6, ease: "expo.out", overwrite: "auto" });
     });
-  }, [order]);
+  }, [order, compact, detail]);
 
   // Vuelo de la tarjeta superior y cambio de orden
   const go = useCallback((targetIndex, dir = 1) => {
@@ -161,7 +180,7 @@ export default function ProjectDeck({ focus = null, onOpen }) {
   return (
     <section className="section deck-section">
       <div
-        className="deck"
+        className={`deck${compact ? " deck--compact" : ""}`}
         ref={deckRef}
         role="region"
         aria-roledescription="carrusel"
