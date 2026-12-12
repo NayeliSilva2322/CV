@@ -74,6 +74,31 @@ export default function ChatWidget() {
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
+  // En pantallas angostas el botón flotante tapaba los botones del overview:
+  // solo mientras pasan por debajo de él, el botón del chat se esconde.
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    const target = document.querySelector(".ov__actions");
+    const mq = window.matchMedia("(max-width: 900px)");
+    if (!target || !("IntersectionObserver" in window)) return undefined;
+    // Solo cuenta la franja inferior de la pantalla, donde vive el botón flotante
+    let visible = false;
+    let io = null;
+    const sync = () => setTucked(mq.matches && visible);
+    const watch = () => {
+      io?.disconnect();
+      const band = 96;
+      io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; sync(); }, {
+        rootMargin: `-${Math.max(0, window.innerHeight - band)}px 0px 0px 0px`,
+      });
+      io.observe(target);
+    };
+    watch();
+    window.addEventListener("resize", watch);
+    mq.addEventListener?.("change", sync);
+    return () => { io?.disconnect(); window.removeEventListener("resize", watch); mq.removeEventListener?.("change", sync); };
+  }, []);
+
   useEffect(() => {
     if (open) {
       scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -168,7 +193,7 @@ export default function ChatWidget() {
   const showMenuChip = suggestions.length > 0 && suggestions !== faq.start;
 
   return (
-    <div className="chat-widget">
+    <div className={`chat-widget${tucked && !open ? " chat-widget--tucked" : ""}`}>
       {open && (
         <div className="chat-widget__panel" role="dialog" aria-label={t.aiChat.panelHeader}>
           <div className="chat-widget__header">

@@ -53,7 +53,7 @@
   color: #06131a;
   background: linear-gradient(135deg, var(--accent-sky), var(--accent-orange));
   box-shadow: 0 8px 24px rgba(34, 195, 255, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  transition: transform 0.2s var(--ease-out);
+  transition: transform 0.2s var(--ease-out), opacity 0.2s ease;
 }
 
 .chat-widget__fab:hover {
@@ -297,3 +297,22 @@
   color: var(--text-muted);
 }
 .chat-widget__chip--ghost:hover { color: var(--text-primary); background: var(--surface-raised); }
+
+/* Escondido mientras los botones del overview están a la vista (celular/tablet) */
+.chat-widget--tucked .chat-widget__fab {
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Con el explorador abierto, el overview queda detrás: el botón vuelve a verse */
+body:has(.home__graph[aria-hidden="false"]) .chat-widget--tucked .chat-widget__fab {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-widget--tucked .chat-widget__fab { transition: none; }
+}
