@@ -6,6 +6,35 @@ PORTFOLIO = "https://cv-lovat-tau.vercel.app/"
 EMAIL = "nabanto18@gmail.com"
 
 
+def L(url, text):
+    """Enlace visible en el PDF (y en el Word): texto azul subrayado."""
+    return f'<a href="{url}" color="#0B6E99"><u>{text}</u></a>'
+
+
+U = {
+    "latinx": "https://cvpr.thecvf.com/virtual/2025/workshop/32330",
+    "wicv": "https://openreview.net/forum?id=c9xPmHZIdr",
+    "travel": "https://www.crcv.ucf.edu/cvpr2026-vidllms-workshop/#travel",
+    "prociencia": "https://prociencia.gob.pe/2025/02/tesis-de-pregrado-y-postgrado-en-ciencia-tecnologia-e-innovacion-tecnologica-2025-01/",
+    "sala": "https://lasala.ai/posters/",
+    "phawai": "https://sites.google.com/view/phaw-ai/ediciones-anteriores/phawai-2024/seleccion/estudiantes-seleccionados-2024",
+    "tarecda": "https://www.tarecda.org/participantes",
+    "tech": "https://www.techtitute.com/en-pe/artificial-intelligence/postgraduate-diploma/advanced-web-based-computer-vision-techniques",
+    "oracle": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=CB19F06B70C8BA907CE5DA9F05392E6BDA540059E4E64694C544DC191EF2DC48",
+    "alura_sql": "https://app.aluracursos.com/degree/certificate/856d7573-a044-48e6-89b5-bbd32f8df3d8",
+    "alura_one": "https://app.aluracursos.com/program/certificate/fe67ae9b-c58a-409d-9206-d371c1020568",
+    "nvidia": "https://learn.nvidia.com/certificates?id=61PYUv6ASA6fsJYqmcnHCw",
+    "edureka": "https://www.coursera.org/account/accomplishments/verify/7RJZ8U4OTKD0",
+    "vanderbilt": "https://www.coursera.org/account/accomplishments/records/B82L92CDPMJ6",
+    "ibm": "https://www.coursera.org/account/accomplishments/records/4B0LIAZTHTMZ",
+    "datatalks": "https://datatalks.club/courses/production-ai-agents-generative-media",
+    "agent": "https://github.com/NayeliSilva2322/customer-support-ai-agent",
+    "biospace": "https://github.com/AgnesBCh/CloudWorks",
+    "fraud": "https://github.com/NayeliSilva2322/phishing_smishing_CNSA",
+    "legal": "https://github.com/NayeliSilva2322/mi_asesor_legal_rag",
+}
+
+
 def _contact(location):
     return (
         f"{location} &nbsp;|&nbsp; +51 916 702 985 &nbsp;|&nbsp; "
@@ -39,7 +68,7 @@ CONTENT = {
             "(LLM Agents, MCP y GraphRAG) y Computer Vision</b>. Actualmente desarrollo soluciones de IA multimodal y automatización "
             "inteligente aplicadas a operaciones y gestión contable. End-to-end: datos a gran escala, KPIs, modelos de ML "
             "y Deep Learning, APIs con FastAPI y agentes con LangGraph y PydanticAI, Docker y MLflow. Investigación financiada por "
-            "PROCIENCIA (CONCYTEC), presentada en <b>LatinX in AI @ CVPR 2026</b> y <b>WiCV @ ECCV 2026</b>."
+            "PROCIENCIA (CONCYTEC), presentada en <b>" + L(U["latinx"], "LatinX in AI @ CVPR 2026") + "</b> y <b>" + L(U["wicv"], "WiCV @ ECCV 2026") + "</b>."
         ),
         "experience": [
             {
@@ -90,18 +119,18 @@ CONTENT = {
                 "bullets": [
                     "Desarrollé y evalué modelos de precipitation nowcasting (U-Net, Swin Transformer, ConvLSTM, cGAN y modelos de difusión) sobre datos multidimensionales de radar, con transfer learning y fine-tuning.",
                     "Diseñé funciones de pérdida para el desbalance de clases y eventos extremos; pipelines en Airflow y trazabilidad de experimentos con MLflow.",
-                    "Tesis financiada por PROCIENCIA (CONCYTEC); resultados presentados en LatinX in AI @ CVPR 2026 y WiCV @ ECCV 2026.",
+                    "Tesis financiada por " + L(U["prociencia"], "PROCIENCIA (CONCYTEC)") + "; resultados presentados en " + L(U["latinx"], "LatinX in AI @ CVPR 2026") + " y " + L(U["wicv"], "WiCV @ ECCV 2026") + ".",
                 ],
             },
             {
-                "title": "Agente de soporte técnico multimodal (GitHub: customer-support-ai-agent)",
+                "title": "Agente de soporte técnico multimodal (" + L(U["agent"], "GitHub") + ")",
                 "date": "",
                 "bullets": [
                     "Pipeline de triaje, diagnóstico, plan y respuesta con Gemini sobre texto e imagen; RAG de conocimiento, memoria a largo plazo, FastAPI, Streamlit, SQLite, Langfuse y Docker Compose.",
                 ],
             },
             {
-                "title": "BioSpace — NASA Space Apps Challenge",
+                "title": "BioSpace — NASA Space Apps Challenge (" + L(U["biospace"], "GitHub") + ")",
                 "date": "Oct. 2025",
                 "bullets": [
                     "Clasificación de artículos de biología espacial con SciBERT y BioMedBERT, y un sistema RAG con búsqueda semántica sobre pgvector (evaluado con Cosine Similarity y BERTScore).",
@@ -109,14 +138,14 @@ CONTENT = {
                 ],
             },
             {
-                "title": "Detección de fraude por ingeniería social con Deep Learning",
+                "title": "Detección de fraude por ingeniería social con Deep Learning (" + L(U["fraud"], "GitHub") + ")",
                 "date": "Feb. 2025",
                 "bullets": [
                     "Sistema end-to-end de detección de anomalías con datos multivariados; ADASYN para el desbalance y <b>AUC ≈ 85%</b>.",
                 ],
             },
             {
-                "title": "LLM & RAG para documentos legales — Sistema Judicial de Piura",
+                "title": "LLM & RAG para documentos legales — Sistema Judicial de Piura (" + L(U["legal"], "GitHub") + ")",
                 "date": "Ago. 2023 – Dic. 2023",
                 "bullets": [
                     "Aplicación con LLMs (Llama 3.2) para consulta de documentos jurídicos: pipeline RAG con embeddings y búsqueda semántica, y fine-tuning con LoRA al dominio legal.",
@@ -130,24 +159,24 @@ CONTENT = {
                 "sub": "Bachiller en Ingeniería Industrial y de Sistemas",
             },
             {
-                "title": "TECH Global University",
+                "title": L(U["tech"], "TECH Global University"),
                 "date": "Ene. 2026 – Jun. 2026",
                 "sub": "University Expert in Advanced Techniques in Computer Vision",
             },
         ],
         "recognition": [
-            "<b>LatinX in AI Workshop @ CVPR 2026</b> (EE. UU.): póster «PiuraNet: Spatiotemporal Deep Learning for Radar-Based Precipitation Nowcasting in Piura».",
-            "<b>Travel Grant</b> — 2nd Workshop on Video Large Language Models, CVPR 2026 (Jun. 2026).",
-            "<b>Proyecto financiado</b> — Concurso de Tesis de Pregrado, PROCIENCIA – CONCYTEC (2025).",
-            "<b>Summit of AI in LatAm – Sala'26</b> (Ecuador, 2026): sesión de póster académico.",
-            "<b>PhawAI</b> — Connecting Peruvian Researchers in AI (2025) y <b>TaReCDa Regional Workshop</b> (Ecuador, 2023): becaria con travel grant.",
+            "<b>" + L(U["latinx"], "LatinX in AI Workshop @ CVPR 2026") + "</b> (EE. UU.) y <b>" + L(U["wicv"], "WiCV @ ECCV 2026") + "</b> (Suecia): póster «PiuraNet: Spatiotemporal Deep Learning for Radar-Based Precipitation Nowcasting in Piura».",
+            "<b>" + L(U["travel"], "Travel Grant") + "</b> — 2nd Workshop on Video Large Language Models, CVPR 2026 (Jun. 2026).",
+            "<b>Proyecto financiado</b> — " + L(U["prociencia"], "Concurso de Tesis de Pregrado, PROCIENCIA – CONCYTEC") + " (2025).",
+            "<b>" + L(U["sala"], "Summit of AI in LatAm – Sala'26") + "</b> (Ecuador, 2026): sesión de póster académico.",
+            "<b>" + L(U["phawai"], "PhawAI") + "</b> — Connecting Peruvian Researchers in AI (2025) y <b>" + L(U["tarecda"], "TaReCDa Regional Workshop") + "</b> (Ecuador, 2023): becaria con travel grant.",
         ],
         "certifications": [
-            "<b>En curso:</b> Production AI Agents for Generative Media (IA multimodal) — DataTalks.Club (desde dic. 2026)",
-            "AI Agent Orchestration and Scaling — Edureka; AI Agents with Model Context Protocol & TypeScript — Vanderbilt University; Fundamentals of Building AI Agents — IBM (Coursera, Sept. – Oct. 2026)",
-            "Oracle Cloud Infrastructure Certified Foundations Associate (Jun. 2026)",
-            "SQL con MySQL Server y ONE Tech Foundation G9 — Data Science, Alura Latam / Oracle (2026)",
-            "Introduction to Deep Learning — NVIDIA Deep Learning Institute (Feb. 2025)",
+            "<b>En curso:</b> " + L(U["datatalks"], "Production AI Agents for Generative Media") + " (IA multimodal) — DataTalks.Club (desde dic. 2026)",
+            L(U["edureka"], "AI Agent Orchestration and Scaling") + " — Edureka; " + L(U["vanderbilt"], "AI Agents with Model Context Protocol & TypeScript") + " — Vanderbilt University; " + L(U["ibm"], "Fundamentals of Building AI Agents") + " — IBM (Coursera, Sept. – Oct. 2026)",
+            L(U["oracle"], "Oracle Cloud Infrastructure Certified Foundations Associate") + " (Jun. 2026)",
+            L(U["alura_sql"], "SQL con MySQL Server") + " y " + L(U["alura_one"], "ONE Tech Foundation G9 — Data Science") + ", Alura Latam / Oracle (2026)",
+            L(U["nvidia"], "Introduction to Deep Learning") + " — NVIDIA Deep Learning Institute (Feb. 2025)",
         ],
         "community": [
             "<b>My Agents LATAM</b> — Digital Communications Lead (Dic. 2026 – Actualidad): comunicaciones digitales de una comunidad latinoamericana de agentes de IA; organización de .NET Conf 2026 Lima.",
@@ -186,7 +215,7 @@ CONTENT = {
             "(LLM Agents, MCP, and GraphRAG), and Computer Vision</b>. I currently build multimodal AI and intelligent automation "
             "solutions for operations and accounting management. End-to-end delivery: large-scale data, KPIs, ML and Deep Learning "
             "models, FastAPI services, and agents with LangGraph and PydanticAI, Docker, and MLflow. Research funded by PROCIENCIA "
-            "(CONCYTEC), presented at <b>LatinX in AI @ CVPR 2026</b> and <b>WiCV @ ECCV 2026</b>."
+            "(CONCYTEC), presented at <b>" + L(U["latinx"], "LatinX in AI @ CVPR 2026") + "</b> and <b>" + L(U["wicv"], "WiCV @ ECCV 2026") + "</b>."
         ),
         "experience": [
             {
@@ -237,18 +266,18 @@ CONTENT = {
                 "bullets": [
                     "Developed and evaluated nowcasting models (U-Net, Swin Transformer, ConvLSTM, cGAN, and diffusion models) on multidimensional radar data, using transfer learning and fine-tuning.",
                     "Designed loss functions for class imbalance and extreme events; Airflow pipelines and MLflow experiment tracking.",
-                    "PROCIENCIA (CONCYTEC)-funded thesis; results presented at LatinX in AI @ CVPR 2026 and WiCV @ ECCV 2026.",
+                    L(U["prociencia"], "PROCIENCIA (CONCYTEC)") + "-funded thesis; results presented at " + L(U["latinx"], "LatinX in AI @ CVPR 2026") + " and " + L(U["wicv"], "WiCV @ ECCV 2026") + ".",
                 ],
             },
             {
-                "title": "Multimodal technical-support agent (GitHub: customer-support-ai-agent)",
+                "title": "Multimodal technical-support agent (" + L(U["agent"], "GitHub") + ")",
                 "date": "",
                 "bullets": [
                     "Triage, diagnosis, plan, and Gemini answer pipeline over text and images; knowledge RAG, long-term memory, FastAPI, Streamlit, SQLite, Langfuse, and Docker Compose.",
                 ],
             },
             {
-                "title": "BioSpace — NASA Space Apps Challenge",
+                "title": "BioSpace — NASA Space Apps Challenge (" + L(U["biospace"], "GitHub") + ")",
                 "date": "Oct. 2025",
                 "bullets": [
                     "Space-biology paper classification with SciBERT and BioMedBERT, plus a RAG system with semantic search on pgvector (evaluated with Cosine Similarity and BERTScore).",
@@ -256,14 +285,14 @@ CONTENT = {
                 ],
             },
             {
-                "title": "Social engineering fraud detection with Deep Learning",
+                "title": "Social engineering fraud detection with Deep Learning (" + L(U["fraud"], "GitHub") + ")",
                 "date": "Feb. 2025",
                 "bullets": [
                     "End-to-end anomaly detection system on multivariate data; ADASYN for class imbalance, reaching <b>AUC ≈ 85%</b>.",
                 ],
             },
             {
-                "title": "LLM & RAG for legal documents — Piura Judicial System",
+                "title": "LLM & RAG for legal documents — Piura Judicial System (" + L(U["legal"], "GitHub") + ")",
                 "date": "Aug. 2023 – Dec. 2023",
                 "bullets": [
                     "LLM application (Llama 3.2) for querying legal documents: RAG pipeline with embeddings and semantic search, plus LoRA fine-tuning for the legal domain.",
@@ -277,24 +306,24 @@ CONTENT = {
                 "sub": "B.Sc. in Industrial and Systems Engineering",
             },
             {
-                "title": "TECH Global University",
+                "title": L(U["tech"], "TECH Global University"),
                 "date": "Jan. 2026 – Jun. 2026",
                 "sub": "University Expert in Advanced Techniques in Computer Vision",
             },
         ],
         "recognition": [
-            "<b>LatinX in AI Workshop @ CVPR 2026</b> (USA): poster “PiuraNet: Spatiotemporal Deep Learning for Radar-Based Precipitation Nowcasting in Piura.”",
-            "<b>Travel Grant</b> — 2nd Workshop on Video Large Language Models, CVPR 2026 (Jun. 2026).",
-            "<b>Funded research project</b> — PROCIENCIA (CONCYTEC) Undergraduate Thesis Competition (2025).",
-            "<b>Summit of AI in LatAm – Sala'26</b> (Ecuador, 2026): academic poster session.",
-            "<b>PhawAI</b> — Connecting Peruvian Researchers in AI (2025) and <b>TaReCDa Regional Workshop</b> (Ecuador, 2023): fellow with travel grant.",
+            "<b>" + L(U["latinx"], "LatinX in AI Workshop @ CVPR 2026") + "</b> (USA) and <b>" + L(U["wicv"], "WiCV @ ECCV 2026") + "</b> (Sweden): poster “PiuraNet: Spatiotemporal Deep Learning for Radar-Based Precipitation Nowcasting in Piura.”",
+            "<b>" + L(U["travel"], "Travel Grant") + "</b> — 2nd Workshop on Video Large Language Models, CVPR 2026 (Jun. 2026).",
+            "<b>Funded research project</b> — " + L(U["prociencia"], "PROCIENCIA (CONCYTEC) Undergraduate Thesis Competition") + " (2025).",
+            "<b>" + L(U["sala"], "Summit of AI in LatAm – Sala'26") + "</b> (Ecuador, 2026): academic poster session.",
+            "<b>" + L(U["phawai"], "PhawAI") + "</b> — Connecting Peruvian Researchers in AI (2025) and <b>" + L(U["tarecda"], "TaReCDa Regional Workshop") + "</b> (Ecuador, 2023): fellow with travel grant.",
         ],
         "certifications": [
-            "<b>In progress:</b> Production AI Agents for Generative Media — DataTalks.Club (AI agents for multimodal media generation, since Dec. 2026)",
-            "AI Agent Orchestration and Scaling — Edureka; AI Agents with Model Context Protocol & TypeScript — Vanderbilt University; Fundamentals of Building AI Agents — IBM (Coursera, Sept. – Oct. 2026)",
-            "Oracle Cloud Infrastructure Certified Foundations Associate (Jun. 2026)",
-            "SQL with MySQL Server and ONE Tech Foundation G9 — Data Science, Alura Latam / Oracle (2026)",
-            "Introduction to Deep Learning — NVIDIA Deep Learning Institute (Feb. 2025)",
+            "<b>In progress:</b> " + L(U["datatalks"], "Production AI Agents for Generative Media") + " (multimodal AI) — DataTalks.Club (since Dec. 2026)",
+            L(U["edureka"], "AI Agent Orchestration and Scaling") + " — Edureka; " + L(U["vanderbilt"], "AI Agents with Model Context Protocol & TypeScript") + " — Vanderbilt University; " + L(U["ibm"], "Fundamentals of Building AI Agents") + " — IBM (Coursera, Sept. – Oct. 2026)",
+            L(U["oracle"], "Oracle Cloud Infrastructure Certified Foundations Associate") + " (Jun. 2026)",
+            L(U["alura_sql"], "SQL with MySQL Server") + " and " + L(U["alura_one"], "ONE Tech Foundation G9 — Data Science") + ", Alura Latam / Oracle (2026)",
+            L(U["nvidia"], "Introduction to Deep Learning") + " — NVIDIA Deep Learning Institute (Feb. 2025)",
         ],
         "community": [
             "<b>My Agents LATAM</b> — Digital Communications Lead (Dec. 2026 – Present): digital communications for a Latin American AI-agents community; organized .NET Conf 2026 Lima.",
