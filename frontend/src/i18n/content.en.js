@@ -33,10 +33,9 @@ export const en = {
     linkedin: "https://www.linkedin.com/in/cyndi-nayeli-silva-abanto/", // TODO: paste your LinkedIn URL
     github: "https://github.com/NayeliSilva2322", // TODO: paste your GitHub URL
     summary: [
-      "AI Analytics Engineer and Data Scientist specialized in generative AI, agentic systems (LLM agents, RAG), and Computer Vision. At WTS (World Textile Sourcing) I apply multimodal AI agents and Azure Data Factory pipelines to the textile supply chain, focusing on efficiency and sustainability.",
-      "I build end-to-end solutions: large-scale data ingestion and processing (up to 15 TB), Deep Learning models, FastAPI services, agent orchestration with LangGraph, Docker containers, and experiment tracking with MLflow.",
-      "I focus on measurable results: cut document validation from ~2 hours to ~2 minutes with LangGraph agents + RAG, and reduced manual work by ~30% by automating data pipelines.",
-      "Applied research funded by CONCYTEC, with work presented at LatinX in AI @ CVPR 2026 and WiCV @ ECCV 2026. I pair technical work with Agile/Scrum, requirements management, and communicating AI to multidisciplinary teams.",
+      "AI Analytics Engineer & Data Scientist with about 2 years of experience in generative AI, agentic systems (LLM Agents, MCP, and GraphRAG), and Computer Vision. I currently build multimodal AI and intelligent automation solutions for operations and accounting management.",
+      "Experienced in end-to-end solutions, from large-scale data processing and KPI definition to Machine Learning and Deep Learning models and FastAPI services. Specialized in agent orchestration with LangGraph and PydanticAI, containerization with Docker, and experiment tracking with MLflow. Results-oriented and focused on optimizing processes with artificial intelligence.",
+      "Applied research in Computer Vision and Deep Learning funded by PROCIENCIA (CONCYTEC), with results presented at LatinX in AI @ CVPR 2026 and WiCV @ ECCV 2026.",
     ],
     traits: ["Proactive", "Disciplined", "Goal-oriented", "Communicative"],
     education: [
@@ -54,6 +53,7 @@ export const en = {
       },
     ],
     certifications: [
+      { name: "Production AI Agents for Generative Media — DataTalks.Club (in progress)", date: "Dec. 2026 – Present", url: "" },
       { name: "AI Agent Orchestration and Scaling — Edureka (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/verify/7RJZ8U4OTKD0" },
       { name: "AI Agents with Model Context Protocol & TypeScript — Vanderbilt University (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/records/B82L92CDPMJ6" },
       { name: "Fundamentals of Building AI Agents — IBM (Coursera)", date: "Sept. 2026", url: "https://www.coursera.org/account/accomplishments/records/4B0LIAZTHTMZ" },
@@ -66,7 +66,7 @@ export const en = {
   },
 
   hero: {
-    lead: "I build AI systems end to end — from data ingestion and modeling to LLM agents, RAG, GraphRAG, and Computer Vision in production. Today, applying generative AI to the textile supply chain at WTS.",
+    lead: "I build AI systems end to end — from data ingestion and modeling to LLM agents, RAG, GraphRAG, and Computer Vision in production. Today, building multimodal AI and intelligent automation for operations at WTS.",
     highlights: [
       { value: "CVPR 2026", label: "PiuraNet poster at LatinX in AI" },
       { value: "−98%", label: "validation time with agents + RAG" },
@@ -105,12 +105,12 @@ export const en = {
     {
       company: "WTS — World Textile Sourcing, Inc.",
       place: "Lima, Peru (hybrid)",
-      role: "AI Analytics Engineer",
+      role: "AI Analytics Engineer — AI Solutions & Logistics Automation",
       period: "Sept. 2026 – Present",
       bullets: [
-        "Develop generative AI solutions applied to the textile supply chain.",
-        "Design and implement multimodal AI agents to automate operational processes.",
-        "Build data pipelines in Azure Data Factory to integrate business data sources.",
+        "Develop generative AI solutions for logistics operations, automating planning, shipment control and tracking, alert generation, and operational communications.",
+        "Design and implement multimodal AI agents with PydanticAI, integrated with graph-based systems and contextual documentation to detect inconsistencies, recommend corrective actions, and support decision-making, contributing to a 25% improvement in operational efficiency KPIs.",
+        "Build data integration and automation pipelines with Azure Data Factory and SQL Server to connect enterprise sources and streamline operational workflows, cutting task execution times by up to 40%.",
       ],
     },
     {
@@ -153,9 +153,9 @@ export const en = {
   skillGroups: [
     {
       category: "Generative AI & agents",
-      note: "Multimodal agents at WTS; LangGraph + RAG at UDEP",
-      core: ["LLMs", "Agentic AI", "RAG", "GraphRAG", "LangGraph"],
-      items: ["Tool Calling", "Prompt Engineering", "Embeddings & semantic search", "Fine-tuning / LoRA", "NLP", "OpenAI API", "Gemini"],
+      note: "Multimodal agents with PydanticAI at WTS; LangGraph + RAG at UDEP",
+      core: ["LLMs", "Agentic AI", "RAG", "GraphRAG", "LangGraph", "PydanticAI"],
+      items: ["MCP", "Tool Calling", "Prompt Engineering", "Embeddings & semantic search", "Fine-tuning / LoRA", "NLP", "OpenAI API", "Gemini"],
     },
     {
       category: "Machine Learning & Computer Vision",
@@ -277,7 +277,7 @@ export const en = {
     },
     {
       title: "Selected for funding in a national competitive program",
-      venue: "Undergraduate Thesis Competition — CONCYTEC",
+      venue: "Undergraduate Thesis Competition — PROCIENCIA (CONCYTEC)",
       place: "Peru",
       date: "2025",
       type: "Funding",

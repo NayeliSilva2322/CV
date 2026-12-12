@@ -82,8 +82,10 @@
 
 .about__cred {
   align-self: flex-start;
-  margin-top: 0.2rem;
-  font-size: var(--fs-micro);
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent-sky);
   text-decoration: underline;

@@ -35,22 +35,21 @@ CONTENT = {
             "skills": "Habilidades",
         },
         "summary": (
-            "AI Analytics Engineer y Data Scientist especializada en <b>IA generativa, sistemas agénticos (LLM agents, RAG) "
-            "y Computer Vision</b>. Actualmente en WTS aplico agentes de IA multimodales y pipelines en Azure Data Factory a la "
-            "cadena de suministro textil. Construyo soluciones end-to-end: procesamiento de datos a gran escala (hasta 15 TB), "
-            "modelos de Deep Learning, APIs con FastAPI, orquestación con LangGraph, Docker y MLflow. Resultados medibles: "
-            "validación documental de <b>~2 h a ~2 min</b> con agentes + RAG y <b>~30% menos trabajo manual</b> automatizando pipelines. "
-            "Investigación financiada por CONCYTEC y presentada en <b>LatinX in AI @ CVPR 2026</b> y <b>WiCV @ ECCV 2026</b>."
+            "AI Analytics Engineer & Data Scientist con ~2 años de experiencia en <b>IA generativa, sistemas agénticos "
+            "(LLM Agents, MCP y GraphRAG) y Computer Vision</b>. Actualmente desarrollo soluciones de IA multimodal y automatización "
+            "inteligente aplicadas a operaciones y gestión contable. End-to-end: datos a gran escala, KPIs, modelos de ML "
+            "y Deep Learning, APIs con FastAPI y agentes con LangGraph y PydanticAI, Docker y MLflow. Investigación financiada por "
+            "PROCIENCIA (CONCYTEC), presentada en <b>LatinX in AI @ CVPR 2026</b> y <b>WiCV @ ECCV 2026</b>."
         ),
         "experience": [
             {
                 "title": "WTS — World Textile Sourcing, Inc. &nbsp;·&nbsp; Lima, Perú (híbrido)",
                 "date": "Sept. 2026 – Actualidad",
-                "sub": "AI Analytics Engineer",
+                "sub": "AI Analytics Engineer — Soluciones de IA y Automatización Logística",
                 "bullets": [
-                    "Desarrollo soluciones de IA generativa aplicadas a la cadena de suministro textil.",
-                    "Diseño e implemento agentes de IA multimodales para automatizar procesos operativos.",
-                    "Construyo pipelines de datos en Azure Data Factory para integrar fuentes de información del negocio.",
+                    "Desarrollo IA generativa para operaciones logísticas: planificación, control y seguimiento de envíos, alertas y comunicaciones operativas.",
+                    "Diseño agentes multimodales con PydanticAI, integrados con sistemas basados en grafos y documentación contextual, que detectan inconsistencias y recomiendan acciones correctivas (<b>+25%</b> en eficiencia operativa).",
+                    "Desarrollo pipelines con Azure Data Factory y SQL Server que conectan fuentes empresariales y reducen hasta <b>40%</b> los tiempos de ejecución de tareas.",
                 ],
             },
             {
@@ -61,7 +60,6 @@ CONTENT = {
                     "Procesé hasta <b>15 TB</b> de datos meteorológicos con Python, Dask, PostgreSQL y SQL Server, con validaciones de calidad en Pydantic.",
                     "Automaticé la integración de fuentes externas (APIs de NOAA y servicios Azure), reduciendo <b>~30% del trabajo manual</b> del equipo (≈12 h/semana).",
                     "Desarrollé modelos de Machine Learning para predicción y detección de anomalías en series temporales, con modelos preentrenados de Hugging Face e Isolation Forest.",
-                    "Integré los resultados de los modelos en reportes de Power BI para el seguimiento de indicadores.",
                 ],
             },
             {
@@ -72,7 +70,7 @@ CONTENT = {
                     "Reduje la validación de referencias en informes de <b>~2 horas a ~2 minutos (−98%)</b> con agentes de IA en LangGraph y un RAG sobre pgvector y DeepSeek.",
                     "Automaticé el seguimiento de observaciones en <b>+10 proyectos</b> con un flujo de estados en LangGraph, eliminando el rastreo manual en hojas de cálculo.",
                     "Desarrollé dashboards en Power BI y MS Project (PMI, Agile/Scrum) para indicadores, riesgos y milestones.",
-                    "Reduje <b>~30%</b> el tiempo de procesos administrativos con Excel VBA, Power Query, Power Apps y Power Automate, documentando requerimientos con casos de uso y UML.",
+                    "Reduje <b>~30%</b> el tiempo de procesos administrativos con Excel VBA, Power Query, Power Apps y Power Automate.",
                 ],
             },
             {
@@ -92,7 +90,7 @@ CONTENT = {
                 "bullets": [
                     "Desarrollé y evalué modelos de precipitation nowcasting (U-Net, Swin Transformer, ConvLSTM, cGAN y modelos de difusión) sobre datos multidimensionales de radar, con transfer learning y fine-tuning.",
                     "Diseñé funciones de pérdida para el desbalance de clases y eventos extremos; pipelines en Airflow y trazabilidad de experimentos con MLflow.",
-                    "Tesis financiada por CONCYTEC; resultados presentados en LatinX in AI @ CVPR 2026 y WiCV @ ECCV 2026.",
+                    "Tesis financiada por PROCIENCIA (CONCYTEC); resultados presentados en LatinX in AI @ CVPR 2026 y WiCV @ ECCV 2026.",
                 ],
             },
             {
@@ -114,7 +112,7 @@ CONTENT = {
                 "title": "Detección de fraude por ingeniería social con Deep Learning",
                 "date": "Feb. 2025",
                 "bullets": [
-                    "Sistema end-to-end de detección de anomalías con datos multivariados; ADASYN para el desbalance de clases y <b>AUC ≈ 85%</b>.",
+                    "Sistema end-to-end de detección de anomalías con datos multivariados; ADASYN para el desbalance y <b>AUC ≈ 85%</b>.",
                 ],
             },
             {
@@ -122,7 +120,6 @@ CONTENT = {
                 "date": "Ago. 2023 – Dic. 2023",
                 "bullets": [
                     "Aplicación con LLMs (Llama 3.2) para consulta de documentos jurídicos: pipeline RAG con embeddings y búsqueda semántica, y fine-tuning con LoRA al dominio legal.",
-                    "Integración vía APIs REST con la base de datos; línea base de <b>58%</b> en la métrica de evaluación definida.",
                 ],
             },
         ],
@@ -141,14 +138,15 @@ CONTENT = {
         "recognition": [
             "<b>LatinX in AI Workshop @ CVPR 2026</b> (EE. UU.): póster «PiuraNet: Spatiotemporal Deep Learning for Radar-Based Precipitation Nowcasting in Piura».",
             "<b>Travel Grant</b> — 2nd Workshop on Video Large Language Models, CVPR 2026 (Jun. 2026).",
-            "<b>Proyecto financiado</b> — Concurso de Tesis de Pregrado, CONCYTEC (2025).",
+            "<b>Proyecto financiado</b> — Concurso de Tesis de Pregrado, PROCIENCIA – CONCYTEC (2025).",
             "<b>Summit of AI in LatAm – Sala'26</b> (Ecuador, 2026): sesión de póster académico.",
             "<b>PhawAI</b> — Connecting Peruvian Researchers in AI (2025) y <b>TaReCDa Regional Workshop</b> (Ecuador, 2023): becaria con travel grant.",
         ],
         "certifications": [
+            "<b>En curso:</b> Production AI Agents for Generative Media (IA multimodal) — DataTalks.Club (desde dic. 2026)",
             "AI Agent Orchestration and Scaling — Edureka; AI Agents with Model Context Protocol & TypeScript — Vanderbilt University; Fundamentals of Building AI Agents — IBM (Coursera, Sept. – Oct. 2026)",
             "Oracle Cloud Infrastructure Certified Foundations Associate (Jun. 2026)",
-            "Formación SQL con MySQL Server de Oracle y Programa ONE Tech Foundation G9 — Data Science, Alura Latam (2026)",
+            "SQL con MySQL Server y ONE Tech Foundation G9 — Data Science, Alura Latam / Oracle (2026)",
             "Introduction to Deep Learning — NVIDIA Deep Learning Institute (Feb. 2025)",
         ],
         "community": [
@@ -158,12 +156,11 @@ CONTENT = {
             "Miembro de <b>IEEE</b>.",
         ],
         "skills": [
-            ("IA generativa y agentes", "LLMs, Agentic AI, LangGraph, RAG, GraphRAG, Tool Calling, Prompt Engineering, Embeddings, Semantic Search, Fine-tuning (LoRA), NLP, OpenAI API, Gemini"),
+            ("IA generativa y agentes", "LLMs, Agentic AI, LangGraph, PydanticAI, MCP, RAG, GraphRAG, Tool Calling, Prompt Engineering, Embeddings, Semantic Search, Fine-tuning (LoRA), NLP, OpenAI API, Gemini"),
             ("ML y Computer Vision", "PyTorch, TensorFlow, Scikit-learn, Hugging Face Transformers, OpenCV, series temporales, detección de anomalías"),
-            ("Ingeniería y APIs", "Python, SQL, JavaScript, C++, FastAPI, Flask, REST APIs, Microservices, Docker, Git/GitHub"),
-            ("Datos y cloud", "PostgreSQL, pgvector, SQL Server, MySQL, Pandas, NumPy, Dask, Airflow, Microsoft Azure (Azure Data Factory), OCI, AWS, HPC (Slurm), CUDA/GPU"),
-            ("MLOps", "MLflow, experiment tracking, evaluación y reproducibilidad de modelos"),
-            ("Gestión", "Agile/Scrum, PMI, ingeniería de requerimientos, modelado de procesos (UML), Power BI, Power Platform"),
+            ("Ingeniería y MLOps", "Python, SQL, JavaScript, C++, FastAPI, Flask, REST APIs, Docker, Git, MLflow"),
+            ("Datos y cloud", "PostgreSQL, pgvector, SQL Server, MySQL, Pandas, Dask, Airflow, Azure Data Factory, OCI, AWS, HPC (Slurm), CUDA"),
+            ("Gestión", "Agile/Scrum, PMI, ingeniería de requerimientos, UML, Power BI, Power Platform"),
             ("Idiomas", "Español (nativo), Inglés (intermedio, B1)"),
         ],
     },
@@ -185,22 +182,21 @@ CONTENT = {
             "skills": "Skills",
         },
         "summary": (
-            "AI Analytics Engineer and Data Scientist specialized in <b>generative AI, agentic systems (LLM agents, RAG), and "
-            "Computer Vision</b>. At WTS I apply multimodal AI agents and Azure Data Factory pipelines to the textile supply chain. "
-            "I build end-to-end solutions: large-scale data processing (up to 15 TB), Deep Learning models, FastAPI services, "
-            "LangGraph orchestration, Docker, and MLflow. Measurable results: document validation cut from <b>~2 h to ~2 min</b> "
-            "with agents + RAG and <b>~30% less manual work</b> through pipeline automation. CONCYTEC-funded research presented at "
-            "<b>LatinX in AI @ CVPR 2026</b> and <b>WiCV @ ECCV 2026</b>."
+            "AI Analytics Engineer & Data Scientist with about 2 years of experience in <b>generative AI, agentic systems "
+            "(LLM Agents, MCP, and GraphRAG), and Computer Vision</b>. I currently build multimodal AI and intelligent automation "
+            "solutions for operations and accounting management. End-to-end delivery: large-scale data, KPIs, ML and Deep Learning "
+            "models, FastAPI services, and agents with LangGraph and PydanticAI, Docker, and MLflow. Research funded by PROCIENCIA "
+            "(CONCYTEC), presented at <b>LatinX in AI @ CVPR 2026</b> and <b>WiCV @ ECCV 2026</b>."
         ),
         "experience": [
             {
                 "title": "WTS — World Textile Sourcing, Inc. &nbsp;·&nbsp; Lima, Peru (hybrid)",
                 "date": "Sept. 2026 – Present",
-                "sub": "AI Analytics Engineer",
+                "sub": "AI Analytics Engineer — AI Solutions & Logistics Automation",
                 "bullets": [
-                    "Develop generative AI solutions applied to the textile supply chain.",
-                    "Design and implement multimodal AI agents to automate operational processes.",
-                    "Build data pipelines in Azure Data Factory to integrate business data sources.",
+                    "Build generative AI for logistics operations: planning, shipment control and tracking, alerts, and operational communications.",
+                    "Design multimodal agents with PydanticAI, integrated with graph-based systems and contextual documentation, that detect inconsistencies and recommend corrective actions: <b>+25%</b> in operational efficiency KPIs.",
+                    "Build Azure Data Factory and SQL Server pipelines that connect enterprise sources and cut task execution times by up to <b>40%</b>.",
                 ],
             },
             {
@@ -211,7 +207,6 @@ CONTENT = {
                     "Processed up to <b>15 TB</b> of weather data with Python, Dask, PostgreSQL, and SQL Server, with Pydantic data-quality checks.",
                     "Automated integration of external sources (NOAA APIs and Azure services), cutting the team's manual work by <b>~30%</b> (≈12 h/week).",
                     "Built Machine Learning models for time-series forecasting and anomaly detection using pretrained Hugging Face models and Isolation Forest.",
-                    "Delivered model results through Power BI reports to track key indicators.",
                 ],
             },
             {
@@ -222,7 +217,7 @@ CONTENT = {
                     "Cut report reference validation from <b>~2 hours to ~2 minutes (−98%)</b> with LangGraph AI agents and a RAG on pgvector and DeepSeek.",
                     "Automated issue tracking across <b>10+ projects</b> with a LangGraph state flow, eliminating manual spreadsheet tracking.",
                     "Built Power BI and MS Project dashboards (PMI, Agile/Scrum) for indicators, risks, and milestones.",
-                    "Reduced administrative process time by <b>~30%</b> with Excel VBA, Power Query, Power Apps, and Power Automate, documenting requirements with use cases and UML.",
+                    "Reduced administrative process time by <b>~30%</b> with Excel VBA, Power Query, Power Apps, and Power Automate.",
                 ],
             },
             {
@@ -242,7 +237,7 @@ CONTENT = {
                 "bullets": [
                     "Developed and evaluated nowcasting models (U-Net, Swin Transformer, ConvLSTM, cGAN, and diffusion models) on multidimensional radar data, using transfer learning and fine-tuning.",
                     "Designed loss functions for class imbalance and extreme events; Airflow pipelines and MLflow experiment tracking.",
-                    "CONCYTEC-funded thesis; results presented at LatinX in AI @ CVPR 2026 and WiCV @ ECCV 2026.",
+                    "PROCIENCIA (CONCYTEC)-funded thesis; results presented at LatinX in AI @ CVPR 2026 and WiCV @ ECCV 2026.",
                 ],
             },
             {
@@ -272,7 +267,6 @@ CONTENT = {
                 "date": "Aug. 2023 – Dec. 2023",
                 "bullets": [
                     "LLM application (Llama 3.2) for querying legal documents: RAG pipeline with embeddings and semantic search, plus LoRA fine-tuning for the legal domain.",
-                    "Integrated with the database through REST APIs; <b>58%</b> baseline on the defined evaluation metric.",
                 ],
             },
         ],
@@ -291,14 +285,15 @@ CONTENT = {
         "recognition": [
             "<b>LatinX in AI Workshop @ CVPR 2026</b> (USA): poster “PiuraNet: Spatiotemporal Deep Learning for Radar-Based Precipitation Nowcasting in Piura.”",
             "<b>Travel Grant</b> — 2nd Workshop on Video Large Language Models, CVPR 2026 (Jun. 2026).",
-            "<b>Funded research project</b> — CONCYTEC Undergraduate Thesis Competition (2025).",
+            "<b>Funded research project</b> — PROCIENCIA (CONCYTEC) Undergraduate Thesis Competition (2025).",
             "<b>Summit of AI in LatAm – Sala'26</b> (Ecuador, 2026): academic poster session.",
             "<b>PhawAI</b> — Connecting Peruvian Researchers in AI (2025) and <b>TaReCDa Regional Workshop</b> (Ecuador, 2023): fellow with travel grant.",
         ],
         "certifications": [
+            "<b>In progress:</b> Production AI Agents for Generative Media — DataTalks.Club (AI agents for multimodal media generation, since Dec. 2026)",
             "AI Agent Orchestration and Scaling — Edureka; AI Agents with Model Context Protocol & TypeScript — Vanderbilt University; Fundamentals of Building AI Agents — IBM (Coursera, Sept. – Oct. 2026)",
             "Oracle Cloud Infrastructure Certified Foundations Associate (Jun. 2026)",
-            "SQL with Oracle MySQL Server and ONE Tech Foundation G9 Program — Data Science, Alura Latam (2026)",
+            "SQL with MySQL Server and ONE Tech Foundation G9 — Data Science, Alura Latam / Oracle (2026)",
             "Introduction to Deep Learning — NVIDIA Deep Learning Institute (Feb. 2025)",
         ],
         "community": [
@@ -308,12 +303,11 @@ CONTENT = {
             "<b>IEEE</b> member.",
         ],
         "skills": [
-            ("Generative AI & agents", "LLMs, Agentic AI, LangGraph, RAG, GraphRAG, Tool Calling, Prompt Engineering, Embeddings, Semantic Search, Fine-tuning (LoRA), NLP, OpenAI API, Gemini"),
+            ("Generative AI & agents", "LLMs, Agentic AI, LangGraph, PydanticAI, MCP, RAG, GraphRAG, Tool Calling, Prompt Engineering, Embeddings, Semantic Search, Fine-tuning (LoRA), NLP, OpenAI API, Gemini"),
             ("ML & Computer Vision", "PyTorch, TensorFlow, Scikit-learn, Hugging Face Transformers, OpenCV, time series, anomaly detection"),
-            ("Engineering & APIs", "Python, SQL, JavaScript, C++, FastAPI, Flask, REST APIs, Microservices, Docker, Git/GitHub"),
+            ("Engineering & MLOps", "Python, SQL, JavaScript, C++, FastAPI, Flask, REST APIs, Docker, Git, MLflow, experiment tracking"),
             ("Data & cloud", "PostgreSQL, pgvector, SQL Server, MySQL, Pandas, NumPy, Dask, Airflow, Microsoft Azure (Azure Data Factory), OCI, AWS, HPC (Slurm), CUDA/GPU"),
-            ("MLOps", "MLflow, experiment tracking, model evaluation and reproducibility"),
-            ("Delivery", "Agile/Scrum, PMI, requirements engineering, process modeling (UML), Power BI, Power Platform"),
+            ("Delivery", "Agile/Scrum, PMI, requirements engineering, UML, Power BI, Power Platform"),
             ("Languages", "Spanish (native), English (intermediate, B1)"),
         ],
     },

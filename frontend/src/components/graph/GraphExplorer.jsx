@@ -92,8 +92,24 @@ export default function GraphExplorer({ active = true, onBack }) {
         edges.push({ id: "tool-edge", a: parent.id, b: "tool", hub: "skills" });
       }
     }
-    return { nodes, edges, titles };
+    return { nodes, edges, titles, leaves };
   }, [t, skill, hub]);
+
+  // Escala de lectura: cuando el grafo se dibuja pequeño (tablet), las etiquetas
+  // crecen en unidades del SVG para no bajar de ~12px en pantalla.
+  const [lk, setLk] = useState(1);
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return undefined;
+    const ro = new ResizeObserver(([en]) => {
+      const w = en.contentRect.width;
+      if (!w) return;
+      const k = Math.min(1.5, Math.max(1, 520 / w));
+      setLk(Math.round(k * 20) / 20);
+    });
+    ro.observe(svg);
+    return () => ro.disconnect();
+  }, []);
 
   const posOf = useCallback((node, time) => {
     const a = node.base - angle.current.value;
@@ -163,7 +179,7 @@ export default function GraphExplorer({ active = true, onBack }) {
   }, [graph, posOf, active]);
 
   // ---- Selección: girar el grafo para acercar el tema elegido al panel ----
-  const select = useCallback((hubId, leafIndex = null) => {
+  const select = useCallback((hubId, leafIndex = null, fromUser = true) => {
     if (hubId !== "skills") setSkill(null);
     setHub(hubId);
     setFocus(leafIndex);
@@ -178,8 +194,9 @@ export default function GraphExplorer({ active = true, onBack }) {
     while (target - cur < -Math.PI) target += Math.PI * 2;
     if (reduce) angle.current.value = target;
     else gsap.to(angle.current, { value: target, duration: 1.1, ease: "expo.inOut" });
-    // en móvil, llevar al panel
-    if (window.matchMedia("(max-width: 900px)").matches && leafIndex != null) {
+    // En pantallas de una columna el panel queda debajo del grafo: bajar hasta él
+    // para que se vea el cambio (las hojas luego se centran en su elemento).
+    if (fromUser && window.matchMedia("(max-width: 900px)").matches) {
       panelRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
   }, [graph]);
@@ -204,10 +221,22 @@ export default function GraphExplorer({ active = true, onBack }) {
   }, [t]);
 
   useEffect(() => {
-    const onReq = (e) => { if (HUB_IDS.includes(e.detail)) select(e.detail); };
+    const onReq = (e) => { if (HUB_IDS.includes(e.detail)) select(e.detail, null, false); };
     window.addEventListener("graph:select", onReq);
     return () => window.removeEventListener("graph:select", onReq);
   }, [select]);
+
+  // Botón activo de la barra compacta: centrarlo en su fila (solo desplazamiento horizontal)
+  const chipsRef = useRef(null);
+  useEffect(() => {
+    const nav = chipsRef.current;
+    if (!nav || !nav.offsetParent) return;
+    nav.querySelectorAll(".gx__chip--on, .gx__leafchip--on").forEach((el) => {
+      const row = el.parentElement;
+      const left = el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2;
+      row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    });
+  }, [hub, focus]);
 
   // Transición del panel al cambiar de tema
   useEffect(() => {
@@ -273,9 +302,32 @@ export default function GraphExplorer({ active = true, onBack }) {
         <p>{t.graph.lead}</p>
       </header>
 
+      {/* Navegación compacta (una columna): temas y sus ramas como botones */}
+      <nav className="gx__chips" ref={chipsRef} aria-label={t.graph.ariaLabel}>
+        <div className="gx__chips-row">
+          {onBack && (
+            <button type="button" className="gx__chip gx__chip--back" onClick={onBack} aria-label={t.graph.backLabel}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          )}
+          {HUB_IDS.map((id) => (
+            <button key={id} type="button" className={`gx__chip${id === hub ? " gx__chip--on" : ""}`} aria-pressed={id === hub} onClick={() => select(id)}>
+              {graph.titles[id]}
+            </button>
+          ))}
+        </div>
+        <div className="gx__chips-row gx__chips-row--leaves" key={hub}>
+          {graph.leaves[hub].map((label, i) => (
+            <button key={label} type="button" className={`gx__leafchip${focus === i ? " gx__leafchip--on" : ""}`} onClick={() => select(hub, i)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
       <div className="gx__layout">
         <div className="gx__graph">
-          <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} className="gx__svg" role="group" aria-label={t.graph.ariaLabel}>
+          <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} className="gx__svg" role="group" aria-label={t.graph.ariaLabel} style={{ "--lk": lk }}>
             <defs>
               <radialGradient id="gx-glow" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#22c3ff" stopOpacity="0.18" />
@@ -325,7 +377,8 @@ export default function GraphExplorer({ active = true, onBack }) {
                   }}
                 >
                   <g className="gx__node-body" style={n.kind === "leaf" ? { animationDelay: `${n.index * 45}ms` } : undefined}>
-                  {n.kind !== "root" && n.kind !== "tool" && <circle r={n.kind === "hub" ? 44 : 22} className="gx__hit" />}
+                  <title>{n.kind === "root" ? t.graph.backLabel : n.label}</title>
+                  {n.kind !== "root" && n.kind !== "tool" && <circle r={(n.kind === "hub" ? 44 : 24) * lk} className="gx__hit" />}
                   {n.kind === "root" ? (
                     <>
                       <circle r="52" className="gx__root-ring" />
@@ -338,10 +391,12 @@ export default function GraphExplorer({ active = true, onBack }) {
                   {showLabel && (
                     <text
                       className="gx__label"
-                      y={n.kind === "root" ? 80 : n.kind === "hub" ? 54 : n.kind === "tool" ? 34 : 30}
+                      y={n.id === hub
+                        ? -40 - (lk - 1) * 10 /* tema activo: etiqueta arriba, lejos del nombre central */
+                        : (n.kind === "root" ? 80 : n.kind === "hub" ? 54 : n.kind === "tool" ? 34 : 30) + (lk - 1) * (n.kind === "root" ? 14 : 10)}
                       textAnchor="middle"
                     >
-                      {n.label.length > 24 ? `${n.label.slice(0, 23)}…` : n.label}
+                      {(() => { const max = n.kind === "leaf" && lk > 1.1 ? 20 : 24; return n.label.length > max ? `${n.label.slice(0, max - 1)}…` : n.label; })()}
                     </text>
                   )}
                   </g>

@@ -42,3 +42,14 @@
 }
 
 
+
+/* Con el explorador abierto en una columna, el selector baja a la esquina
+   inferior izquierda para no tapar la barra de temas ni los títulos. */
+@media (max-width: 900px) {
+  body:has(.home__graph[aria-hidden="false"]) .lang-toggle {
+    top: auto;
+    bottom: 1rem;
+    left: 1rem;
+    right: auto;
+  }
+}
