@@ -174,7 +174,7 @@ CONTENT = {
         "certifications": [
             "<b>En curso:</b> " + L(U["datatalks"], "Production AI Agents for Generative Media") + " (IA multimodal) — DataTalks.Club (desde dic. 2026)",
             L(U["edureka"], "AI Agent Orchestration and Scaling") + " — Edureka; " + L(U["vanderbilt"], "AI Agents with Model Context Protocol & TypeScript") + " — Vanderbilt University; " + L(U["ibm"], "Fundamentals of Building AI Agents") + " — IBM (Coursera, Sept. – Oct. 2026)",
-            L(U["oracle"], "Oracle Cloud Infrastructure Certified Foundations Associate") + " (Jun. 2026)",
+            L(U["oracle"], "Oracle Cloud Infrastructure AI Foundations Associate") + " (Jun. 2026)",
             L(U["alura_sql"], "SQL con MySQL Server") + " y " + L(U["alura_one"], "ONE Tech Foundation G9 — Data Science") + ", Alura Latam / Oracle (2026)",
             L(U["nvidia"], "Introduction to Deep Learning") + " — NVIDIA Deep Learning Institute (Feb. 2025)",
         ],
@@ -321,7 +321,7 @@ CONTENT = {
         "certifications": [
             "<b>In progress:</b> " + L(U["datatalks"], "Production AI Agents for Generative Media") + " (multimodal AI) — DataTalks.Club (since Dec. 2026)",
             L(U["edureka"], "AI Agent Orchestration and Scaling") + " — Edureka; " + L(U["vanderbilt"], "AI Agents with Model Context Protocol & TypeScript") + " — Vanderbilt University; " + L(U["ibm"], "Fundamentals of Building AI Agents") + " — IBM (Coursera, Sept. – Oct. 2026)",
-            L(U["oracle"], "Oracle Cloud Infrastructure Certified Foundations Associate") + " (Jun. 2026)",
+            L(U["oracle"], "Oracle Cloud Infrastructure AI Foundations Associate") + " (Jun. 2026)",
             L(U["alura_sql"], "SQL with MySQL Server") + " and " + L(U["alura_one"], "ONE Tech Foundation G9 — Data Science") + ", Alura Latam / Oracle (2026)",
             L(U["nvidia"], "Introduction to Deep Learning") + " — NVIDIA Deep Learning Institute (Feb. 2025)",
         ],
