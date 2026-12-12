@@ -169,7 +169,7 @@ CONTENT = {
             "<b>" + L(U["travel"], "Travel Grant") + "</b> — 2nd Workshop on Video Large Language Models, CVPR 2026 (Jun. 2026).",
             "<b>Proyecto financiado</b> — " + L(U["prociencia"], "Concurso de Tesis de Pregrado, PROCIENCIA – CONCYTEC") + " (2025).",
             "<b>" + L(U["sala"], "Summit of AI in LatAm – Sala'26") + "</b> (Ecuador, 2026): sesión de póster académico.",
-            "<b>" + L(U["phawai"], "PhawAI") + "</b> — Connecting Peruvian Researchers in AI (2025) y <b>" + L(U["tarecda"], "TaReCDa Regional Workshop") + "</b> (Ecuador, 2023): becaria con travel grant.",
+            "<b>" + L(U["phawai"], "PhawAI") + "</b> — Connecting Peruvian Researchers in AI (2024) y <b>" + L(U["tarecda"], "TaReCDa Regional Workshop") + "</b> (Ecuador, 2023): becaria con travel grant.",
         ],
         "certifications": [
             "<b>En curso:</b> " + L(U["datatalks"], "Production AI Agents for Generative Media") + " (IA multimodal) — DataTalks.Club (desde dic. 2026)",
@@ -316,7 +316,7 @@ CONTENT = {
             "<b>" + L(U["travel"], "Travel Grant") + "</b> — 2nd Workshop on Video Large Language Models, CVPR 2026 (Jun. 2026).",
             "<b>Funded research project</b> — " + L(U["prociencia"], "PROCIENCIA (CONCYTEC) Undergraduate Thesis Competition") + " (2025).",
             "<b>" + L(U["sala"], "Summit of AI in LatAm – Sala'26") + "</b> (Ecuador, 2026): academic poster session.",
-            "<b>" + L(U["phawai"], "PhawAI") + "</b> — Connecting Peruvian Researchers in AI (2025) and <b>" + L(U["tarecda"], "TaReCDa Regional Workshop") + "</b> (Ecuador, 2023): fellow with travel grant.",
+            "<b>" + L(U["phawai"], "PhawAI") + "</b> — Connecting Peruvian Researchers in AI (2024) and <b>" + L(U["tarecda"], "TaReCDa Regional Workshop") + "</b> (Ecuador, 2023): fellow with travel grant.",
         ],
         "certifications": [
             "<b>In progress:</b> " + L(U["datatalks"], "Production AI Agents for Generative Media") + " (multimodal AI) — DataTalks.Club (since Dec. 2026)",

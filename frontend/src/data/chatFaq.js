@@ -96,7 +96,7 @@ export const chatFaq = {
       },
       financiamiento: {
         q: "¿Ha recibido becas o financiamiento?",
-        a: "Sí:\n• Financiamiento de PROCIENCIA – CONCYTEC (Concurso de Tesis de Pregrado, 2025) para su investigación.\n• Becaria de PhawAI – Connecting Peruvian Researchers in AI (2025).\n• Becaria del TaReCDa Regional Workshop en ciencia de datos (Ecuador, 2023).\n• Travel Grant para CVPR 2026.",
+        a: "Sí:\n• Financiamiento de PROCIENCIA – CONCYTEC (Concurso de Tesis de Pregrado, 2025) para su investigación.\n• Becaria de PhawAI – Connecting Peruvian Researchers in AI (2024).\n• Becaria del TaReCDa Regional Workshop en ciencia de datos (Ecuador, 2023).\n• Travel Grant para CVPR 2026.",
         next: ["investigacion", "educacion", "comunidad"],
         keywords: ["beca", "financiamiento", "concytec", "prociencia", "phawai", "grant", "fondos"],
       },
@@ -237,7 +237,7 @@ export const chatFaq = {
       },
       financiamiento: {
         q: "Has she received grants or funding?",
-        a: "Yes:\n• PROCIENCIA (CONCYTEC) funding (Undergraduate Thesis Competition, 2025) for her research.\n• PhawAI – Connecting Peruvian Researchers in AI fellow (2025).\n• TaReCDa Regional Workshop fellow in data science (Ecuador, 2023).\n• Travel Grant for CVPR 2026.",
+        a: "Yes:\n• PROCIENCIA (CONCYTEC) funding (Undergraduate Thesis Competition, 2025) for her research.\n• PhawAI – Connecting Peruvian Researchers in AI fellow (2024).\n• TaReCDa Regional Workshop fellow in data science (Ecuador, 2023).\n• Travel Grant for CVPR 2026.",
         next: ["investigacion", "educacion", "comunidad"],
         keywords: ["grant", "funding", "scholarship", "fellowship", "concytec", "prociencia", "phawai"],
       },

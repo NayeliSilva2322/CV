@@ -300,7 +300,7 @@ export const en = {
       venue: "PhawAI – Connecting Peruvian Researchers in AI",
       url: "https://sites.google.com/view/phaw-ai/ediciones-anteriores/phawai-2024/seleccion/estudiantes-seleccionados-2024",
       place: "Peru",
-      date: "2025",
+      date: "2024",
       type: "Fellowship",
     },
     {
