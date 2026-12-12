@@ -28,10 +28,9 @@ export const es = {
     linkedin: "https://www.linkedin.com/in/cyndi-nayeli-silva-abanto/", // TODO: pega tu URL de LinkedIn
     github: "https://github.com/NayeliSilva2322", // TODO: pega tu URL de GitHub
     summary: [
-      "AI Analytics Engineer y Data Scientist especializada en IA generativa, sistemas agénticos (LLM agents, RAG) y Computer Vision. Actualmente en WTS (World Textile Sourcing) aplico agentes de IA multimodales y pipelines en Azure Data Factory a la cadena de suministro textil, con foco en eficiencia y sostenibilidad.",
-      "Construyo soluciones end-to-end: ingesta y procesamiento de datos a gran escala (hasta 15 TB), modelos de Deep Learning, APIs con FastAPI, orquestación de agentes con LangGraph, contenedores con Docker y seguimiento de experimentos con MLflow.",
-      "Me enfoco en resultados medibles: llevé la validación documental de ~2 horas a ~2 minutos con agentes LangGraph + RAG y reduje ~30% del trabajo manual automatizando pipelines de datos.",
-      "Investigación aplicada financiada por CONCYTEC, con trabajos presentados en LatinX in AI @ CVPR 2026 y WiCV @ ECCV 2026. Complemento lo técnico con Agile/Scrum, gestión de requerimientos y comunicación de IA para equipos multidisciplinarios.",
+      "AI Analytics Engineer & Data Scientist con alrededor de 2 años de experiencia en IA generativa, sistemas agénticos (LLM Agents, MCP y GraphRAG) y Computer Vision. Actualmente desarrollo soluciones de IA multimodal y automatización inteligente aplicadas a operaciones y gestión contable.",
+      "Experiencia en desarrollo de soluciones end-to-end, desde el procesamiento de datos a gran escala y la definición de KPIs hasta el desarrollo de modelos de Machine Learning y Deep Learning y APIs con FastAPI. Especializada en orquestación de agentes con LangGraph y PydanticAI, contenerización con Docker y seguimiento de experimentos con MLflow. Orientada a resultados y optimización de procesos mediante inteligencia artificial.",
+      "Investigación aplicada en Computer Vision y Deep Learning financiada por PROCIENCIA (CONCYTEC), con resultados presentados en LatinX in AI @ CVPR 2026 y WiCV @ ECCV 2026.",
     ],
     traits: ["Proactiva", "Disciplinada", "Orientada a objetivos", "Comunicativa"],
     education: [
@@ -49,6 +48,7 @@ export const es = {
       },
     ],
     certifications: [
+      { name: "Production AI Agents for Generative Media — DataTalks.Club (en curso)", date: "Dic. 2026 – Actualidad", url: "" },
       { name: "AI Agent Orchestration and Scaling — Edureka (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/verify/7RJZ8U4OTKD0" },
       { name: "AI Agents with Model Context Protocol & TypeScript — Vanderbilt University (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/records/B82L92CDPMJ6" },
       { name: "Fundamentals of Building AI Agents — IBM (Coursera)", date: "Sept. 2026", url: "https://www.coursera.org/account/accomplishments/records/4B0LIAZTHTMZ" },
@@ -61,7 +61,7 @@ export const es = {
   },
 
   hero: {
-    lead: "Construyo sistemas de IA de punta a punta — desde la ingesta y modelamiento de datos hasta agentes con LLMs, RAG, GraphRAG y Computer Vision en producción. Hoy, aplicando IA generativa a la cadena de suministro textil en WTS.",
+    lead: "Construyo sistemas de IA de punta a punta — desde la ingesta y modelamiento de datos hasta agentes con LLMs, RAG, GraphRAG y Computer Vision en producción. Hoy, desarrollo IA multimodal y automatización inteligente para operaciones en WTS.",
     highlights: [
       { value: "CVPR 2026", label: "Póster PiuraNet en LatinX in AI" },
       { value: "−98%", label: "tiempo de validación con agentes + RAG" },
@@ -100,12 +100,12 @@ export const es = {
     {
       company: "WTS — World Textile Sourcing, Inc.",
       place: "Lima, Perú (híbrido)",
-      role: "AI Analytics Engineer",
+      role: "AI Analytics Engineer — Soluciones de IA y Automatización Logística",
       period: "Sept. 2026 – Actualidad",
       bullets: [
-        "Desarrollo soluciones de IA generativa aplicadas a la cadena de suministro textil.",
-        "Diseño e implemento agentes de IA multimodales para automatizar procesos operativos.",
-        "Construyo pipelines de datos en Azure Data Factory para integrar fuentes de información del negocio.",
+        "Desarrollo soluciones de IA generativa para operaciones logísticas, automatizando la planificación, el control y seguimiento de envíos, la generación de alertas y las comunicaciones operativas.",
+        "Diseño e implemento agentes de IA multimodales con PydanticAI, integrados con sistemas basados en grafos y documentación contextual para detectar inconsistencias, recomendar acciones correctivas y apoyar la toma de decisiones, contribuyendo a una mejora del 25% en los indicadores de eficiencia operativa.",
+        "Desarrollo pipelines de integración y automatización de datos con Azure Data Factory y SQL Server para conectar fuentes empresariales y optimizar flujos operativos, reduciendo hasta un 40% los tiempos de ejecución de tareas.",
       ],
     },
     {
@@ -148,9 +148,9 @@ export const es = {
   skillGroups: [
     {
       category: "IA generativa y agentes",
-      note: "Agentes multimodales en WTS; LangGraph + RAG en UDEP",
-      core: ["LLMs", "Agentic AI", "RAG", "GraphRAG", "LangGraph"],
-      items: ["Tool Calling", "Prompt Engineering", "Embeddings y búsqueda semántica", "Fine-tuning / LoRA", "NLP", "OpenAI API", "Gemini"],
+      note: "Agentes multimodales con PydanticAI en WTS; LangGraph + RAG en UDEP",
+      core: ["LLMs", "Agentic AI", "RAG", "GraphRAG", "LangGraph", "PydanticAI"],
+      items: ["MCP", "Tool Calling", "Prompt Engineering", "Embeddings y búsqueda semántica", "Fine-tuning / LoRA", "NLP", "OpenAI API", "Gemini"],
     },
     {
       category: "Machine Learning y Computer Vision",
@@ -272,7 +272,7 @@ export const es = {
     },
     {
       title: "Selección para financiamiento en programa nacional competitivo",
-      venue: "Concurso de Tesis de Pregrado — CONCYTEC",
+      venue: "Concurso de Tesis de Pregrado — PROCIENCIA (CONCYTEC)",
       place: "Perú",
       date: "2025",
       type: "Financiamiento",

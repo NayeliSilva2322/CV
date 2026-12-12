@@ -35,7 +35,7 @@ export const chatFaq = {
       },
       wts: {
         q: "¿Qué hace en WTS?",
-        a: "En WTS aplica IA generativa a la cadena de suministro textil:\n• Desarrolla agentes de IA multimodales para automatizar procesos.\n• Construye pipelines de datos en Azure Data Factory.\n• Busca que la IA ayude a llevar la industria textil hacia la sostenibilidad.",
+        a: "En WTS desarrolla IA multimodal y automatización inteligente para operaciones logísticas:\n• Automatiza la planificación, el seguimiento de envíos, las alertas y las comunicaciones operativas con IA generativa.\n• Diseña agentes multimodales con PydanticAI, conectados a sistemas basados en grafos, que detectan inconsistencias y recomiendan acciones (+25% en indicadores de eficiencia operativa).\n• Construye pipelines con Azure Data Factory y SQL Server que reducen hasta 40% los tiempos de ejecución de tareas.",
         next: ["skills_ia", "proyectos", "contacto"],
         keywords: ["textil", "supply chain", "cadena de suministro", "azure data factory", "multimodal"],
       },
@@ -96,7 +96,7 @@ export const chatFaq = {
       },
       financiamiento: {
         q: "¿Ha recibido becas o financiamiento?",
-        a: "Sí:\n• Financiamiento de CONCYTEC (Concurso de Tesis de Pregrado, 2025) para su investigación.\n• Becaria de PhawAI – Connecting Peruvian Researchers in AI (2025).\n• Becaria del TaReCDa Regional Workshop en ciencia de datos (Ecuador, 2023).\n• Travel Grant para CVPR 2026.",
+        a: "Sí:\n• Financiamiento de PROCIENCIA – CONCYTEC (Concurso de Tesis de Pregrado, 2025) para su investigación.\n• Becaria de PhawAI – Connecting Peruvian Researchers in AI (2025).\n• Becaria del TaReCDa Regional Workshop en ciencia de datos (Ecuador, 2023).\n• Travel Grant para CVPR 2026.",
         next: ["investigacion", "educacion", "comunidad"],
         keywords: ["beca", "financiamiento", "concytec", "prociencia", "phawai", "grant", "fondos"],
       },
@@ -126,7 +126,7 @@ export const chatFaq = {
       },
       educacion: {
         q: "¿Cuál es su formación?",
-        a: "• Bachiller en Ingeniería Industrial y de Sistemas — Universidad de Piura (2020 – 2025).\n• University Expert in Advanced Techniques in Computer Vision — TECH Global University (2026).\nCertificaciones: OCI AI Foundations Associate (Oracle), Introduction to Deep Learning (NVIDIA DLI) y Data Science (Oracle Next Education & Alura Latam).",
+        a: "• Bachiller en Ingeniería Industrial y de Sistemas — Universidad de Piura (2020 – 2025).\n• University Expert in Advanced Techniques in Computer Vision — TECH Global University (2026).\n• En curso: Production AI Agents for Generative Media — DataTalks.Club (agentes de IA para medios multimodales).\nCertificaciones: OCI AI Foundations Associate (Oracle), Introduction to Deep Learning (NVIDIA DLI) y Data Science (Oracle Next Education & Alura Latam).",
         next: ["financiamiento", "skills", "cv"],
         keywords: ["educacion", "formacion", "estudios", "universidad", "udep", "bachiller", "certificacion", "titulo"],
       },
@@ -176,7 +176,7 @@ export const chatFaq = {
       },
       wts: {
         q: "What does she do at WTS?",
-        a: "At WTS she applies generative AI to the textile supply chain:\n• Builds multimodal AI agents to automate processes.\n• Builds data pipelines in Azure Data Factory.\n• Aims to use AI to move the textile industry toward sustainability.",
+        a: "At WTS she builds multimodal AI and intelligent automation for logistics operations:\n• Automates planning, shipment tracking, alerts, and operational communications with generative AI.\n• Designs multimodal agents with PydanticAI, connected to graph-based systems, that detect inconsistencies and recommend actions (+25% in operational efficiency KPIs).\n• Builds Azure Data Factory and SQL Server pipelines that cut task execution times by up to 40%.",
         next: ["skills_ia", "proyectos", "contacto"],
         keywords: ["textile", "supply chain", "azure data factory", "multimodal"],
       },
@@ -237,7 +237,7 @@ export const chatFaq = {
       },
       financiamiento: {
         q: "Has she received grants or funding?",
-        a: "Yes:\n• CONCYTEC funding (Undergraduate Thesis Competition, 2025) for her research.\n• PhawAI – Connecting Peruvian Researchers in AI fellow (2025).\n• TaReCDa Regional Workshop fellow in data science (Ecuador, 2023).\n• Travel Grant for CVPR 2026.",
+        a: "Yes:\n• PROCIENCIA (CONCYTEC) funding (Undergraduate Thesis Competition, 2025) for her research.\n• PhawAI – Connecting Peruvian Researchers in AI fellow (2025).\n• TaReCDa Regional Workshop fellow in data science (Ecuador, 2023).\n• Travel Grant for CVPR 2026.",
         next: ["investigacion", "educacion", "comunidad"],
         keywords: ["grant", "funding", "scholarship", "fellowship", "concytec", "prociencia", "phawai"],
       },
@@ -267,7 +267,7 @@ export const chatFaq = {
       },
       educacion: {
         q: "What is her education?",
-        a: "• B.Sc. in Industrial and Systems Engineering — Universidad de Piura (2020 – 2025).\n• University Expert in Advanced Techniques in Computer Vision — TECH Global University (2026).\nCertifications: OCI AI Foundations Associate (Oracle), Introduction to Deep Learning (NVIDIA DLI), and Data Science (Oracle Next Education & Alura Latam).",
+        a: "• B.Sc. in Industrial and Systems Engineering — Universidad de Piura (2020 – 2025).\n• University Expert in Advanced Techniques in Computer Vision — TECH Global University (2026).\n• In progress: Production AI Agents for Generative Media — DataTalks.Club (AI agents for multimodal media).\nCertifications: OCI AI Foundations Associate (Oracle), Introduction to Deep Learning (NVIDIA DLI), and Data Science (Oracle Next Education & Alura Latam).",
         next: ["financiamiento", "skills", "cv"],
         keywords: ["education", "degree", "university", "udep", "studies", "certification"],
       },

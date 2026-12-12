@@ -12,7 +12,7 @@ export const projectsEs = [
     title: "PiuraNet — Predicción de precipitaciones con Deep Learning",
     period: "Jun. 2025 – May. 2026",
     visual: "radar",
-    summary: "Nowcasting de lluvias con U-Net, ConvLSTM, Swin Transformer y modelos de difusión sobre radar meteorológico. Tesis financiada por CONCYTEC, presentada en CVPR y ECCV 2026.",
+    summary: "Nowcasting de lluvias con U-Net, ConvLSTM, Swin Transformer y modelos de difusión sobre radar meteorológico. Tesis financiada por PROCIENCIA (CONCYTEC), presentada en CVPR y ECCV 2026.",
     description: "Diseño, desarrollo y evaluación de modelos de Deep Learning para precipitation nowcasting (U-Net, Swin Transformer, ConvLSTM, cGAN y modelos de difusión) sobre datos multidimensionales de radar meteorológico, con pipelines de preprocesamiento en Airflow y seguimiento de experimentos con MLflow.",
     tags: ["Deep Learning", "PyTorch", "Airflow", "MLflow", "Computer Vision"],
     skills: ["PyTorch", "Computer Vision", "Airflow", "MLflow", "Series temporales", "Experiment tracking"],
@@ -27,7 +27,7 @@ export const projectsEs = [
       results: [
         "Póster en LatinX in AI Workshop @ CVPR 2026.",
         "Resultados presentados en WiCV @ ECCV 2026.",
-        "Tesis seleccionada para financiamiento por CONCYTEC (2025).",
+        "Tesis seleccionada para financiamiento por PROCIENCIA – CONCYTEC (2025).",
       ],
     },
     research: [0],
@@ -215,7 +215,7 @@ export const projectsEn = [
   {
     ...projectsEs[0],
     title: "PiuraNet — Deep Learning precipitation forecasting",
-    summary: "Rainfall nowcasting with U-Net, ConvLSTM, Swin Transformer, and diffusion models on weather radar. CONCYTEC-funded thesis presented at CVPR and ECCV 2026.",
+    summary: "Rainfall nowcasting with U-Net, ConvLSTM, Swin Transformer, and diffusion models on weather radar. PROCIENCIA (CONCYTEC)-funded thesis presented at CVPR and ECCV 2026.",
     description: "Design, development, and evaluation of Deep Learning models for precipitation nowcasting (U-Net, Swin Transformer, ConvLSTM, cGAN, and diffusion models) on multidimensional weather-radar data, with Airflow preprocessing pipelines and MLflow experiment tracking.",
     skills: ["PyTorch", "Computer Vision", "Airflow", "MLflow", "Time series", "Experiment tracking"],
     details: {
@@ -229,7 +229,7 @@ export const projectsEn = [
       results: [
         "Poster at LatinX in AI Workshop @ CVPR 2026.",
         "Results presented at WiCV @ ECCV 2026.",
-        "Thesis selected for CONCYTEC funding (2025).",
+        "Thesis selected for PROCIENCIA (CONCYTEC) funding (2025).",
       ],
     },
   },
