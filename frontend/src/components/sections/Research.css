@@ -138,3 +138,7 @@
   cursor: pointer;
   text-align: left;
 }
+
+.rs__link--out {
+  text-decoration: none;
+}

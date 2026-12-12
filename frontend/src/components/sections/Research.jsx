@@ -49,6 +49,11 @@ export default function Research({ embedded = false, focus = null, onOpen }) {
         </div>
         <p className="rs__title">{r.title}</p>
         <p className="rs__venue">{r.venue}{r.place ? ` · ${r.place}` : ""}</p>
+        {r.url && (
+          <a className="rs__link rs__link--out" href={r.url} target="_blank" rel="noreferrer">
+            {t.researchUi.linkCta} ↗
+          </a>
+        )}
         {pi != null && onOpen && (
           <button type="button" className="rs__link" onClick={() => onOpen("proyectos", pi)}>
             {t.researchUi.projectCta}: {t.projects[pi].title.split(" — ")[0]} →

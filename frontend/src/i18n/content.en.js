@@ -53,15 +53,15 @@ export const en = {
       },
     ],
     certifications: [
-      { name: "Production AI Agents for Generative Media — DataTalks.Club (in progress)", date: "Dec. 2026 – Present", url: "" },
+      { name: "Production AI Agents for Generative Media — DataTalks.Club (in progress)", date: "Dec. 2026 – Present", url: "https://datatalks.club/courses/production-ai-agents-generative-media" },
       { name: "AI Agent Orchestration and Scaling — Edureka (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/verify/7RJZ8U4OTKD0" },
       { name: "AI Agents with Model Context Protocol & TypeScript — Vanderbilt University (Coursera)", date: "Oct. 2026", url: "https://www.coursera.org/account/accomplishments/records/B82L92CDPMJ6" },
       { name: "Fundamentals of Building AI Agents — IBM (Coursera)", date: "Sept. 2026", url: "https://www.coursera.org/account/accomplishments/records/4B0LIAZTHTMZ" },
       { name: "SQL with Oracle MySQL Server — ONE, Alura Latam", date: "Aug. 2026", url: "https://app.aluracursos.com/degree/certificate/856d7573-a044-48e6-89b5-bbd32f8df3d8" },
-      { name: "Oracle Cloud Infrastructure Certified Foundations Associate — Oracle", date: "Jun. 2026", url: "" },
+      { name: "Oracle Cloud Infrastructure AI Foundations Associate — Oracle", date: "Jun. 2026", url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=CB19F06B70C8BA907CE5DA9F05392E6BDA540059E4E64694C544DC191EF2DC48" },
       { name: "ONE Tech Foundation G9 Program — Data Science, Alura Latam", date: "Mar. 2026", url: "https://app.aluracursos.com/program/certificate/fe67ae9b-c58a-409d-9206-d371c1020568" },
       { name: "Peruvian Satellite System Capabilities for Disaster Risk Management and Climate Change — CONIDA", date: "Jan. 2026", url: "" },
-      { name: "Introduction to Deep Learning — NVIDIA Deep Learning Institute", date: "Feb. 2025", url: "" },
+      { name: "Introduction to Deep Learning — NVIDIA Deep Learning Institute", date: "Feb. 2025", url: "https://learn.nvidia.com/certificates?id=61PYUv6ASA6fsJYqmcnHCw" },
     ],
   },
 
@@ -250,20 +250,31 @@ export const en = {
   ],
 
   volunteeringUi: { title: "Volunteering" },
-  researchUi: { allLabel: "All", projectCta: "View project" },
+  researchUi: { allLabel: "All", projectCta: "View project", linkCta: "View source" },
 
   research: [
     {
       title:
         "PiuraNet: Spatiotemporal Deep Learning for Radar-Based Precipitation Nowcasting in Piura",
       venue: "LatinX in AI Workshop @ CVPR 2026",
+      url: "https://www.latinxinai.org/cvpr-2026",
       place: "USA",
       date: "2026",
       type: "Poster",
     },
     {
+      title:
+        "PiuraNet: Spatiotemporal Deep Learning for Radar-Based Precipitation Nowcasting in Piura",
+      venue: "WiCV @ ECCV 2026",
+      place: "Malmö, Sweden",
+      date: "2026",
+      type: "Poster",
+      url: "https://openreview.net/forum?id=c9xPmHZIdr",
+    },
+    {
       title: "2nd Workshop on Video Large Language Models in CVPR 2026",
       venue: "Travel Grant",
+      url: "https://www.crcv.ucf.edu/cvpr2026-vidllms-workshop/#travel",
       place: "USA",
       date: "Jun. 2026",
       type: "Travel Grant",
@@ -271,6 +282,7 @@ export const en = {
     {
       title: "Academic poster session — intensive deep learning program",
       venue: "Summit of AI in LatAm – Sala'26",
+      url: "https://lasala.ai/posters/",
       place: "Ecuador",
       date: "2026",
       type: "Poster",
@@ -278,6 +290,7 @@ export const en = {
     {
       title: "Selected for funding in a national competitive program",
       venue: "Undergraduate Thesis Competition — PROCIENCIA (CONCYTEC)",
+      url: "https://prociencia.gob.pe/2025/02/tesis-de-pregrado-y-postgrado-en-ciencia-tecnologia-e-innovacion-tecnologica-2025-01/",
       place: "Peru",
       date: "2025",
       type: "Funding",
@@ -285,6 +298,7 @@ export const en = {
     {
       title: "Fellow in AI training and research",
       venue: "PhawAI – Connecting Peruvian Researchers in AI",
+      url: "https://sites.google.com/view/phaw-ai/ediciones-anteriores/phawai-2024/seleccion/estudiantes-seleccionados-2024",
       place: "Peru",
       date: "2025",
       type: "Fellowship",
@@ -292,6 +306,7 @@ export const en = {
     {
       title: "Specialized training in applied data science",
       venue: "TaReCDa Regional Workshop",
+      url: "https://www.tarecda.org/participantes",
       place: "Ecuador",
       date: "2023",
       type: "Fellowship",
