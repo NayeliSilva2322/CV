@@ -12,7 +12,7 @@ def L(url, text):
 
 
 U = {
-    "latinx": "https://cvpr.thecvf.com/virtual/2026/workshop/36105",
+    "latinx": "https://www.latinxinai.org/cvpr-2026",
     "wicv": "https://openreview.net/forum?id=c9xPmHZIdr",
     "travel": "https://www.crcv.ucf.edu/cvpr2026-vidllms-workshop/#travel",
     "prociencia": "https://prociencia.gob.pe/2025/02/tesis-de-pregrado-y-postgrado-en-ciencia-tecnologia-e-innovacion-tecnologica-2025-01/",

@@ -257,7 +257,7 @@ export const en = {
       title:
         "PiuraNet: Spatiotemporal Deep Learning for Radar-Based Precipitation Nowcasting in Piura",
       venue: "LatinX in AI Workshop @ CVPR 2026",
-      url: "https://cvpr.thecvf.com/virtual/2026/workshop/36105",
+      url: "https://www.latinxinai.org/cvpr-2026",
       place: "USA",
       date: "2026",
       type: "Poster",
