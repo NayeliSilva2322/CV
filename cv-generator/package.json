@@ -1,0 +1,11 @@
+{
+  "name": "cv-generator",
+  "private": true,
+  "description": "Genera el CV de Cyndi Silva Abanto en Word (.docx) a partir de cv_content.py",
+  "scripts": {
+    "docx": "python3 -c \"import json; from cv_content import CONTENT; json.dump(CONTENT, open('cv.json','w'), ensure_ascii=False)\" && node build_docx.js cv.json out"
+  },
+  "dependencies": {
+    "docx": "^9.0.0"
+  }
+}

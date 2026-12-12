@@ -1,5 +1,5 @@
 // Genera el CV en Word (.docx), ES y EN, con los mismos textos y enlaces que el PDF.
-// Uso:
+// Uso (una vez: npm install, dentro de cv-generator/):
 //   python3 -c "import json; from cv_content import CONTENT; json.dump(CONTENT, open('cv.json','w'), ensure_ascii=False)"
 //   node build_docx.js cv.json <carpeta_salida>
 const fs = require("fs");
@@ -103,8 +103,10 @@ function build(lang) {
     },
     sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: MARGIN_Y, bottom: MARGIN_Y, left: MARGIN_X, right: MARGIN_X } } }, children: kids }],
   });
-  const out = path.join(outDir, c.filename.replace(/\.pdf$/, ".docx"));
+  // Solo el nombre del archivo: nunca se escribe fuera de la carpeta de salida
+  const out = path.join(outDir, path.basename(c.filename).replace(/\.pdf$/, ".docx"));
   return Packer.toBuffer(doc).then((buf) => { fs.writeFileSync(out, buf); console.log("OK", out); });
 }
 
+fs.mkdirSync(outDir, { recursive: true });
 Promise.all(Object.keys(CONTENT).map(build));
