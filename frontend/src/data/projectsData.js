@@ -197,13 +197,13 @@ export const projectsEs = [
     details: {
       problem: "Anticipar qué clientes van a cancelar para actuar antes.",
       approach: [
-        "One-Hot encoding, normalización y balanceo con SMOTE y ADASYN.",
-        "Comparación de Dummy, Decision Tree, KNN, Random Forest y XGBoost.",
-        "Curvas de aprendizaje para detectar overfitting e importancia de variables por modelo.",
+        "One-Hot encoding, normalización y balanceo con SMOTE aplicado solo a los datos de entrenamiento.",
+        "Comparación de Logistic Regression, Decision Tree, KNN, Random Forest y XGBoost.",
+        "Validación cruzada de 5 pliegues y prueba con 1 409 clientes no vistos.",
       ],
       results: [
-        "KNN: accuracy y F1 de 0.76 sin overfitting.",
-        "Variables clave: OnlineSecurity, tenure, MonthlyCharges y tipo de contrato.",
+        "XGBoost: ROC-AUC de 0.846. La regresión logística detecta el 78 % de las cancelaciones.",
+        "Variables clave: antigüedad del cliente, tipo de contrato e internet por fibra óptica.",
       ],
     },
     github: `${GH}/Customer_Evaluation_Analysis`,
@@ -349,13 +349,13 @@ export const projectsEn = [
     details: {
       problem: "Anticipate which customers will cancel in order to act early.",
       approach: [
-        "One-Hot encoding, normalization, and balancing with SMOTE and ADASYN.",
-        "Compared Dummy, Decision Tree, KNN, Random Forest, and XGBoost.",
-        "Learning curves to detect overfitting and per-model feature importance.",
+        "One-Hot encoding, normalization, and SMOTE balancing applied to training data only.",
+        "Compared Logistic Regression, Decision Tree, KNN, Random Forest, and XGBoost.",
+        "5-fold cross-validation and a held-out test set of 1,409 customers.",
       ],
       results: [
-        "KNN: 0.76 accuracy and F1 with no overfitting.",
-        "Key variables: OnlineSecurity, tenure, MonthlyCharges, and contract type.",
+        "XGBoost: 0.846 ROC-AUC. Logistic regression catches 78% of cancellations.",
+        "Key variables: customer tenure, contract type, and fiber-optic internet.",
       ],
     },
   },

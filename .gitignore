@@ -1,2 +1,7 @@
 node_modules/
 __pycache__/
+dist/
+.env
+
+# Capturas de prueba en movil
+frontend/mob_*.png

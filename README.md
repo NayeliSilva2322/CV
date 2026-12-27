@@ -1,7 +1,19 @@
 # Portfolio — Cyndi Silva Abanto
 
 Portfolio profesional (AI Engineer / Data Scientist) construido en React +
-Vite, Y conectado con un base y RAG
+Vite, en español e inglés. Sitio publicado: https://cv-lovat-tau.vercel.app/
+
+El asistente responde con preguntas frecuentes guiadas. `rag-backend/` es solo
+una plantilla: define cómo conectar un RAG, pero todavía no contiene uno.
+
+## Desarrollo local
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
 ## Estructura del repositorio
 
 ```
@@ -27,7 +39,6 @@ portfolio-cyndi/
 │   ├── vite.config.js
 │   └── vercel.json
 └── rag-backend/        
-    ├── app/             
     ├── README.md        
     └── .env.example
 ```
