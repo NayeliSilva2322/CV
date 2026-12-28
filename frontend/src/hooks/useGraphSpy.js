@@ -65,14 +65,19 @@ export function useGraphSpy(rootRef, { request, onActive, wheelRef, key }) {
         if (!el) return;
         const smooth = !first && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const behavior = smooth ? "smooth" : "auto";
-        if (oneColumn()) { el.scrollIntoView({ behavior, block: "center" }); return; }
+        if (oneColumn()) { el.scrollIntoView({ behavior, block: el.offsetHeight > window.innerHeight * 0.6 ? "start" : "center" }); return; }
         const panel = root.closest(".gx__panel-body");
         const max = panel.scrollHeight - panel.clientHeight;
         if (max <= 0) { setActive(index); return; }
         const r = el.getBoundingClientRect();
-        const middle = r.top + r.height / 2 - panel.getBoundingClientRect().top + panel.scrollTop;
-        // desplazamiento en el que la línea de lectura cae en el centro del elemento
-        panel.scrollTo({ top: middle / (1 + panel.clientHeight / max), behavior });
+        const start = r.top - panel.getBoundingClientRect().top + panel.scrollTop;
+        // k: cuánto avanza la línea de lectura por cada píxel desplazado
+        const k = 1 + panel.clientHeight / max;
+        // Centrado; si es más alto que el panel, desde su título. Siempre dentro
+        // del tramo en que la línea de lectura cae sobre el elemento.
+        const tall = r.height > panel.clientHeight * 0.8;
+        const wanted = tall ? start - 16 : (start + r.height / 2) / k;
+        panel.scrollTo({ top: Math.max((start + 8) / k, Math.min((start + r.height - 8) / k, wanted)), behavior });
       });
     });
     return () => cancelAnimationFrame(raf);

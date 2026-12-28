@@ -32,11 +32,6 @@ export const en = {
     email: "nabanto18@gmail.com",
     linkedin: "https://www.linkedin.com/in/cyndi-nayeli-silva-abanto/", // TODO: paste your LinkedIn URL
     github: "https://github.com/NayeliSilva2322", // TODO: paste your GitHub URL
-    summary: [
-      "AI Analytics Engineer & Data Scientist with about 2 years of experience in generative AI, agentic systems (LLM Agents, MCP, and GraphRAG), and Computer Vision. I currently build multimodal AI and intelligent automation solutions for operations and accounting management.",
-      "Experienced in end-to-end solutions, from large-scale data processing and KPI definition to Machine Learning and Deep Learning models and FastAPI services. Specialized in agent orchestration with LangGraph and PydanticAI, containerization with Docker, and experiment tracking with MLflow. Results-oriented and focused on optimizing processes with artificial intelligence.",
-      "Applied research in Computer Vision and Deep Learning funded by PROCIENCIA (CONCYTEC), with results presented at LatinX in AI @ CVPR 2026 and WiCV @ ECCV 2026.",
-    ],
     traits: ["Results-oriented", "Proactive", "Attention to detail", "Disciplined", "Communicative"],
     education: [
       {
@@ -92,6 +87,13 @@ export const en = {
   },
 
   about: {
+    nodes: ["Profile", "Education", "Certifications"],
+    intro: "I turn operations and accounting processes into multimodal AI and automation solutions.",
+    facts: [
+      { label: "Now", value: "AI Analytics Engineer at World Textile Sourcing (WTS), Lima" },
+      { label: "Experience", value: "About 2 years in generative AI, agentic systems, and Computer Vision, from data to API" },
+      { label: "Research", value: "Computer Vision and Deep Learning, funded by PROCIENCIA. Presented at CVPR and ECCV 2026 workshops" },
+    ],
     educationLabel: "Education",
     credentialLabel: "View credential",
     certificationsLabel: "Certifications",

@@ -292,13 +292,6 @@
   min-height: 0;
 }
 
-/* ---- Ajustes de los componentes dentro del panel (container queries) ---- */
-@container (max-width: 640px) {
-  .about__grid {
-    grid-template-columns: 1fr !important;
-  }
-}
-
 @media (max-width: 900px) {
   .gx__layout {
     grid-template-columns: 1fr;
@@ -643,6 +636,6 @@
 
 /* Listas conectadas con el grafo: lo que se lee queda al frente */
 @media (min-width: 901px) {
-  .gx__panel-body :is(.xp__card, .rs__card, .vol__item) { transition: opacity 0.35s ease, border-color 0.3s ease, transform 0.2s ease; }
-  .gx__panel-body :is(.xp__card:not(.xp__card--focus), .rs__card:not(.rs__card--focus), .vol__item:not(.vol__item--focus)):not(:hover, :focus-within) { opacity: 0.6; }
+  .gx__panel-body :is(.xp__card, .rs__card, .vol__item, .about__block) { transition: opacity 0.35s ease, border-color 0.3s ease, transform 0.2s ease; }
+  .gx__panel-body :is(.xp__card:not(.xp__card--focus), .rs__card:not(.rs__card--focus), .vol__item:not(.vol__item--focus), .about__block:not(.about__block--focus)):not(:hover, :focus-within) { opacity: 0.6; }
 }

@@ -27,11 +27,6 @@ export const es = {
     email: "nabanto18@gmail.com",
     linkedin: "https://www.linkedin.com/in/cyndi-nayeli-silva-abanto/", // TODO: pega tu URL de LinkedIn
     github: "https://github.com/NayeliSilva2322", // TODO: pega tu URL de GitHub
-    summary: [
-      "AI Analytics Engineer & Data Scientist con alrededor de 2 años de experiencia en IA generativa, sistemas agénticos (LLM Agents, MCP y GraphRAG) y Computer Vision. Actualmente desarrollo soluciones de IA multimodal y automatización inteligente aplicadas a operaciones y gestión contable.",
-      "Experiencia en desarrollo de soluciones end-to-end, desde el procesamiento de datos a gran escala y la definición de KPIs hasta el desarrollo de modelos de Machine Learning y Deep Learning y APIs con FastAPI. Especializada en orquestación de agentes con LangGraph y PydanticAI, contenerización con Docker y seguimiento de experimentos con MLflow. Orientada a resultados y optimización de procesos mediante inteligencia artificial.",
-      "Investigación aplicada en Computer Vision y Deep Learning financiada por PROCIENCIA (CONCYTEC), con resultados presentados en LatinX in AI @ CVPR 2026 y WiCV @ ECCV 2026.",
-    ],
     traits: ["Orientada a resultados", "Proactiva", "Atención al detalle", "Disciplinada", "Comunicativa"],
     education: [
       {
@@ -87,7 +82,14 @@ export const es = {
   },
 
   about: {
-    educationLabel: "Educación",
+    nodes: ["Perfil", "Formación", "Certificaciones"],
+    intro: "Convierto procesos de operaciones y gestión contable en soluciones de IA multimodal y automatización.",
+    facts: [
+      { label: "Ahora", value: "AI Analytics Engineer en World Textile Sourcing (WTS), Lima" },
+      { label: "Experiencia", value: "Alrededor de 2 años en IA generativa, sistemas agénticos y Computer Vision, de los datos a la API" },
+      { label: "Investigación", value: "Computer Vision y Deep Learning, con financiamiento de PROCIENCIA. Presentada en talleres de CVPR y ECCV 2026" },
+    ],
+    educationLabel: "Formación",
     credentialLabel: "Ver credencial",
     certificationsLabel: "Certificaciones",
   },

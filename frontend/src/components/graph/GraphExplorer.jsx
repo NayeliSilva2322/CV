@@ -28,7 +28,7 @@ const R_BRANCH = 195; // las ramas salen en abanico desde su tema
 
 const LEAN = 0.18; // cuánto gira el grafo para acercar la rama activa
 
-const LINKED = ["proyectos", "experiencia", "skills", "investigacion", "voluntariado"];
+const LINKED = ["proyectos", "experiencia", "skills", "investigacion", "voluntariado", "sobre-mi"];
 
 const PANELS = {
   proyectos: ProjectGallery,
@@ -77,7 +77,7 @@ export default function GraphExplorer({ active = true, onBack }) {
       skills: t.skillGroups.map((g) => g.category),
       investigacion: t.research.map((r) => r.venue.split(" — ")[0]),
       voluntariado: t.volunteering.map((v) => v.org),
-      "sobre-mi": t.profile.education.map((e) => e.school.split(" (")[0]),
+      "sobre-mi": t.about.nodes,
       contacto: ["Email", "LinkedIn", "GitHub"],
     };
     const nodes = [{ id: "root", kind: "root", label: t.profile.name, base: 0, r: 0 }];
