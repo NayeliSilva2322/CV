@@ -294,8 +294,7 @@
 
 /* ---- Ajustes de los componentes dentro del panel (container queries) ---- */
 @container (max-width: 640px) {
-  .about__grid,
-  .contact-cv__grid {
+  .about__grid {
     grid-template-columns: 1fr !important;
   }
 }

@@ -37,7 +37,7 @@ export const en = {
       "Experienced in end-to-end solutions, from large-scale data processing and KPI definition to Machine Learning and Deep Learning models and FastAPI services. Specialized in agent orchestration with LangGraph and PydanticAI, containerization with Docker, and experiment tracking with MLflow. Results-oriented and focused on optimizing processes with artificial intelligence.",
       "Applied research in Computer Vision and Deep Learning funded by PROCIENCIA (CONCYTEC), with results presented at LatinX in AI @ CVPR 2026 and WiCV @ ECCV 2026.",
     ],
-    traits: ["Proactive", "Disciplined", "Goal-oriented", "Communicative"],
+    traits: ["Results-oriented", "Proactive", "Attention to detail", "Disciplined", "Communicative"],
     education: [
       {
         school: "Universidad de Piura (UDEP)",
@@ -320,11 +320,8 @@ export const en = {
   ],
 
   contactCv: {
-    windowPath: "cyndi@portfolio: ~/contact-and-cv",
-    contactLabel: "Contact",
     contactLead: "Have an AI, data, or automation project, a research collaboration, or a talk in mind? Reach out — I'd love to talk.",
     linkLabels: { email: "Email", phone: "Phone", linkedin: "LinkedIn", github: "GitHub" },
-    viewProfileLabel: "View profile",
     cvLabel: "Curriculum Vitae",
     cvLead:
       "Download the full PDF version, with the complete detail of experience, education, certifications, and projects.",

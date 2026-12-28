@@ -32,7 +32,7 @@ export const es = {
       "Experiencia en desarrollo de soluciones end-to-end, desde el procesamiento de datos a gran escala y la definición de KPIs hasta el desarrollo de modelos de Machine Learning y Deep Learning y APIs con FastAPI. Especializada en orquestación de agentes con LangGraph y PydanticAI, contenerización con Docker y seguimiento de experimentos con MLflow. Orientada a resultados y optimización de procesos mediante inteligencia artificial.",
       "Investigación aplicada en Computer Vision y Deep Learning financiada por PROCIENCIA (CONCYTEC), con resultados presentados en LatinX in AI @ CVPR 2026 y WiCV @ ECCV 2026.",
     ],
-    traits: ["Proactiva", "Disciplinada", "Orientada a objetivos", "Comunicativa"],
+    traits: ["Orientada a resultados", "Proactiva", "Atención al detalle", "Disciplinada", "Comunicativa"],
     education: [
       {
         school: "Universidad de Piura (UDEP)",
@@ -315,12 +315,9 @@ export const es = {
   ],
 
   contactCv: {
-    windowPath: "cyndi@portfolio: ~/contacto-y-cv",
-    contactLabel: "Contacto",
     contactLead:
       "¿Tienes un proyecto de IA, datos o automatización, una colaboración de investigación o una charla en mente? Escríbeme, con gusto conversamos.",
     linkLabels: { email: "Email", phone: "Teléfono", linkedin: "LinkedIn", github: "GitHub" },
-    viewProfileLabel: "Ver perfil",
     cvLabel: "Curriculum Vitae",
     cvLead:
       "Descarga la versión completa en PDF, con el detalle de experiencia, educación, certificaciones y proyectos.",

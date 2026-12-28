@@ -1,128 +1,103 @@
-.window {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  overflow: hidden;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
-}
-
-.window__bar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 1.1rem;
-  background: var(--surface-raised);
-  border-bottom: 1px solid var(--line);
-}
-
-.window__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-.window__dot--sky {
-  background: var(--accent-sky);
-  box-shadow: 0 0 8px rgba(255, 79, 147, 0.6);
-}
-.window__dot--orange {
-  background: var(--accent-orange);
-  box-shadow: 0 0 8px rgba(255, 191, 71, 0.6);
-}
-.window__dot--muted {
-  background: var(--line);
-}
-
-.window__path {
-  margin-left: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  color: var(--text-muted);
-}
-
-.window__panes {
+/* Contacto: usa todo el panel. El alto de las tarjetas sigue al de la
+   pantalla, para que los datos y el CV se vean juntos sin desplazarse. */
+.gx__panel .gx__panel-body > .contact {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  align-content: center;
+  gap: clamp(1rem, 3vh, 2rem);
+  min-height: 100%;
 }
 
-.window__pane {
-  padding: 2.2rem;
+.contact p { margin: 0; }
+
+.contact .contact__lead {
+  max-width: 60ch;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(clamp(5.2rem, 13.5vh, 9rem), auto);
+  gap: 0.9rem;
+}
+
+.contact__card {
+  height: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-raised);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
 }
 
-.window__pane-label {
+.contact__icon { display: inline-flex; color: var(--accent-sky); }
+.contact__text { display: flex; flex-direction: column; min-width: 0; }
+
+.contact__label {
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
-  color: var(--accent-sky);
-  margin-bottom: 0.8rem;
-}
-
-.window__panes .window__pane:last-child .window__pane-label {
-  color: var(--accent-orange);
-}
-
-.window__pane-lead {
-  margin-bottom: 1.6rem;
-  max-width: 40ch;
-}
-
-.window__divider {
-  width: 1px;
-  background: linear-gradient(180deg, transparent, var(--line) 15%, var(--line) 85%, transparent);
-}
-
-/* ---- Enlaces de contacto ---- */
-.contact-links {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line-soft);
-  margin-top: auto;
-}
-
-.contact-links a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.9rem 0.1rem;
-  border-bottom: 1px solid var(--line-soft);
-  transition: padding-left 0.15s var(--ease-out), color 0.15s var(--ease-out);
-}
-
-.contact-links a:hover {
-  padding-left: 0.5rem;
-  color: var(--accent-sky);
-}
-
-.contact-links__label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
   color: var(--text-muted);
 }
 
-.contact-links__value {
-  font-size: var(--fs-body);
+.contact__value {
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
-/* ---- Acciones de CV ---- */
-.cv-actions {
+.contact__card--on { border-color: var(--accent-orange); background: var(--accent-orange-dim); }
+.contact__card--on .contact__icon { color: var(--accent-orange); }
+
+@media (hover: hover) and (pointer: fine) {
+  .contact__card:hover { border-color: var(--accent-sky); transform: translateY(-2px); }
+}
+
+/* ---- CV ---- */
+.contact__cv {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.6rem;
+  padding: 1.2rem 0 0.4rem;
+  border-top: 1px solid var(--line);
 }
 
-@media (max-width: 800px) {
-  .window__panes {
-    grid-template-columns: 1fr;
-  }
+.contact__cv > div:first-child { flex: 1 1 15rem; }
+.contact__cv h4 { margin-bottom: 0.35rem; font-size: 1.05rem; }
+.contact__cv p { font-size: var(--fs-small); line-height: 1.55; }
 
-  .window__divider {
-    width: auto;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--line) 15%, var(--line) 85%, transparent);
-  }
+.contact__actions { display: flex; flex-wrap: wrap; gap: 0.7rem; padding-right: 2.6rem; /* libre para el botón del chat */ }
+.contact__actions .btn { justify-content: center; white-space: nowrap; }
 
-  .window__pane {
-    padding: 1.8rem;
-  }
+/* Panel angosto */
+@container (max-width: 601px) {
+  .contact .contact__lead { font-size: 1.05rem; }
+  .contact__value { font-size: 0.92rem; }
+  .contact__card { padding: 0.85rem 0.95rem; }
+}
+
+/* Celular: una fila por dato y botones a todo el ancho */
+@container (max-width: 440px) {
+  .contact__grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 0.6rem; }
+  .contact__card { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 64px; }
+  .contact__actions { flex: 1 1 100%; flex-direction: column; padding-right: 0; }
+  .contact__actions .btn { min-height: 46px; }
+}
+
+/* Pantallas bajas: tarjetas en una línea */
+@media (min-width: 901px) and (max-height: 710px) {
+  .contact .contact__lead { font-size: 1.02rem; }
+  .contact__grid { grid-auto-rows: auto; gap: 0.6rem; }
+  .contact__card { flex-direction: row; align-items: center; justify-content: flex-start; padding: 0.7rem 0.9rem; }
 }
