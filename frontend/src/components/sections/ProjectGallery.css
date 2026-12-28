@@ -58,7 +58,7 @@
   cursor: pointer;
 }
 
-/* ---- Vista Scroll ---- */
+/* ---- Carrete ---- */
 .pg__stage {
   flex: 1;
   min-height: 0;
@@ -85,8 +85,7 @@
 .pg__frame .pg__index { opacity: 0; transition: opacity 0.3s ease; }
 .pg__frame.is-on .pg__index { opacity: 1; }
 
-.pg__frame.is-on .pg__shot,
-.pg__tiles .is-on .pg__shot {
+.pg__frame.is-on .pg__shot {
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
@@ -147,76 +146,9 @@
 .pg__link { display: inline-flex; align-items: center; min-height: 36px; color: var(--accent); font-weight: 600; }
 .pg__private { color: var(--text-secondary); }
 
-/* ---- Barra inferior ---- */
-.pg__foot {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  height: 56px;
-  padding: 0 4.2rem 0 1.4rem; /* a la derecha queda libre el botón del chat */
-  border-top: 1px solid var(--line);
-}
-
-.pg__count {
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  font-variant-numeric: tabular-nums;
-}
-
-.pg__switch { display: flex; gap: 0.4rem; }
-
-.pg__switch button {
-  min-height: 34px;
-  padding: 0 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: var(--fs-micro);
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-}
-
-.pg__switch button[aria-pressed="true"] {
-  border-color: var(--accent-sky);
-  background: var(--accent-sky-dim);
-  color: var(--text-primary);
-}
-
-/* ---- Vista Grid ---- */
-.pg .pg__tiles {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  align-content: start;
-  gap: 1.1rem;
-  padding: 1.4rem;
-}
-
-.pg__tiles .pg__shot { transition: border-color 0.3s ease, opacity 0.3s ease; }
-
-.pg__tile-name {
-  display: block;
-  margin-top: 0.5rem;
-  color: var(--text-secondary);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  line-height: 1.35;
-  transition: color 0.3s ease;
-}
-.pg__tiles .is-on .pg__tile-name { color: var(--text-primary); }
-
 @media (hover: hover) and (pointer: fine) {
   .pg__details:hover { background: color-mix(in srgb, var(--accent) 26%, transparent); }
-  .pg__switch button:hover, .pd__back:hover { border-color: var(--accent-sky); }
-  .pg__tiles:has(.pg__open:hover) .pg__open:not(:hover) .pg__shot { opacity: 0.5; }
+  .pd__back:hover { border-color: var(--accent-sky); }
 }
 
 /* ---- Una columna ---- */
@@ -231,9 +163,7 @@
 }
 .pg__list .pg__info { margin-top: 0.9rem; }
 
-.pg--compact .pg__foot { order: -1; padding-right: 1.1rem; padding-left: 1.1rem; border-top: 0; border-bottom: 1px solid var(--line); }
-.pg--compact :is(.pg__details, .pg__link, .pg__switch button) { min-height: 44px; }
-.pg.pg--compact .pg__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.8rem; padding: 1.1rem 1.1rem 5rem; }
+.pg--compact :is(.pg__details, .pg__link) { min-height: 44px; }
 
 /* ---- Detalle ---- */
 .pg__detail { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 1.2rem 1.4rem 5rem; }

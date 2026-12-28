@@ -5,10 +5,9 @@ import ProjectVisual from "../ui/ProjectVisual";
 import "./ProjectGallery.css";
 
 // Proyectos como galería conectada con el grafo (los nodos son el índice):
-// - Vista Scroll: carrete de imágenes (la activa grande, las demás se reducen con
+// - Carrete de imágenes (la activa grande, las demás se reducen con
 //   la distancia) y ficha a la derecha. Al avanzar, el grafo gira y enciende el
 //   nodo del proyecto; tocar un nodo lleva el carrete a ese proyecto.
-// - Vista Grid: mosaico con todos los proyectos.
 // - Detalle: la imagen elegida viaja hasta la cabecera del proyecto.
 // - En una columna (celular, tablet o panel angosto) es una lista vertical.
 // - Con "reducir movimiento": sin inercia ni viajes de imágenes.
@@ -19,22 +18,17 @@ const SCALES = [1, 0.66, 0.34, 0.2]; // tamaño según la distancia al centro
 const GAP = 16;
 const RATIO = 1.6;
 const FOLLOW = 0.16; // cuánto se acerca el carrete al scroll en cada cuadro
-const VIEW_KEY = "portfolio-projects-view";
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const pad = (n) => String(n).padStart(2, "0");
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const shortTitle = (p) => p.title.split(" — ")[0].split(" con ")[0].split(" with ")[0];
+
 
 function scaleAt(distance) {
   const d = Math.min(Math.abs(distance), SCALES.length - 1);
   const i = Math.floor(d);
   const nextScale = SCALES[Math.min(i + 1, SCALES.length - 1)];
   return SCALES[i] + (nextScale - SCALES[i]) * (d - i);
-}
-
-function readView() {
-  try { return window.localStorage.getItem(VIEW_KEY) === "grid" ? "grid" : "scroll"; } catch { return "scroll"; }
 }
 
 function Shot({ project: p, index, alt = "", badge = true }) {
@@ -71,7 +65,6 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
   const { projects, projectsUi: ui } = t;
   const count = projects.length;
 
-  const [view, setView] = useState(readView);
   const [detail, setDetail] = useState(request?.open ? request.index : null);
   const [active, setActive] = useState(request?.index ?? 0);
   const [compact, setCompact] = useState(() => window.matchMedia("(max-width: 900px)").matches);
@@ -82,7 +75,7 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
   const activeRef = useRef(active);
   const before = useRef(null); // posición de las imágenes antes de cambiar de vista
 
-  const reel = view === "scroll" && !compact && detail == null;
+  const reel = !compact && detail == null;
 
   // Una columna: pantalla angosta (la página hace scroll) o panel angosto
   useLayoutEffect(() => {
@@ -114,13 +107,6 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
 
   const openDetail = useCallback((i) => { capture(); mark(i); setDetail(i); }, [capture, mark]);
   const closeDetail = () => { capture(); setDetail(null); };
-  const changeView = (v) => {
-    if (v === view) return;
-    capture();
-    setView(v);
-    try { window.localStorage.setItem(VIEW_KEY, v); } catch { /* sin almacenamiento: solo esta visita */ }
-  };
-
   // ---- Carrete: el scroll marca la meta y las imágenes la siguen con inercia ----
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
@@ -234,13 +220,13 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
 
   // En lista: el proyecto que pasa por el centro de la pantalla enciende su nodo
   useEffect(() => {
-    if (reel || view !== "scroll" || detail != null) return undefined;
+    if (reel || detail != null) return undefined;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) mark(Number(e.target.dataset.item)); });
     }, { rootMargin: "-45% 0px -54% 0px" });
     rootRef.current.querySelectorAll("[data-item]").forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [reel, view, detail, count, mark]);
+  }, [reel, detail, count, mark]);
 
   const pick = (i) => (reel && i !== activeRef.current ? goTo(i) : openDetail(i));
 
@@ -288,7 +274,7 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
     return () => ctx.revert();
     // solo al cambiar de vista; el tamaño no dispara viajes
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, detail]);
+  }, [detail]);
 
   const isDetail = detail != null && projects[detail];
 
@@ -331,7 +317,7 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
             </div>
           )}
 
-          {!reel && view === "scroll" && (
+          {!reel && (
             <ol className="pg__list">
               {projects.map((p, i) => (
                 <li key={p.id} data-item={i} style={accentOf(p)}>
@@ -344,27 +330,6 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
             </ol>
           )}
 
-          {view === "grid" && (
-            <ol className="pg__tiles">
-              {projects.map((p, i) => (
-                <li key={p.id} style={accentOf(p)} className={i === active ? "is-on" : undefined}>
-                  <button type="button" className="pg__open" onClick={() => openDetail(i)} onPointerEnter={(e) => { if (e.pointerType === "mouse") mark(i); }} onFocus={() => mark(i)}>
-                    <Shot project={p} index={i} />
-                    <span className="pg__tile-name" data-fade>{shortTitle(p)}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-          )}
-
-          <div className="pg__foot">
-            <span className="pg__count">{pad(active + 1)} / {pad(count)}</span>
-            <div className="pg__switch" role="group" aria-label={ui.viewLabel}>
-              {["scroll", "grid"].map((v) => (
-                <button key={v} type="button" aria-pressed={view === v} onClick={() => changeView(v)}>{v === "scroll" ? "Scroll" : "Grid"}</button>
-              ))}
-            </div>
-          </div>
         </>
       )}
     </section>

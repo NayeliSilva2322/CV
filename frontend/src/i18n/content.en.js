@@ -199,7 +199,6 @@ export const en = {
     backLabel: "Back to home",
   },
   projectsUi: {
-    viewLabel: "Change view",
     prevLabel: "Previous project",
     nextLabel: "Next project",
     seeAllLabel: "See all projects in detail",
