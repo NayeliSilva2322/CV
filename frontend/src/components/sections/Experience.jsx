@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useI18n } from "../../i18n";
+import { useGraphSpy } from "../../hooks/useGraphSpy";
 import SectionHeading from "../ui/SectionHeading";
 import "./Experience.css";
 
@@ -17,7 +18,7 @@ function withMetrics(text) {
 // Experiencia como recorrido horizontal: la sección se fija en pantalla y el
 // scroll vertical mueve las tarjetas de lado. En móvil o con "reducir
 // movimiento" las tarjetas se apilan en vertical, sin fijar nada.
-export default function Experience({ embedded = false, focus = null }) {
+export default function Experience({ embedded = false, request = null, onActive, wheelRef }) {
   const { t, lang } = useI18n();
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
@@ -66,11 +67,8 @@ export default function Experience({ embedded = false, focus = null }) {
     return () => mm.revert();
   }, [lang, embedded]);
 
-  // desde el grafo: llevar a la tarjeta del puesto elegido
-  useEffect(() => {
-    if (!embedded || focus == null) return;
-    trackRef.current?.children[focus]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [embedded, focus]);
+  // En el panel, el puesto que se lee enciende su nodo en el grafo
+  const active = useGraphSpy(trackRef, { request, onActive, wheelRef });
 
   return (
     <section id={embedded ? undefined : "experiencia"} className={`section experience${embedded ? " experience--embedded" : ""}`} ref={sectionRef}>
@@ -78,7 +76,7 @@ export default function Experience({ embedded = false, focus = null }) {
       <div className="xp__viewport">
         <ol className="xp__track" ref={trackRef}>
           {t.experience.map((job, i) => (
-            <li className={`xp__card${i === 0 ? " xp__card--current" : ""}${embedded && focus === i ? " xp__card--focus" : ""}`} key={`${job.company}-${job.role}`}>
+            <li className={`xp__card${i === 0 ? " xp__card--current" : ""}${embedded && active === i ? " xp__card--focus" : ""}`} data-index={i} key={`${job.company}-${job.role}`}>
               <div className="xp__head">
                 <span className="xp__step">{String(t.experience.length - i).padStart(2, "0")}</span>
                 <span className="xp__period">{job.period}</span>

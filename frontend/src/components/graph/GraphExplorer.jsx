@@ -28,7 +28,7 @@ const R_BRANCH = 195; // las ramas salen en abanico desde su tema
 
 const LEAN = 0.18; // cuánto gira el grafo para acercar la rama activa
 
-const LINKED = ["proyectos", "skills"];
+const LINKED = ["proyectos", "experiencia", "skills", "investigacion", "voluntariado"];
 
 const PANELS = {
   proyectos: ProjectGallery,
@@ -75,7 +75,7 @@ export default function GraphExplorer({ active = true, onBack }) {
       proyectos: t.projects.map((p) => p.title.split(" — ")[0].split(" con ")[0]),
       experiencia: t.experience.map((j) => j.role.split(" — ")[0]),
       skills: t.skillGroups.map((g) => g.category),
-      investigacion: t.research.slice(0, 5).map((r) => r.venue.split(" — ")[0]),
+      investigacion: t.research.map((r) => r.venue.split(" — ")[0]),
       voluntariado: t.volunteering.map((v) => v.org),
       "sobre-mi": t.profile.education.map((e) => e.school.split(" (")[0]),
       contacto: ["Email", "LinkedIn", "GitHub"],
@@ -236,7 +236,7 @@ export default function GraphExplorer({ active = true, onBack }) {
 
   const onActive = useCallback((i) => {
     setCurrent((c) => (c[hub] === i ? c : { ...c, [hub]: i }));
-    if (hub === "skills") onProgress(i, true);
+    if (hub !== "proyectos") onProgress(i, true); // el carrete avisa por su cuenta, cuadro a cuadro
   }, [hub, onProgress]);
 
   // Con el cursor sobre el grafo, la rueda del mouse mueve el panel

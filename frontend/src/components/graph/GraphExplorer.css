@@ -640,3 +640,9 @@
 @media (min-width: 901px) and (max-height: 820px) {
   .gx__panel-body { padding-top: 1rem; padding-bottom: 1rem; }
 }
+
+/* Listas conectadas con el grafo: lo que se lee queda al frente */
+@media (min-width: 901px) {
+  .gx__panel-body :is(.xp__card, .rs__card, .vol__item) { transition: opacity 0.35s ease, border-color 0.3s ease, transform 0.2s ease; }
+  .gx__panel-body :is(.xp__card:not(.xp__card--focus), .rs__card:not(.rs__card--focus), .vol__item:not(.vol__item--focus)):not(:hover, :focus-within) { opacity: 0.6; }
+}

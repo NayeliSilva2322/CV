@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
+import { useGraphSpy } from "../../hooks/useGraphSpy";
 import SectionHeading from "../ui/SectionHeading";
 import "./Research.css";
 
 // Investigación: un logro destacado arriba, filtros por tipo y tarjetas con
-// lugar y fecha a la vista. Si un logro sale de un proyecto, la tarjeta lleva
+// lugar y fecha a la vista. El logro que se lee enciende su nodo en el grafo. Si un logro sale de un proyecto, la tarjeta lleva
 // a ese proyecto dentro del grafo.
 const TYPE_TONES = ["#ff4f93", "#ffbf47", "#8be0c0", "#c3b6ff", "#ff9e6b", "#f3a6ff"];
 
-export default function Research({ embedded = false, focus = null, onOpen }) {
+export default function Research({ embedded = false, request = null, onActive, wheelRef, onOpen }) {
   const { t } = useI18n();
   const items = t.research;
   const types = useMemo(() => [...new Set(items.map((r) => r.type))], [items]);
@@ -23,12 +24,9 @@ export default function Research({ embedded = false, focus = null, onOpen }) {
   }, [t.projects]);
 
   useEffect(() => {
-    if (focus == null) return;
-    setFilter(null);
-    requestAnimationFrame(() => {
-      listRef.current?.querySelector(`[data-index="${focus}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    });
-  }, [focus]);
+    if (request?.index != null) setFilter(null);
+  }, [request]);
+  const active = useGraphSpy(listRef, { request, onActive, wheelRef, key: filter });
 
   const tone = (type) => TYPE_TONES[types.indexOf(type) % TYPE_TONES.length];
   const [featured, ...rest] = items.map((r, i) => ({ ...r, i }));
@@ -40,7 +38,7 @@ export default function Research({ embedded = false, focus = null, onOpen }) {
       <li
         key={r.i}
         data-index={r.i}
-        className={`rs__card${big ? " rs__card--featured" : ""}${focus === r.i ? " rs__card--focus" : ""}`}
+        className={`rs__card${big ? " rs__card--featured" : ""}${active === r.i ? " rs__card--focus" : ""}`}
         style={{ "--tone": tone(r.type) }}
       >
         <div className="rs__top">

@@ -14,6 +14,7 @@ const TONES = ["#ff4f93", "#ffbf47", "#8be0c0", "#c3b6ff", "#ff9e6b", "#f3a6ff"]
 const AUTO = 0.21; // giro propio, en radianes por segundo (~5 s por categoría)
 const HOLD_MS = 4000; // pausa tras elegir un nodo
 const TILT = -0.12;
+const LANES = [-0.3, 0.12, -0.08, 0.3]; // posiciones dentro del gajo, para cubrir la superficie
 
 const mod = (v, n) => ((v % n) + n) % n;
 
@@ -53,10 +54,10 @@ export default function SkillSphere({ request = null, skill = null, onPickSkill,
       const tag = { label, gi, core: k < g.core.length };
       if (k % 2) rows.push(tag); else rows.unshift(tag);
     });
-    const gap = Math.min(0.24, 1.84 / Math.max(1, rows.length - 1));
+    const gap = Math.min(0.3, 1.86 / Math.max(1, rows.length - 1));
     return rows.map((tag, k) => {
       const y = (k - (rows.length - 1) / 2) * gap;
-      return { ...tag, y, r: Math.sqrt(1 - (0.8 * y) ** 2), lon: gi * slice + (k % 2 ? 0.2 : -0.2) };
+      return { ...tag, y, r: Math.sqrt(1 - y * y), lon: gi * slice + LANES[k % LANES.length] };
     });
   }), [groups, slice]);
 
@@ -79,8 +80,8 @@ export default function SkillSphere({ request = null, skill = null, onPickSkill,
       const W = stage.clientWidth;
       const H = stage.clientHeight;
       if (!W) return;
-      const ry = H * 0.42;
-      const rx = Math.min(W * 0.38, ry * 1.15);
+      const radius = Math.min(W * 0.42, H * 0.44); // un círculo perfecto en cualquier panel
+      stage.style.setProperty("--d", `${Math.round(radius * 2.1)}px`);
       if (W !== lastW) { lastW = W; widths = tags.map((_, i) => tagRefs.current[i]?.offsetWidth || 0); }
       const now = mod(Math.round(-s.now / slice), groups.length);
       if (now !== front) { front = now; setActive(now); }
@@ -91,14 +92,14 @@ export default function SkillSphere({ request = null, skill = null, onPickSkill,
         if (!el) return;
         const x = Math.sin(tag.lon + s.now) * tag.r;
         const z0 = Math.cos(tag.lon + s.now) * tag.r;
-        const y = tag.y * ct - z0 * st * 0.5;
+        const y = tag.y * ct - z0 * st;
         const z = tag.y * st + z0 * ct;
         const depth = Math.max(0, Math.min(1, (z + 1) / 2)); // 0 atrás, 1 adelante
-        const scale = 0.55 + depth * 0.5;
+        const scale = 0.6 + depth * 0.45;
         const lim = Math.max(0, W / 2 - (widths[i] * scale) / 2 - 6);
-        const px = Math.max(-lim, Math.min(lim, x * rx));
-        const opacity = (0.05 + depth ** 2 * 0.95) * (tag.gi === front ? 1 : 0.42);
-        el.style.transform = `translate(-50%, -50%) translate3d(${px.toFixed(1)}px, ${(y * ry).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        const px = Math.max(-lim, Math.min(lim, x * radius));
+        const opacity = (0.1 + depth ** 2 * 0.9) * (tag.gi === front ? 1 : 0.6);
+        el.style.transform = `translate(-50%, -50%) translate3d(${px.toFixed(1)}px, ${(y * radius).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(2);
         el.style.zIndex = String(Math.round(depth * 100) + (tag.gi === front ? 100 : 0));
       });

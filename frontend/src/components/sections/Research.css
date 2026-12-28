@@ -43,7 +43,7 @@
 
 .rs__list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.8rem;
 }
 
@@ -56,7 +56,7 @@
   border: 1px solid var(--line);
   background: var(--surface);
   border-top: 2px solid var(--tone);
-  transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: border-color 0.3s ease, opacity 0.3s ease, transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .rs__card--featured {

@@ -1,23 +1,21 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useI18n } from "../../i18n";
+import { useGraphSpy } from "../../hooks/useGraphSpy";
 import "./Volunteering.css";
 
 // Voluntariado (desde LinkedIn): tarjetas en línea de tiempo.
-// Desde el grafo, la rama elegida se resalta y se trae a la vista.
-export default function Volunteering({ focus = null }) {
+// La que se lee enciende su nodo en el grafo, y elegir un nodo la trae a la vista.
+export default function Volunteering({ request = null, onActive, wheelRef }) {
   const { t } = useI18n();
   const listRef = useRef(null);
 
-  useEffect(() => {
-    if (focus == null) return;
-    listRef.current?.children[focus]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [focus]);
+  const active = useGraphSpy(listRef, { request, onActive, wheelRef });
 
   return (
     <section className="section vol">
       <ol className="vol__list" ref={listRef}>
         {t.volunteering.map((v, i) => (
-          <li key={v.org} className={`vol__item${focus === i ? " vol__item--focus" : ""}`}>
+          <li key={v.org} data-index={i} className={`vol__item${active === i ? " vol__item--focus" : ""}`}>
             <span className="vol__dot" aria-hidden="true" />
             <div className="vol__card">
               <div className="vol__head">
