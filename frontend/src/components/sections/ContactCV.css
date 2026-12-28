@@ -22,11 +22,11 @@
 }
 .window__dot--sky {
   background: var(--accent-sky);
-  box-shadow: 0 0 8px rgba(34, 195, 255, 0.6);
+  box-shadow: 0 0 8px rgba(255, 79, 147, 0.6);
 }
 .window__dot--orange {
   background: var(--accent-orange);
-  box-shadow: 0 0 8px rgba(255, 122, 41, 0.6);
+  box-shadow: 0 0 8px rgba(255, 191, 71, 0.6);
 }
 .window__dot--muted {
   background: var(--line);

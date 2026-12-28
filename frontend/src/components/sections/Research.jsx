@@ -6,7 +6,7 @@ import "./Research.css";
 // Investigación: un logro destacado arriba, filtros por tipo y tarjetas con
 // lugar y fecha a la vista. Si un logro sale de un proyecto, la tarjeta lleva
 // a ese proyecto dentro del grafo.
-const TYPE_TONES = ["#22c3ff", "#ff7a29", "#8be0c0", "#c3b6ff", "#ffd166", "#ff8fb1"];
+const TYPE_TONES = ["#ff4f93", "#ffbf47", "#8be0c0", "#c3b6ff", "#ff9e6b", "#f3a6ff"];
 
 export default function Research({ embedded = false, focus = null, onOpen }) {
   const { t } = useI18n();

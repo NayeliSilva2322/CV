@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "frontend" / "public" / "cv"
 FONT_DIR = Path("/usr/share/fonts/truetype/crosextra")
 
-ACCENT = colors.HexColor("#0B6E99")
+ACCENT = colors.HexColor("#A3174F")
 INK = colors.HexColor("#1A1A1A")
 MUTED = colors.HexColor("#555555")
 

@@ -27,7 +27,7 @@
 
 .ai-chat-anchor__cta:hover {
   transform: translateY(-1px);
-  background: rgba(34, 195, 255, 0.24);
+  background: rgba(255, 79, 147, 0.24);
 }
 
 /* ---- Widget flotante ---- */
@@ -50,9 +50,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #06131a;
+  color: #26061a;
   background: linear-gradient(135deg, var(--accent-sky), var(--accent-orange));
-  box-shadow: 0 8px 24px rgba(34, 195, 255, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 24px rgba(255, 79, 147, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
   transition: transform 0.2s var(--ease-out), opacity 0.2s ease;
 }
 
@@ -127,7 +127,7 @@
 .chat-widget__bubble--user {
   align-self: flex-end;
   background: var(--accent-sky-dim);
-  border: 1px solid rgba(34, 195, 255, 0.4);
+  border: 1px solid rgba(255, 79, 147, 0.4);
   color: var(--text-primary);
 }
 
@@ -182,7 +182,7 @@
 .chat-widget__form button {
   border: none;
   background: var(--accent-sky);
-  color: #06131a;
+  color: #26061a;
   padding: 0 1.3rem;
   font-weight: 600;
   font-size: var(--fs-small);
@@ -196,7 +196,7 @@
 }
 
 .chat-widget__form button:not(:disabled):hover {
-  background: #5cd6ff;
+  background: #ff74aa;
 }
 
 @media (max-width: 900px) {
@@ -257,13 +257,13 @@
   font-size: var(--fs-micro);
   font-weight: 600;
   color: var(--accent-orange);
-  border: 1px solid rgba(255, 122, 41, 0.45);
+  border: 1px solid rgba(255, 191, 71, 0.45);
   background: var(--accent-orange-dim);
   padding: 0.4rem 0.75rem;
   border-radius: var(--radius-sm);
   text-decoration: none;
 }
-.chat-widget__action:hover { background: rgba(255, 122, 41, 0.24); }
+.chat-widget__action:hover { background: rgba(255, 191, 71, 0.24); }
 
 .chat-widget__chips {
   display: flex;
@@ -274,7 +274,7 @@
 }
 
 .chat-widget__chip {
-  border: 1px solid rgba(34, 195, 255, 0.45);
+  border: 1px solid rgba(255, 79, 147, 0.45);
   background: transparent;
   color: var(--accent-sky);
   font-family: var(--font-body);

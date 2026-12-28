@@ -10,7 +10,7 @@ import "./SkillSphere.css";
 // - Con "reducir movimiento" la esfera queda quieta (se puede seguir arrastrando).
 // - La lista del panel es el contenido accesible; la esfera es decorativa.
 
-const TONES = ["#22c3ff", "#ff7a29", "#8be0c0", "#c3b6ff", "#ffd166", "#ff8fb1"];
+const TONES = ["#ff4f93", "#ffbf47", "#8be0c0", "#c3b6ff", "#ff9e6b", "#f3a6ff"];
 
 export default function SkillSphere({ embedded = false, focus = null, skill = null, onPickSkill, onClearSkill }) {
   const { t } = useI18n();

@@ -97,7 +97,7 @@
 
 .gx__edge {
   pointer-events: none;
-  stroke: #2a3140;
+  stroke: #4a2b50;
   stroke-width: 1;
   transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
   opacity: 0.55;
@@ -127,7 +127,7 @@
 
 .gx__dot {
   fill: var(--surface-raised);
-  stroke: #3a4254;
+  stroke: #5f3d66;
   stroke-width: 1.5;
   transition: fill 0.25s ease, stroke 0.25s ease, opacity 0.25s ease;
 }
@@ -162,7 +162,7 @@
 }
 
 .gx__node--leaf.gx__node--lit .gx__dot {
-  fill: rgba(34, 195, 255, 0.25);
+  fill: rgba(255, 79, 147, 0.25);
 }
 
 .gx__edge--related {
@@ -172,7 +172,7 @@
 }
 
 .gx__node--related .gx__dot {
-  fill: rgba(255, 122, 41, 0.3);
+  fill: rgba(255, 191, 71, 0.3);
   stroke: var(--accent-orange);
   stroke-width: 2.5;
 }
@@ -446,9 +446,9 @@
 .gx__node--tool { cursor: default; }
 .gx__node--tool .gx__dot {
   fill: var(--accent-orange);
-  stroke: #ffd2b5;
+  stroke: #ffe6b8;
   stroke-width: 2;
-  filter: drop-shadow(0 0 8px rgba(255, 122, 41, 0.8));
+  filter: drop-shadow(0 0 8px rgba(255, 191, 71, 0.8));
 }
 .gx__node--tool .gx__label {
   fill: var(--accent-orange);
@@ -516,7 +516,7 @@
 .gx__chip--on {
   background: var(--accent-sky);
   border-color: var(--accent-sky);
-  color: #06131a;
+  color: #26061a;
   font-weight: 600;
 }
 

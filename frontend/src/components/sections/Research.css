@@ -24,7 +24,7 @@
 .rs__filter--on {
   color: var(--text-primary);
   border-color: var(--tone, var(--accent-sky));
-  background: color-mix(in srgb, var(--tone, #22c3ff) 14%, transparent);
+  background: color-mix(in srgb, var(--tone, #ff4f93) 14%, transparent);
 }
 
 .rs__filter:focus-visible,

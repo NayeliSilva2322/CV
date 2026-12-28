@@ -20,13 +20,13 @@
 .tag--accent,
 .tag--orange {
   color: var(--accent-orange);
-  border-color: rgba(255, 122, 41, 0.35);
+  border-color: rgba(255, 191, 71, 0.35);
   background: var(--accent-orange-dim);
 }
 
 .tag--indigo,
 .tag--sky {
-  color: #7fdcff;
-  border-color: rgba(34, 195, 255, 0.4);
+  color: #ff9cc2;
+  border-color: rgba(255, 79, 147, 0.4);
   background: var(--accent-sky-dim);
 }

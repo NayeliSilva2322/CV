@@ -79,7 +79,7 @@
 }
 
 .project-card:hover {
-  border-color: rgba(34, 195, 255, 0.4);
+  border-color: rgba(255, 79, 147, 0.4);
   transform: translateY(-3px);
 }
 
@@ -117,7 +117,7 @@
 }
 
 .project-card__visual--radar {
-  background: radial-gradient(circle at 30% 30%, #16324a, #07070a 70%);
+  background: radial-gradient(circle at 30% 30%, #4a1440, #160a18 70%);
 }
 .project-card__visual--radar::after {
   content: "";
@@ -127,12 +127,12 @@
     circle at 30% 30%,
     transparent 0,
     transparent 18px,
-    rgba(34, 195, 255, 0.08) 19px
+    rgba(255, 79, 147, 0.08) 19px
   );
 }
 
 .project-card__visual--space {
-  background: radial-gradient(circle at 70% 40%, #241a4a, #07070a 70%);
+  background: radial-gradient(circle at 70% 40%, #241a4a, #160a18 70%);
 }
 .project-card__visual--space::after {
   content: "";
@@ -146,13 +146,13 @@
 }
 
 .project-card__visual--legal {
-  background: linear-gradient(135deg, #3a2a12, #07070a 70%);
+  background: linear-gradient(135deg, #3a2a12, #160a18 70%);
 }
 .project-card__visual--legal::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(0deg, rgba(255, 122, 41, 0.1) 1px, transparent 1px);
+  background-image: linear-gradient(0deg, rgba(255, 191, 71, 0.1) 1px, transparent 1px);
   background-size: 100% 10px;
 }
 
@@ -328,8 +328,8 @@
   position: relative;
 }
 
-.project-card__visual--agent { background: radial-gradient(circle at 60% 40%, #12302a, #07070a 70%); }
-.project-card__visual--shield { background: radial-gradient(circle at 70% 50%, #10263a, #07070a 70%); }
-.project-card__visual--people { background: radial-gradient(circle at 50% 60%, #142233, #07070a 70%); }
-.project-card__visual--wave { background: radial-gradient(circle at 40% 50%, #0f2a33, #07070a 70%); }
-.project-card__visual--chart { background: radial-gradient(circle at 60% 60%, #2a1c10, #07070a 70%); }
+.project-card__visual--agent { background: radial-gradient(circle at 60% 40%, #12302a, #160a18 70%); }
+.project-card__visual--shield { background: radial-gradient(circle at 70% 50%, #3f1238, #160a18 70%); }
+.project-card__visual--people { background: radial-gradient(circle at 50% 60%, #381633, #160a18 70%); }
+.project-card__visual--wave { background: radial-gradient(circle at 40% 50%, #3a1a3c, #160a18 70%); }
+.project-card__visual--chart { background: radial-gradient(circle at 60% 60%, #33200f, #160a18 70%); }

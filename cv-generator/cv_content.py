@@ -8,7 +8,7 @@ EMAIL = "nabanto18@gmail.com"
 
 def L(url, text):
     """Enlace visible en el PDF (y en el Word): texto azul subrayado."""
-    return f'<a href="{url}" color="#0B6E99"><u>{text}</u></a>'
+    return f'<a href="{url}" color="#A3174F"><u>{text}</u></a>'
 
 
 U = {

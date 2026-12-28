@@ -11,7 +11,7 @@
   max-width: 480px;
   width: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, rgba(34, 195, 255, 0.08), transparent 65%);
+  background: radial-gradient(circle at 50% 50%, rgba(255, 79, 147, 0.08), transparent 65%);
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -146,8 +146,8 @@
   color: var(--text-primary);
   padding: 0.32rem 0.75rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--tone, #22c3ff) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone, #22c3ff) 40%, transparent);
+  background: color-mix(in srgb, var(--tone, #ff4f93) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone, #ff4f93) 40%, transparent);
 }
 
 .sphere__more {
@@ -192,7 +192,7 @@
   color: #1a0b00 !important;
   background: var(--accent-orange) !important;
   border-color: var(--accent-orange) !important;
-  box-shadow: 0 0 24px rgba(255, 122, 41, 0.6) !important;
+  box-shadow: 0 0 24px rgba(255, 191, 71, 0.6) !important;
   opacity: 1 !important;
 }
 
@@ -205,8 +205,8 @@
   padding: 0 0.8rem;
   border-radius: 999px;
   color: var(--text-primary);
-  background: color-mix(in srgb, var(--tone, #22c3ff) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone, #22c3ff) 40%, transparent);
+  background: color-mix(in srgb, var(--tone, #ff4f93) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone, #ff4f93) 40%, transparent);
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
@@ -231,8 +231,8 @@
 }
 
 .sphere__related--on {
-  border: 1px solid rgba(255, 122, 41, 0.5);
-  background: rgba(255, 122, 41, 0.06);
+  border: 1px solid rgba(255, 191, 71, 0.5);
+  background: rgba(255, 191, 71, 0.06);
 }
 
 .sphere__related-head {
@@ -289,7 +289,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .sphere__links button:hover { border-color: var(--accent-orange); }
-  .sphere__pick:hover { background: color-mix(in srgb, var(--tone, #22c3ff) 26%, transparent); }
+  .sphere__pick:hover { background: color-mix(in srgb, var(--tone, #ff4f93) 26%, transparent); }
 }
 
 .sphere__link-hub {
@@ -331,8 +331,8 @@
   gap: 0.45rem;
   padding: 0.3rem 0.4rem 0.3rem 0.8rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 122, 41, 0.6);
-  background: rgba(255, 122, 41, 0.1);
+  border: 1px solid rgba(255, 191, 71, 0.6);
+  background: rgba(255, 191, 71, 0.1);
   font-size: var(--fs-small);
   color: var(--text-secondary);
 }
@@ -348,7 +348,7 @@
   height: 26px;
   border-radius: 50%;
   border: none;
-  background: rgba(255, 122, 41, 0.2);
+  background: rgba(255, 191, 71, 0.2);
   color: var(--text-primary);
   cursor: pointer;
 }

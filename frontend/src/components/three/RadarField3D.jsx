@@ -11,9 +11,9 @@ const RINGS = 34;
 const POINTS_PER_RING = 120;
 const RADIUS = 3.2;
 
-const SKY = new THREE.Color("#22c3ff");
-const ORANGE = new THREE.Color("#ff7a29");
-const BASE = new THREE.Color("#2b5f86");
+const SKY = new THREE.Color("#ff4f93");
+const ORANGE = new THREE.Color("#ffbf47");
+const BASE = new THREE.Color("#8a3f78");
 
 // Celdas de "lluvia": centro, radio y velocidad angular alrededor del radar.
 const CELLS = [

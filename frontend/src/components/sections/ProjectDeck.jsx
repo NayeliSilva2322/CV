@@ -14,7 +14,7 @@ import "./ProjectDeck.css";
 
 const AUTO_S = 6;
 const THROW_PX = 110;
-const ACCENTS = { radar: "#22c3ff", space: "#a48bff", legal: "#ff9d4d", agent: "#3ddc97", shield: "#5cc8ff", people: "#ffd166", wave: "#8be0c0", chart: "#ff7a29" };
+const ACCENTS = { radar: "#ff4f93", space: "#a48bff", legal: "#ff8f5c", agent: "#3ddc97", shield: "#ff74aa", people: "#ff9e6b", wave: "#8be0c0", chart: "#ffbf47" };
 
 // En mazos angostos (celular) las tarjetas de atrás asoman menos
 const layer = (depth, compact = false) => ({
@@ -168,7 +168,7 @@ export default function ProjectDeck({ focus = null, onOpen }) {
     return (
       <ProjectDetail
         project={projects[detail]}
-        accent={ACCENTS[projects[detail].visual] || "#22c3ff"}
+        accent={ACCENTS[projects[detail].visual] || "#ff4f93"}
         ui={projectsUi}
         research={t.research}
         onBack={() => { rotateTo(detail); setDetail(null); }}
@@ -194,7 +194,7 @@ export default function ProjectDeck({ focus = null, onOpen }) {
       >
         {projects.map((p, i) => {
           const isTop = order[0] === i;
-          const accent = ACCENTS[p.visual] || "#22c3ff";
+          const accent = ACCENTS[p.visual] || "#ff4f93";
           const link = p.link || p.github;
           return (
             <article
@@ -254,7 +254,7 @@ export default function ProjectDeck({ focus = null, onOpen }) {
               <button
                 type="button"
                 className={`deck__story${order[0] === i ? " deck__story--on" : ""}`}
-                style={{ "--accent": ACCENTS[p.visual] || "#22c3ff" }}
+                style={{ "--accent": ACCENTS[p.visual] || "#ff4f93" }}
                 aria-current={order[0] === i}
                 onClick={() => go(i, i > order[0] ? 1 : -1)}
               >

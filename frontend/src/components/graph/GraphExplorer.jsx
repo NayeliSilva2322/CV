@@ -330,8 +330,8 @@ export default function GraphExplorer({ active = true, onBack }) {
           <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} className="gx__svg" role="group" aria-label={t.graph.ariaLabel} style={{ "--lk": lk }}>
             <defs>
               <radialGradient id="gx-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#22c3ff" stopOpacity="0.18" />
-                <stop offset="100%" stopColor="#22c3ff" stopOpacity="0" />
+                <stop offset="0%" stopColor="#ff4f93" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#ff4f93" stopOpacity="0" />
               </radialGradient>
               <clipPath id="gx-avatar"><circle r="46" /></clipPath>
             </defs>

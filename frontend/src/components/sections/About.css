@@ -15,7 +15,7 @@
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   color: var(--accent-orange);
-  border: 1px solid rgba(255, 122, 41, 0.3);
+  border: 1px solid rgba(255, 191, 71, 0.3);
   background: var(--accent-orange-dim);
   padding: 0.3rem 0.65rem;
   border-radius: var(--radius-sm);

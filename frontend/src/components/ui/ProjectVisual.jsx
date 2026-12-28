@@ -7,29 +7,29 @@ function Radar() {
     <>
       <defs>
         <radialGradient id="pv-cell-a" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ff7a29" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#ff7a29" stopOpacity="0" />
+          <stop offset="0%" stopColor="#ffbf47" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#ffbf47" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="pv-cell-b" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#22c3ff" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#22c3ff" stopOpacity="0" />
+          <stop offset="0%" stopColor="#ff4f93" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#ff4f93" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="pv-sweep" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#22c3ff" stopOpacity="0" />
-          <stop offset="100%" stopColor="#22c3ff" stopOpacity="0.35" />
+          <stop offset="0%" stopColor="#ff4f93" stopOpacity="0" />
+          <stop offset="100%" stopColor="#ff4f93" stopOpacity="0.35" />
         </linearGradient>
       </defs>
       {rings.map((r) => (
-        <circle key={r} cx="200" cy="100" r={r} fill="none" stroke="#22c3ff" strokeOpacity="0.22" />
+        <circle key={r} cx="200" cy="100" r={r} fill="none" stroke="#ff4f93" strokeOpacity="0.22" />
       ))}
-      <line x1="200" y1="8" x2="200" y2="192" stroke="#22c3ff" strokeOpacity="0.12" />
-      <line x1="108" y1="100" x2="292" y2="100" stroke="#22c3ff" strokeOpacity="0.12" />
+      <line x1="200" y1="8" x2="200" y2="192" stroke="#ff4f93" strokeOpacity="0.12" />
+      <line x1="108" y1="100" x2="292" y2="100" stroke="#ff4f93" strokeOpacity="0.12" />
       <path d="M200 100 L288 76 A88 88 0 0 1 288 124 Z" fill="url(#pv-sweep)" />
       <ellipse cx="236" cy="72" rx="26" ry="16" fill="url(#pv-cell-b)" />
       <ellipse cx="170" cy="128" rx="34" ry="20" fill="url(#pv-cell-b)" />
       <ellipse cx="174" cy="126" rx="14" ry="9" fill="url(#pv-cell-a)" />
       <ellipse cx="252" cy="118" rx="12" ry="8" fill="url(#pv-cell-a)" />
-      <circle cx="200" cy="100" r="3" fill="#22c3ff" />
+      <circle cx="200" cy="100" r="3" fill="#ff4f93" />
     </>
   );
 }
@@ -49,18 +49,18 @@ function Space() {
         </radialGradient>
       </defs>
       {stars.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.2" fill="#eef0f6" fillOpacity="0.6" />
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="1.2" fill="#fff4e6" fillOpacity="0.6" />
       ))}
       <ellipse cx="210" cy="108" rx="150" ry="46" fill="none" stroke="#8b7bff" strokeOpacity="0.25" transform="rotate(-12 210 108)" />
       {links.map(([a, b]) => (
         <line
           key={`${a}-${b}`}
           x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]}
-          stroke="#22c3ff" strokeOpacity="0.35"
+          stroke="#ff4f93" strokeOpacity="0.35"
         />
       ))}
       {nodes.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={i === 1 ? 7 : 4} fill={i === 1 ? "#ff7a29" : "#22c3ff"} />
+        <circle key={i} cx={x} cy={y} r={i === 1 ? 7 : 4} fill={i === 1 ? "#ffbf47" : "#ff4f93"} />
       ))}
       <circle cx="330" cy="58" r="16" fill="url(#pv-planet)" />
     </>
@@ -70,7 +70,7 @@ function Space() {
 function Legal() {
   const doc = (x, y, highlight) => (
     <g key={`${x}-${y}`}>
-      <rect x={x} y={y} width="92" height="118" rx="4" fill="#12141b" stroke="#ff9d4d" strokeOpacity="0.35" />
+      <rect x={x} y={y} width="92" height="118" rx="4" fill="#241229" stroke="#ff8f5c" strokeOpacity="0.35" />
       {[0, 1, 2, 3, 4, 5, 6].map((i) => (
         <rect
           key={i}
@@ -79,7 +79,7 @@ function Legal() {
           width={i % 3 === 2 ? 46 : 68}
           height="4"
           rx="2"
-          fill={highlight && i === 3 ? "#ff7a29" : "#a6acbe"}
+          fill={highlight && i === 3 ? "#ffbf47" : "#cdb8c9"}
           fillOpacity={highlight && i === 3 ? 0.95 : 0.28}
         />
       ))}
@@ -90,11 +90,11 @@ function Legal() {
       {doc(70, 52, false)}
       {doc(98, 38, false)}
       {doc(126, 24, true)}
-      <path d="M226 87 C 256 87, 262 100, 290 100" fill="none" stroke="#ff7a29" strokeOpacity="0.7" strokeDasharray="4 4" />
-      <rect x="292" y="74" width="62" height="52" rx="8" fill="#12141b" stroke="#22c3ff" strokeOpacity="0.55" />
-      <circle cx="312" cy="100" r="5" fill="#22c3ff" />
-      <rect x="322" y="92" width="22" height="4" rx="2" fill="#22c3ff" fillOpacity="0.7" />
-      <rect x="322" y="104" width="16" height="4" rx="2" fill="#22c3ff" fillOpacity="0.4" />
+      <path d="M226 87 C 256 87, 262 100, 290 100" fill="none" stroke="#ffbf47" strokeOpacity="0.7" strokeDasharray="4 4" />
+      <rect x="292" y="74" width="62" height="52" rx="8" fill="#241229" stroke="#ff4f93" strokeOpacity="0.55" />
+      <circle cx="312" cy="100" r="5" fill="#ff4f93" />
+      <rect x="322" y="92" width="22" height="4" rx="2" fill="#ff4f93" fillOpacity="0.7" />
+      <rect x="322" y="104" width="16" height="4" rx="2" fill="#ff4f93" fillOpacity="0.4" />
     </>
   );
 }
@@ -103,20 +103,20 @@ function Legal() {
 function Agent() {
   return (
     <>
-      <rect x="60" y="46" width="150" height="40" rx="12" fill="#12141b" stroke="#22c3ff" strokeOpacity="0.5" />
-      <rect x="74" y="60" width="90" height="5" rx="2.5" fill="#a6acbe" fillOpacity="0.5" />
-      <rect x="74" y="70" width="60" height="5" rx="2.5" fill="#a6acbe" fillOpacity="0.3" />
-      <rect x="190" y="104" width="150" height="54" rx="12" fill="#12141b" stroke="#3ddc97" strokeOpacity="0.5" />
+      <rect x="60" y="46" width="150" height="40" rx="12" fill="#241229" stroke="#ff4f93" strokeOpacity="0.5" />
+      <rect x="74" y="60" width="90" height="5" rx="2.5" fill="#cdb8c9" fillOpacity="0.5" />
+      <rect x="74" y="70" width="60" height="5" rx="2.5" fill="#cdb8c9" fillOpacity="0.3" />
+      <rect x="190" y="104" width="150" height="54" rx="12" fill="#241229" stroke="#3ddc97" strokeOpacity="0.5" />
       <rect x="204" y="118" width="110" height="5" rx="2.5" fill="#3ddc97" fillOpacity="0.7" />
-      <rect x="204" y="128" width="80" height="5" rx="2.5" fill="#a6acbe" fillOpacity="0.35" />
-      <rect x="204" y="138" width="96" height="5" rx="2.5" fill="#a6acbe" fillOpacity="0.35" />
-      <rect x="236" y="40" width="40" height="32" rx="6" fill="none" stroke="#ff7a29" strokeOpacity="0.8" />
-      <circle cx="248" cy="52" r="4" fill="#ff7a29" />
-      <path d="M240 68 L252 58 L262 64 L272 54" fill="none" stroke="#ff7a29" strokeWidth="2" />
-      <path d="M210 66 C 226 66, 226 56, 236 56" fill="none" stroke="#22c3ff" strokeDasharray="3 4" />
-      <circle cx="120" cy="140" r="16" fill="none" stroke="#22c3ff" strokeOpacity="0.6" />
-      <circle cx="120" cy="140" r="5" fill="#22c3ff" />
-      <path d="M136 140 L190 132" stroke="#22c3ff" strokeOpacity="0.5" strokeDasharray="3 4" />
+      <rect x="204" y="128" width="80" height="5" rx="2.5" fill="#cdb8c9" fillOpacity="0.35" />
+      <rect x="204" y="138" width="96" height="5" rx="2.5" fill="#cdb8c9" fillOpacity="0.35" />
+      <rect x="236" y="40" width="40" height="32" rx="6" fill="none" stroke="#ffbf47" strokeOpacity="0.8" />
+      <circle cx="248" cy="52" r="4" fill="#ffbf47" />
+      <path d="M240 68 L252 58 L262 64 L272 54" fill="none" stroke="#ffbf47" strokeWidth="2" />
+      <path d="M210 66 C 226 66, 226 56, 236 56" fill="none" stroke="#ff4f93" strokeDasharray="3 4" />
+      <circle cx="120" cy="140" r="16" fill="none" stroke="#ff4f93" strokeOpacity="0.6" />
+      <circle cx="120" cy="140" r="5" fill="#ff4f93" />
+      <path d="M136 140 L190 132" stroke="#ff4f93" strokeOpacity="0.5" strokeDasharray="3 4" />
     </>
   );
 }
@@ -125,12 +125,12 @@ function Shield() {
   return (
     <>
       {[0, 1, 2, 3].map((i) => (
-        <rect key={i} x={40 + i * 8} y={40 + i * 26} width="130" height="18" rx="9" fill="#12141b" stroke={i === 2 ? "#ff7a29" : "#2a3140"} />
+        <rect key={i} x={40 + i * 8} y={40 + i * 26} width="130" height="18" rx="9" fill="#241229" stroke={i === 2 ? "#ffbf47" : "#4a2b50"} />
       ))}
-      <rect x="64" y="98" width="70" height="4" rx="2" fill="#ff7a29" />
-      <path d="M270 40 L320 58 L320 102 C 320 132, 296 150, 270 160 C 244 150, 220 132, 220 102 L220 58 Z" fill="#22c3ff" fillOpacity="0.12" stroke="#22c3ff" strokeOpacity="0.7" />
-      <path d="M250 100 L265 115 L292 86" fill="none" stroke="#22c3ff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M176 99 L214 99" stroke="#ff7a29" strokeDasharray="4 4" />
+      <rect x="64" y="98" width="70" height="4" rx="2" fill="#ffbf47" />
+      <path d="M270 40 L320 58 L320 102 C 320 132, 296 150, 270 160 C 244 150, 220 132, 220 102 L220 58 Z" fill="#ff4f93" fillOpacity="0.12" stroke="#ff4f93" strokeOpacity="0.7" />
+      <path d="M250 100 L265 115 L292 86" fill="none" stroke="#ff4f93" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M176 99 L214 99" stroke="#ffbf47" strokeDasharray="4 4" />
     </>
   );
 }
@@ -141,14 +141,14 @@ function People() {
     <>
       {heads.map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r="11" fill="#2b5f86" />
-          <rect x={x - 16} y={y + 14} width="32" height="34" rx="12" fill="#1c3a52" />
-          <rect x={x - 17} y={y - 17} width="34" height="34" rx="4" fill="none" stroke={i % 3 === 1 ? "#ff7a29" : "#22c3ff"} strokeWidth="1.6" />
+          <circle cx={x} cy={y} r="11" fill="#8a3f78" />
+          <rect x={x - 16} y={y + 14} width="32" height="34" rx="12" fill="#54264e" />
+          <rect x={x - 17} y={y - 17} width="34" height="34" rx="4" fill="none" stroke={i % 3 === 1 ? "#ffbf47" : "#ff4f93"} strokeWidth="1.6" />
         </g>
       ))}
-      <rect x="22" y="22" width="64" height="20" rx="10" fill="#12141b" stroke="#22c3ff" strokeOpacity="0.6" />
+      <rect x="22" y="22" width="64" height="20" rx="10" fill="#241229" stroke="#ff4f93" strokeOpacity="0.6" />
       <circle cx="36" cy="32" r="4" fill="#3ddc97" />
-      <rect x="46" y="30" width="30" height="4" rx="2" fill="#a6acbe" fillOpacity="0.6" />
+      <rect x="46" y="30" width="30" height="4" rx="2" fill="#cdb8c9" fillOpacity="0.6" />
     </>
   );
 }
@@ -160,9 +160,9 @@ function Wave() {
   });
   return (
     <>
-      <path d="M0 150 C 80 140, 120 160, 200 150 S 330 140, 400 152" fill="none" stroke="#2b5f86" strokeOpacity="0.6" />
+      <path d="M0 150 C 80 140, 120 160, 200 150 S 330 140, 400 152" fill="none" stroke="#8a3f78" strokeOpacity="0.6" />
       {bars.map((b, i) => (
-        <rect key={i} x={b.x} y={96 - b.h / 2} width="3.6" height={b.h} rx="1.8" fill={i > 20 && i < 28 ? "#ff7a29" : "#22c3ff"} fillOpacity={i > 20 && i < 28 ? 0.95 : 0.55} />
+        <rect key={i} x={b.x} y={96 - b.h / 2} width="3.6" height={b.h} rx="1.8" fill={i > 20 && i < 28 ? "#ffbf47" : "#ff4f93"} fillOpacity={i > 20 && i < 28 ? 0.95 : 0.55} />
       ))}
       <path d="M300 160 q 14 -10 28 0 q 14 10 28 0" fill="none" stroke="#8be0c0" strokeWidth="2" />
     </>
@@ -174,13 +174,13 @@ function Chart() {
   const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
   return (
     <>
-      {[0, 1, 2, 3].map((i) => <line key={i} x1="30" x2="370" y1={50 + i * 32} y2={50 + i * 32} stroke="#2a3140" strokeDasharray="2 5" />)}
+      {[0, 1, 2, 3].map((i) => <line key={i} x1="30" x2="370" y1={50 + i * 32} y2={50 + i * 32} stroke="#4a2b50" strokeDasharray="2 5" />)}
       {[0, 1, 2, 3, 4, 5].map((i) => (
-        <rect key={i} x={52 + i * 52} y={150 - (20 + i * 9)} width="22" height={20 + i * 9} rx="3" fill="#22c3ff" fillOpacity="0.18" />
+        <rect key={i} x={52 + i * 52} y={150 - (20 + i * 9)} width="22" height={20 + i * 9} rx="3" fill="#ff4f93" fillOpacity="0.18" />
       ))}
-      <path d={`${d} L340 160 L40 160 Z`} fill="#ff7a29" fillOpacity="0.08" />
-      <path d={d} fill="none" stroke="#ff7a29" strokeWidth="2.5" strokeLinejoin="round" />
-      {pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.5" fill="#ff7a29" />)}
+      <path d={`${d} L340 160 L40 160 Z`} fill="#ffbf47" fillOpacity="0.08" />
+      <path d={d} fill="none" stroke="#ffbf47" strokeWidth="2.5" strokeLinejoin="round" />
+      {pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.5" fill="#ffbf47" />)}
     </>
   );
 }

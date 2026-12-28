@@ -25,8 +25,8 @@
 }
 
 .xp__card--current {
-  border-color: rgba(34, 195, 255, 0.45);
-  background: linear-gradient(180deg, rgba(34, 195, 255, 0.08), var(--surface) 45%);
+  border-color: rgba(255, 79, 147, 0.45);
+  background: linear-gradient(180deg, rgba(255, 79, 147, 0.08), var(--surface) 45%);
 }
 
 .xp__head {

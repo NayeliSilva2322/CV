@@ -12,7 +12,7 @@ const {
 const [, , jsonPath, outDir] = process.argv;
 const CONTENT = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
 
-const ACCENT = "0B6E99";
+const ACCENT = "A3174F";
 const INK = "1A1A1A";
 const MUTED = "555555";
 const FONT = "Calibri";

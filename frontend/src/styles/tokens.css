@@ -1,22 +1,22 @@
 :root {
   /* ---- Superficies ---- */
-  --void: #07070a;
-  --surface: #0d0f14;
-  --surface-raised: #12141b;
-  --line: #1e222c;
-  --line-soft: #171a22;
+  --void: #160a18;
+  --surface: #1c0e20;
+  --surface-raised: #241229;
+  --line: #3a2140;
+  --line-soft: #2c1833;
 
   /* ---- Texto ---- */
-  --text-primary: #eef0f6;
-  --text-secondary: #a6acbe;
-  --text-muted: #676e82;
+  --text-primary: #fff4e6;
+  --text-secondary: #cdb8c9;
+  --text-muted: #9a839a;
 
   /* ---- Acentos ---- */
-  --accent-sky: #22c3ff;
-  --accent-sky-dim: rgba(34, 195, 255, 0.16);
-  --accent-orange: #ff7a29;
-  --accent-orange-dim: rgba(255, 122, 41, 0.14);
-  --signal-amber: #ff9d4d;
+  --accent-sky: #ff4f93;
+  --accent-sky-dim: rgba(255, 79, 147, 0.16);
+  --accent-orange: #ffbf47;
+  --accent-orange-dim: rgba(255, 191, 71, 0.14);
+  --signal-amber: #ff8f5c;
 
   /* ---- Tipografía ---- */
   --font-display: "Space Grotesk", "Segoe UI", sans-serif;
