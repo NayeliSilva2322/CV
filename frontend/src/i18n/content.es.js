@@ -83,7 +83,7 @@ export const es = {
 
   about: {
     nodes: ["Perfil", "Formación", "Certificaciones"],
-    intro: "Convierto procesos de operaciones y gestión contable en soluciones de IA multimodal y automatización.",
+    intro: "Analizo procesos y aplico soluciones digitales con IA multimodal y automatización.",
     facts: [
       { label: "Ahora", value: "AI Analytics Engineer en World Textile Sourcing (WTS), Lima" },
       { label: "Experiencia", value: "Alrededor de 2 años en IA generativa, sistemas agénticos y Computer Vision, de los datos a la API" },

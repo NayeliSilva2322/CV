@@ -88,7 +88,7 @@ export const en = {
 
   about: {
     nodes: ["Profile", "Education", "Certifications"],
-    intro: "I turn operations and accounting processes into multimodal AI and automation solutions.",
+    intro: "I analyze processes and apply digital solutions with multimodal AI and automation.",
     facts: [
       { label: "Now", value: "AI Analytics Engineer at World Textile Sourcing (WTS), Lima" },
       { label: "Experience", value: "About 2 years in generative AI, agentic systems, and Computer Vision, from data to API" },
