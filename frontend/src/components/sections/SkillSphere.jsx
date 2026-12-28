@@ -1,134 +1,159 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
-import SectionHeading from "../ui/SectionHeading";
 import "./SkillSphere.css";
 
-// Skills como esfera 3D interactiva (CSS 3D, sin WebGL):
-// - Arrastra para girarla; gira sola cuando nadie la toca.
-// - Elige una categoría a la derecha: sus herramientas se iluminan en la
-//   esfera y el panel muestra dónde las usaste.
-// - Con "reducir movimiento" la esfera queda quieta (se puede seguir arrastrando).
-// - La lista del panel es el contenido accesible; la esfera es decorativa.
+// Skills como esfera 3D conectada con el grafo (CSS 3D, sin WebGL):
+// - Cada categoría ocupa un gajo de la esfera. Al girar, la que pasa al frente
+//   enciende su nodo; tocar un nodo trae su categoría al frente.
+// - Gira sola; también con arrastre o con la rueda (sobre la esfera o el grafo).
+// - Tocar una herramienta la detiene y la muestra como un nodo más del grafo.
+// - Con "reducir movimiento" queda quieta y responde sin animación.
+// - La lista oculta es el contenido accesible; la esfera es decorativa.
 
 const TONES = ["#ff4f93", "#ffbf47", "#8be0c0", "#c3b6ff", "#ff9e6b", "#f3a6ff"];
+const AUTO = 0.21; // giro propio, en radianes por segundo (~5 s por categoría)
+const HOLD_MS = 4000; // pausa tras elegir un nodo
+const TILT = -0.12;
 
-export default function SkillSphere({ embedded = false, focus = null, skill = null, onPickSkill, onClearSkill }) {
+const mod = (v, n) => ((v % n) + n) % n;
+
+export default function SkillSphere({ request = null, skill = null, onPickSkill, onActive, wheelRef }) {
   const { t } = useI18n();
   const groups = t.skillGroups;
-  const [active, setActive] = useState(focus ?? 0);
-  useEffect(() => { if (focus != null) setActive(focus); }, [focus]);
-  // Al elegir una herramienta, mostrar su categoría
-  useEffect(() => {
-    if (!skill) return;
-    const gi = groups.findIndex((g) => [...g.core, ...g.items].includes(skill));
-    if (gi >= 0) setActive(gi);
-  }, [skill, groups]);
-  // Mientras hay una herramienta elegida, la esfera se queda quieta
+  const slice = (Math.PI * 2) / groups.length;
+  const [active, setActive] = useState(request?.index ?? 0);
+  const stageRef = useRef(null);
+  const tagRefs = useRef([]);
+  const spin = useRef(null); // { goal, now, hold }
+  if (!spin.current) spin.current = { goal: -active * slice, now: -active * slice, hold: 0 };
   const frozen = useRef(false);
   frozen.current = Boolean(skill);
   const pickRef = useRef(onPickSkill);
   pickRef.current = onPickSkill;
-  const stageRef = useRef(null);
-  const tagRefs = useRef([]);
 
-  // Todas las herramientas, con su categoría, repartidas en una esfera (Fibonacci)
-  const tags = useMemo(() => {
-    // Esfera: principales + 2 secundarias por categoría (el resto vive en el panel)
-    const list = groups.flatMap((g, gi) => [...g.core, ...g.items.slice(0, 2)].map((label, k) => ({ label, gi, core: k < g.core.length })));
-    const n = list.length;
-    return list.map((tag, i) => {
-      const y = 1 - (i / (n - 1)) * 2;
-      const r = Math.sqrt(1 - y * y);
-      const theta = Math.PI * (3 - Math.sqrt(5)) * i;
-      return { ...tag, x: Math.cos(theta) * r, y, z: Math.sin(theta) * r };
+  useEffect(() => { onActive?.(active); }, [active, onActive]);
+
+  // Un nodo del grafo trae su categoría al frente por el camino más corto
+  const lastRequest = useRef(request?.id);
+  useEffect(() => {
+    if (!request || request.id === lastRequest.current) return;
+    lastRequest.current = request.id;
+    if (request.index == null || request.index >= groups.length) return;
+    const s = spin.current;
+    const turn = mod(-request.index * slice - s.goal + Math.PI, Math.PI * 2) - Math.PI;
+    s.goal += turn;
+    s.hold = performance.now() + HOLD_MS;
+  }, [request, groups.length, slice]);
+
+  // Cada herramienta tiene su propia fila dentro del gajo: así no se enciman
+  const tags = useMemo(() => groups.flatMap((g, gi) => {
+    // principales al centro, secundarias hacia los polos
+    const rows = [];
+    [...g.core, ...g.items].forEach((label, k) => {
+      const tag = { label, gi, core: k < g.core.length };
+      if (k % 2) rows.push(tag); else rows.unshift(tag);
     });
-  }, [groups]);
+    const gap = Math.min(0.24, 1.84 / Math.max(1, rows.length - 1));
+    return rows.map((tag, k) => {
+      const y = (k - (rows.length - 1) / 2) * gap;
+      return { ...tag, y, r: Math.sqrt(1 - (0.8 * y) ** 2), lon: gi * slice + (k % 2 ? 0.2 : -0.2) };
+    });
+  }), [groups, slice]);
 
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return undefined;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let rx = -0.25;
-    let ry = 0;
-    let vx = 0;
-    let vy = reduce ? 0 : 0.0035;
+    const s = spin.current;
+    let front = -1;
     let dragging = false;
+    let hovering = false;
     let last = null;
+    let downAt = null;
     let raf = 0;
     let visible = true;
-
-    // anchos de las etiquetas (para que ninguna se salga del borde en pantallas angostas)
     let widths = [];
     let lastW = 0;
+
     const render = () => {
       const W = stage.clientWidth;
-      const radius = Math.min(W, stage.clientHeight) * 0.44;
+      const H = stage.clientHeight;
+      if (!W) return;
+      const ry = H * 0.42;
+      const rx = Math.min(W * 0.38, ry * 1.15);
       if (W !== lastW) { lastW = W; widths = tags.map((_, i) => tagRefs.current[i]?.offsetWidth || 0); }
-      const cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry);
+      const now = mod(Math.round(-s.now / slice), groups.length);
+      if (now !== front) { front = now; setActive(now); }
+      const ct = Math.cos(TILT);
+      const st = Math.sin(TILT);
       tags.forEach((tag, i) => {
         const el = tagRefs.current[i];
         if (!el) return;
-        // rotación en Y y luego en X
-        const x1 = tag.x * cy + tag.z * sy;
-        const z1 = -tag.x * sy + tag.z * cy;
-        const y2 = tag.y * cx - z1 * sx;
-        const z2 = tag.y * sx + z1 * cx;
-        const depth = (z2 + 1) / 2; // 0 atrás, 1 adelante
-        const scale = 0.55 + depth * 0.6;
-        const lim = Math.max(0, W / 2 - (widths[i] * scale) / 2 - 4);
-        const px = Math.max(-lim, Math.min(lim, x1 * radius));
-        el.style.transform = `translate(-50%, -50%) translate3d(${px.toFixed(1)}px, ${(y2 * radius).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-        el.style.opacity = (0.08 + depth * depth * 0.92).toFixed(2);
-        el.style.zIndex = String(Math.round(depth * 100));
+        const x = Math.sin(tag.lon + s.now) * tag.r;
+        const z0 = Math.cos(tag.lon + s.now) * tag.r;
+        const y = tag.y * ct - z0 * st * 0.5;
+        const z = tag.y * st + z0 * ct;
+        const depth = Math.max(0, Math.min(1, (z + 1) / 2)); // 0 atrás, 1 adelante
+        const scale = 0.55 + depth * 0.5;
+        const lim = Math.max(0, W / 2 - (widths[i] * scale) / 2 - 6);
+        const px = Math.max(-lim, Math.min(lim, x * rx));
+        const opacity = (0.05 + depth ** 2 * 0.95) * (tag.gi === front ? 1 : 0.42);
+        el.style.transform = `translate(-50%, -50%) translate3d(${px.toFixed(1)}px, ${(y * ry).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(2);
+        el.style.zIndex = String(Math.round(depth * 100) + (tag.gi === front ? 100 : 0));
       });
     };
 
+    let before = performance.now();
     const loop = () => {
-      if (frozen.current && !dragging) { vx = 0; vy = 0; render(); raf = visible ? requestAnimationFrame(loop) : 0; return; }
-      if (!dragging) {
-        ry += vy;
-        rx += vx;
-        vx *= 0.95;
-        if (!reduce) vy += (0.0035 - vy) * 0.02; // vuelve a su giro lento
-        else vy *= 0.95;
-      }
+      const time = performance.now();
+      const dt = Math.min(0.1, (time - before) / 1000);
+      before = time;
+      const still = reduce || dragging || hovering || frozen.current || time < s.hold;
+      if (!still) s.goal -= AUTO * dt;
+      s.now = reduce ? s.goal : s.now + (s.goal - s.now) * (1 - Math.exp(-7.5 * dt));
       render();
       raf = visible ? requestAnimationFrame(loop) : 0;
     };
 
-    let downAt = null;
     const onDown = (e) => {
       downAt = { x: e.clientX, y: e.clientY, target: e.target };
       dragging = true;
-      last = { x: e.clientX, y: e.clientY };
+      last = e.clientX;
       stage.setPointerCapture(e.pointerId);
     };
     const onMove = (e) => {
-      if (!dragging || !last) return;
-      const dx = e.clientX - last.x;
-      const dy = e.clientY - last.y;
-      last = { x: e.clientX, y: e.clientY };
-      ry += dx * 0.006;
-      rx = Math.max(-1.2, Math.min(1.2, rx - dy * 0.006));
-      vy = dx * 0.006;
-      vx = -dy * 0.004;
-      if (reduce) render();
+      if (!dragging) return;
+      s.goal += (e.clientX - last) * 0.007;
+      last = e.clientX;
     };
     const onUp = (e) => {
       dragging = false;
-      last = null;
       // un toque sin arrastre sobre una herramienta la elige
-      if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 5) {
+      if (e.type === "pointerup" && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) < 5) {
         const tag = downAt.target.closest?.(".sphere__tag");
         if (tag) pickRef.current?.(tag.dataset.label, Number(tag.dataset.gi));
       }
       downAt = null;
     };
+    // sobre una herramienta la esfera espera, para poder leerla y tocarla
+    const onOver = (e) => { hovering = e.pointerType === "mouse" && Boolean(e.target.closest?.(".sphere__tag--on")); };
+    const onLeave = () => { hovering = false; };
+    const turn = (delta) => { if (!frozen.current) s.goal -= Math.max(-160, Math.min(160, delta)) * 0.004; };
+    const onWheel = (e) => {
+      if (e.ctrlKey || window.matchMedia("(max-width: 900px)").matches) return;
+      e.preventDefault();
+      turn(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY);
+    };
+    if (wheelRef) wheelRef.current = turn;
 
     stage.addEventListener("pointerdown", onDown);
     stage.addEventListener("pointermove", onMove);
     stage.addEventListener("pointerup", onUp);
     stage.addEventListener("pointercancel", onUp);
+    stage.addEventListener("pointerover", onOver);
+    stage.addEventListener("pointerleave", onLeave);
+    stage.addEventListener("wheel", onWheel, { passive: false });
 
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
@@ -141,78 +166,37 @@ export default function SkillSphere({ embedded = false, focus = null, skill = nu
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
+      if (wheelRef) wheelRef.current = null;
       stage.removeEventListener("pointerdown", onDown);
       stage.removeEventListener("pointermove", onMove);
       stage.removeEventListener("pointerup", onUp);
       stage.removeEventListener("pointercancel", onUp);
+      stage.removeEventListener("pointerover", onOver);
+      stage.removeEventListener("pointerleave", onLeave);
+      stage.removeEventListener("wheel", onWheel);
     };
-  }, [tags]);
-
-  const group = groups[active];
+  }, [tags, groups.length, slice, wheelRef]);
 
   return (
-    <section id={embedded ? undefined : "skills"} className="section sphere-section">
-      {!embedded && <SectionHeading index="03" title={t.sectionTitles.skills} />}
-
-      <div className="sphere-layout">
-        <div className={`sphere${skill ? " sphere--frozen" : ""}`} ref={stageRef} aria-hidden="true" data-skill-keep="">
-          {tags.map((tag, i) => (
-            <span
-              key={`${tag.label}-${i}`}
-              ref={(el) => { tagRefs.current[i] = el; }}
-              data-label={tag.label}
-              data-gi={tag.gi}
-              className={`sphere__tag${tag.gi === active ? " sphere__tag--on" : ""}${tag.core ? " sphere__tag--core" : ""}${skill === tag.label ? " sphere__tag--picked" : ""}${skill && skill !== tag.label ? " sphere__tag--dim" : ""}`}
-              style={{ "--tone": TONES[tag.gi % TONES.length] }}
-            >
-              {tag.label}
-            </span>
-          ))}
-          <p className="sphere__hint">{t.skillsUi.dragHint}</p>
-        </div>
-
-        <div className="sphere__panel">
-          <div className="sphere__cats" role="tablist" aria-label={t.sectionTitles.skills}>
-            {groups.map((g, i) => (
-              <button
-                key={g.category}
-                type="button"
-                role="tab"
-                aria-selected={i === active}
-                className={`sphere__cat${i === active ? " sphere__cat--on" : ""}`}
-                style={{ "--tone": TONES[i % TONES.length] }}
-                onClick={() => setActive(i)}
-              >
-                <span className="sphere__swatch" aria-hidden="true" />
-                {g.category}
-              </button>
-            ))}
-          </div>
-
-          <div className="sphere__detail" role="tabpanel" key={active} style={{ "--tone": TONES[active % TONES.length] }}>
-            {skill && (
-              <div className="sphere__filter" data-skill-keep="">
-                <span>{t.skillsUi.filterLabel}</span>
-                <strong>{skill}</strong>
-                <button type="button" onClick={onClearSkill} aria-label={t.skillsUi.clearFilter}>✕</button>
-              </div>
-            )}
-            <p className="sphere__title" style={{ "--tone": TONES[active % TONES.length] }}>{group.category}</p>
-            <p className="sphere__note">{group.note}</p>
-            <ul className="sphere__core" aria-label={t.skillsUi.coreLabel}>
-              {group.core.map((item) => <li key={item} className={skill === item ? "is-picked" : undefined}>{item}</li>)}
-            </ul>
-            {group.items.length > 0 && (
-              <p className="sphere__more">
-                <span>{t.skillsUi.moreLabel}:</span>{" "}
-                {group.items.map((it, k) => (
-                  <span key={it} className={skill === it ? "sphere__more-picked" : "sphere__more-item"}>{it}{k < group.items.length - 1 ? ", " : ""}</span>
-                ))}
-              </p>
-            )}
-          </div>
-        </div>
+    <section className="section sphere-section">
+      <div className="sphere" ref={stageRef} aria-hidden="true" data-skill-keep="">
+        {tags.map((tag, i) => (
+          <span
+            key={`${tag.gi}-${tag.label}`}
+            ref={(el) => { tagRefs.current[i] = el; }}
+            data-label={tag.label}
+            data-gi={tag.gi}
+            className={`sphere__tag${tag.gi === active ? " sphere__tag--on" : ""}${tag.core ? " sphere__tag--core" : ""}${skill === tag.label ? " sphere__tag--picked" : ""}`}
+            style={{ "--tone": TONES[tag.gi % TONES.length] }}
+          >
+            {tag.label}
+          </span>
+        ))}
       </div>
+      <p className="sphere__hint">{t.skillsUi.dragHint}</p>
+      <ul className="sphere__list">
+        {groups.map((g) => <li key={g.category}>{g.category}: {[...g.core, ...g.items].join(", ")}</li>)}
+      </ul>
     </section>
   );
 }

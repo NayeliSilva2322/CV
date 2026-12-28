@@ -26,7 +26,9 @@ const CY = 300;
 const R_HUB = 150;
 const R_BRANCH = 195; // las ramas salen en abanico desde su tema
 
-const LEAN = 0.18; // cuánto gira el grafo para acercar el proyecto activo
+const LEAN = 0.18; // cuánto gira el grafo para acercar la rama activa
+
+const LINKED = ["proyectos", "skills"];
 
 const PANELS = {
   proyectos: ProjectGallery,
@@ -43,10 +45,10 @@ export default function GraphExplorer({ active = true, onBack }) {
   const [hub, setHub] = useState("proyectos");
   const [focus, setFocus] = useState(null);
   const [hover, setHover] = useState(null);
-  // Galería de proyectos: qué proyecto pide el grafo y cuál está activo en el carrete
+  // Temas que se mueven con el grafo (LINKED): qué rama pide el grafo y cuál va al frente
   const [request, setRequest] = useState(null);
-  const [project, setProject] = useState(0);
-  const lean = useRef({ value: 0 }); // giro extra del grafo que sigue al carrete
+  const [current, setCurrent] = useState({});
+  const lean = useRef({ value: 0 }); // giro extra del grafo que sigue al panel
   const graphRef = useRef(null);
   const wheelRef = useRef(null);
   // Herramienta elegida en la esfera de Skills: { label, gi } (3.er nivel del grafo)
@@ -189,10 +191,13 @@ export default function GraphExplorer({ active = true, onBack }) {
   // ---- Selección: girar el grafo para acercar el tema elegido al panel ----
   const select = useCallback((hubId, leafIndex = null, fromUser = true, open = false) => {
     if (hubId !== "skills") setSkill(null);
-    if (hubId === "proyectos") {
+    if (LINKED.includes(hubId)) {
       setRequest((r) => ({ index: leafIndex, open, id: (r?.id || 0) + 1 }));
-      // rama de un tema ya abierto: el carrete lleva el movimiento
-      if (hub === "proyectos" && leafIndex != null) return;
+      // rama de un tema ya abierto: el panel lleva el movimiento
+      if (hub === hubId && leafIndex != null) {
+        if (hubId === "skills" && window.matchMedia("(max-width: 900px)").matches) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
     } else {
       gsap.to(lean.current, { value: 0, duration: 1.1, ease: "expo.inOut", overwrite: true });
     }
@@ -216,9 +221,10 @@ export default function GraphExplorer({ active = true, onBack }) {
     }
   }, [graph, hub]);
 
-  // El carrete de proyectos mueve el grafo: el nodo activo se acerca al panel
+  // El panel mueve el grafo: la rama activa se acerca
   const onProgress = useCallback((pos, smooth = false) => {
-    const list = graph.nodes.filter((n) => n.kind === "leaf" && n.hub === "proyectos");
+    const list = graph.nodes.filter((n) => n.kind === "leaf" && n.hub === hub);
+    if (!list.length) return;
     const i = Math.min(Math.floor(pos), list.length - 1);
     const a = list[i].off;
     const b = (list[i + 1] || list[i]).off;
@@ -226,9 +232,14 @@ export default function GraphExplorer({ active = true, onBack }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (smooth && !reduce) gsap.to(lean.current, { value, duration: 0.6, ease: "power3.out", overwrite: true });
     else { gsap.killTweensOf(lean.current); lean.current.value = value; }
-  }, [graph]);
+  }, [graph, hub]);
 
-  // Con el cursor sobre el grafo, la rueda del mouse recorre los proyectos
+  const onActive = useCallback((i) => {
+    setCurrent((c) => (c[hub] === i ? c : { ...c, [hub]: i }));
+    if (hub === "skills") onProgress(i, true);
+  }, [hub, onProgress]);
+
+  // Con el cursor sobre el grafo, la rueda del mouse mueve el panel
   useEffect(() => {
     const el = graphRef.current;
     if (!el) return undefined;
@@ -242,7 +253,7 @@ export default function GraphExplorer({ active = true, onBack }) {
   }, []);
 
   const openFromPanel = useCallback((hubId, i = null) => select(hubId, i, true, true), [select]);
-  const lit = hub === "proyectos" ? project : focus; // rama encendida
+  const lit = LINKED.includes(hub) ? current[hub] ?? null : focus; // rama encendida
 
   // Un clic fuera de la esfera / del filtro quita la herramienta elegida
   useEffect(() => {
@@ -271,15 +282,14 @@ export default function GraphExplorer({ active = true, onBack }) {
 
   // Botón activo de la barra compacta: centrarlo en su fila (solo desplazamiento horizontal)
   const chipsRef = useRef(null);
-  useEffect(() => {
-    const nav = chipsRef.current;
-    if (!nav || !nav.offsetParent) return;
-    nav.querySelectorAll(".gx__chip--on, .gx__leafchip--on").forEach((el) => {
-      const row = el.parentElement;
-      const left = el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2;
-      row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-    });
-  }, [hub, lit]);
+  const centerChip = (selector) => {
+    const el = chipsRef.current?.offsetParent && chipsRef.current.querySelector(selector);
+    if (!el) return;
+    const row = el.parentElement;
+    row.scrollTo({ left: Math.max(0, el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2), behavior: "smooth" });
+  };
+  useEffect(() => { centerChip(".gx__chip--on"); }, [hub]);
+  useEffect(() => { centerChip(".gx__leafchip--on"); }, [hub, lit]);
 
   // Transición del panel al cambiar de tema
   useEffect(() => {
@@ -462,11 +472,10 @@ export default function GraphExplorer({ active = true, onBack }) {
               onOpen={openFromPanel}
               request={request}
               onProgress={onProgress}
-              onActive={setProject}
+              onActive={onActive}
               wheelRef={wheelRef}
               skill={skill?.label || null}
               onPickSkill={(label, gi) => setSkill({ label, gi })}
-              onClearSkill={() => setSkill(null)}
             />
           </div>
         </aside>

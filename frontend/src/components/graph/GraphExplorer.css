@@ -294,15 +294,9 @@
 
 /* ---- Ajustes de los componentes dentro del panel (container queries) ---- */
 @container (max-width: 640px) {
-  .sphere-layout,
   .about__grid,
   .contact-cv__grid {
     grid-template-columns: 1fr !important;
-  }
-
-  .sphere {
-    max-width: 320px;
-    margin: 0 auto 1.6rem;
   }
 }
 
