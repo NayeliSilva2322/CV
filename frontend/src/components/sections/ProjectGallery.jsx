@@ -88,7 +88,7 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
   useLayoutEffect(() => {
     const root = rootRef.current;
     const mq = window.matchMedia("(max-width: 900px)");
-    const fit = () => { if (root.clientWidth) setCompact(mq.matches || root.clientWidth < 600); };
+    const fit = () => { if (root.clientWidth) setCompact(mq.matches || root.clientWidth < 380); };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(root);
@@ -134,7 +134,7 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
     const draw = () => {
       const W = scroller.clientWidth;
       const H = scroller.clientHeight;
-      const base = Math.max(200, Math.min(W - 40, H * 0.5 * RATIO));
+      const base = Math.max(160, Math.min(W - 40, H * (W < 600 && scroller.parentElement.clientWidth < 600 ? 0.64 : 0.5) * RATIO));
       const w = frames.map((_, i) => base * scaleAt(i - pos));
       const h = w.map((v) => v / RATIO);
       const y = [0];
@@ -164,10 +164,26 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
       draw();
       raf = done ? 0 : requestAnimationFrame(tick);
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    // Al soltar, el carrete termina en un proyecto, en la dirección del scroll
+    let rest = activeRef.current;
+    let idle = 0;
+    const settle = () => {
+      const now = target();
+      const moved = now - rest;
+      if (Math.abs(moved) < 0.2) { /* roce: vuelve al mismo */ }
+      else rest = clamp(moved > 0 ? Math.ceil(now - 0.2) : Math.floor(now + 0.2), 0, count - 1);
+      const top = rest * step();
+      if (Math.abs(scroller.scrollTop - top) > 1) scroller.scrollTop = top;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+      clearTimeout(idle);
+      idle = setTimeout(settle, 160);
+    };
     // Al montar o cambiar de tamaño, el proyecto activo se queda en el centro
     const place = () => {
       const i = activeRef.current;
+      rest = i;
       scroller.scrollTop = i * step();
       pos = i;
       draw();
@@ -183,7 +199,7 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
     });
     ro.observe(scroller);
     scroller.addEventListener("scroll", onScroll, { passive: true });
-    return () => { ro.disconnect(); scroller.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+    return () => { clearTimeout(idle); ro.disconnect(); scroller.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, [reel, count, mark, onProgress]);
 
   const goTo = useCallback((i) => {
@@ -191,23 +207,12 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
     if (s) s.scrollTop = clamp(i, 0, count - 1) * s.clientHeight * 0.5;
   }, [count]);
 
-  // La rueda sobre el grafo también mueve el carrete; al soltar, encaja en un proyecto
+  // La rueda sobre el grafo también mueve el carrete
   useEffect(() => {
     if (!wheelRef || !reel) return undefined;
-    let idle = 0;
-    wheelRef.current = (delta) => {
-      const s = scrollerRef.current;
-      if (!s) return;
-      s.style.scrollSnapType = "none";
-      s.scrollTop += delta;
-      clearTimeout(idle);
-      idle = setTimeout(() => {
-        goTo(Math.round(s.scrollTop / (s.clientHeight * 0.5)));
-        s.style.scrollSnapType = "";
-      }, 160);
-    };
-    return () => { clearTimeout(idle); wheelRef.current = null; };
-  }, [reel, wheelRef, goTo]);
+    wheelRef.current = (delta) => { if (scrollerRef.current) scrollerRef.current.scrollTop += delta; };
+    return () => { wheelRef.current = null; };
+  }, [reel, wheelRef]);
 
   const itemOf = (i) => rootRef.current.querySelector(`[data-shot="${i}"]`)?.closest("li");
 
@@ -305,7 +310,6 @@ export default function ProjectGallery({ request = null, onProgress, onActive, w
             <div className="pg__stage">
               <div className="pg__scroller" ref={scrollerRef} tabIndex={0} role="region" aria-label={t.sectionTitles.projects} onKeyDown={onKeyDown}>
                 <div className="pg__track">
-                  {projects.map((p, i) => <span key={p.id} className="pg__snap" style={{ "--i": i }} />)}
                   <ol className="pg__reel">
                     {projects.map((p, i) => (
                       <li key={p.id} className={`pg__frame${i === active ? " is-on" : ""}`} style={accentOf(p)} ref={(el) => { frameRefs.current[i] = el; }}>

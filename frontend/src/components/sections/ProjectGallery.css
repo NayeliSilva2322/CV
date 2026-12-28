@@ -71,7 +71,6 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-snap-type: y proximity;
   scrollbar-width: none;
   container-type: size;
 }
@@ -79,14 +78,6 @@
 .pg__scroller::-webkit-scrollbar { display: none; }
 
 .pg__track { position: relative; height: calc((var(--n) - 1) * 50cqh + 100cqh); }
-
-.pg__snap {
-  position: absolute;
-  top: calc(var(--i) * 50cqh);
-  width: 1px;
-  height: 1px;
-  scroll-snap-align: start;
-}
 
 .pg__reel { position: sticky; top: 0; height: 100cqh; overflow: hidden; }
 .pg__frame { position: absolute; top: 0; left: 0; will-change: transform; }
@@ -254,6 +245,15 @@
 /* Pantallas bajas: la ficha no se sale del panel */
 @media (min-width: 901px) and (max-height: 700px) {
   .pg__captions .pg__desc { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+}
+
+/* Panel mediano (ventanas de ~900 a 1200px): la ficha va debajo del carrete */
+@container (max-width: 601px) {
+  .pg__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .pg__captions { align-items: start; padding: 0.9rem 1.4rem 1rem; border-top: 1px solid var(--line); }
+  .pg__captions .pg__info { gap: 0.4rem; }
+  .pg__captions .pg__info h3 { font-size: 1rem; }
+  .pg__captions .pg__desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 }
 
 @container (min-width: 860px) {
