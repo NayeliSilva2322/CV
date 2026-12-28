@@ -53,7 +53,7 @@ export const chatFaq = {
       },
       exp_udep: {
         q: "¿Qué logró en la Dirección de Proyectos de UDEP?",
-        a: "Como practicante profesional en UDEP (2025):\n• Redujo la validación de informes de ~2 horas a ~2 minutos (98% menos) con agentes LangGraph y un RAG sobre pgvector + DeepSeek.\n• Automatizó el seguimiento de observaciones en +10 proyectos con un flujo de estados en LangGraph.\n• Creó dashboards en Power BI y MS Project (PMI, Agile/Scrum) y redujo ~30% del tiempo de procesos administrativos con Power Automate y Power Apps.",
+        a: "Como practicante profesional en UDEP (2025):\n• Redujo la validación de informes de ~2 horas a ~2 minutos (98% menos) con agentes LangGraph y un RAG sobre pgvector + DeepSeek.\n• Automatizó el seguimiento de observaciones en +10 proyectos con industrias en proceso de transformación digital, con un flujo de estados en LangGraph.\n• Creó dashboards en Power BI y MS Project (PMI, Agile/Scrum) y redujo ~30% del tiempo de procesos administrativos con Power Automate y Power Apps.",
         next: ["exp_docencia", "skills_ia", "proyectos"],
         keywords: ["practicante", "practicas", "direccion de proyectos", "langgraph", "deepseek", "power bi"],
       },
@@ -194,7 +194,7 @@ export const chatFaq = {
       },
       exp_udep: {
         q: "What did she achieve at UDEP's PMO?",
-        a: "As a professional intern at UDEP (2025):\n• Cut report validation from ~2 hours to ~2 minutes (98% less) with LangGraph agents and a RAG on pgvector + DeepSeek.\n• Automated issue tracking across 10+ projects with a LangGraph state flow.\n• Built Power BI and MS Project dashboards (PMI, Agile/Scrum) and reduced admin process time by ~30% with Power Automate and Power Apps.",
+        a: "As a professional intern at UDEP (2025):\n• Cut report validation from ~2 hours to ~2 minutes (98% less) with LangGraph agents and a RAG on pgvector + DeepSeek.\n• Automated issue tracking across 10+ projects with industrial companies undergoing digital transformation, using a LangGraph state flow.\n• Built Power BI and MS Project dashboards (PMI, Agile/Scrum) and reduced admin process time by ~30% with Power Automate and Power Apps.",
         next: ["exp_docencia", "skills_ia", "proyectos"],
         keywords: ["intern", "internship", "project management", "langgraph", "deepseek", "power bi"],
       },

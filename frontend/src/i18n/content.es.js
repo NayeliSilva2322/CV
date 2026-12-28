@@ -127,7 +127,7 @@ export const es = {
       period: "Ene. 2025 – Dic. 2025",
       bullets: [
         "Reduje el tiempo de validación de referencias y enlaces en informes de proyecto de ~2 horas a ~2 minutos (98% menos), implementando agentes de IA con LangGraph y un sistema de RAG basado en pgvector y DeepSeek para verificar automáticamente la integridad documental de actas, hitos y alcance.",
-        "Automaticé el seguimiento del estado de levantamiento de observaciones en +10 proyectos, diseñando un flujo de estados con LangGraph (pendiente → en revisión → levantado → cerrado) que eliminó el rastreo manual en hojas de cálculo.",
+        "Automaticé el seguimiento del estado de levantamiento de observaciones en +10 proyectos con industrias en proceso de transformación digital, diseñando un flujo de estados con LangGraph (pendiente → en revisión → levantado → cerrado) que eliminó el rastreo manual en hojas de cálculo.",
         "Centralicé el seguimiento de indicadores, riesgos y milestones de proyectos académicos y administrativos, desarrollando dashboards en Power BI y MS Project bajo metodologías PMI y Agile/Scrum, mejorando la visibilidad para la toma de decisiones.",
         "Reducí en aproximadamente 30% el tiempo de procesos administrativos manuales, automatizando flujos con Excel VBA, Power Query, Power Apps y Power Automate, y documentando los requerimientos mediante casos de uso, UML y flujogramas.",
       ],

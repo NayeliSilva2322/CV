@@ -97,7 +97,7 @@ CONTENT = {
                 "sub": "Practicante Profesional — Dirección de Proyectos, Facultad de Ingeniería",
                 "bullets": [
                     "Reduje la validación de referencias en informes de <b>~2 horas a ~2 minutos (−98%)</b> con agentes de IA en LangGraph y un RAG sobre pgvector y DeepSeek.",
-                    "Automaticé el seguimiento de observaciones en <b>+10 proyectos</b> con un flujo de estados en LangGraph, eliminando el rastreo manual en hojas de cálculo.",
+                    "Automaticé el seguimiento de observaciones en <b>+10 proyectos</b> con industrias en proceso de transformación digital, con un flujo de estados en LangGraph, eliminando el rastreo manual en hojas de cálculo.",
                     "Desarrollé dashboards en Power BI y MS Project (PMI, Agile/Scrum) para indicadores, riesgos y milestones.",
                     "Reduje <b>~30%</b> el tiempo de procesos administrativos con Excel VBA, Power Query, Power Apps y Power Automate.",
                 ],
@@ -244,7 +244,7 @@ CONTENT = {
                 "sub": "Professional Intern — Project Management Office, Faculty of Engineering",
                 "bullets": [
                     "Cut report reference validation from <b>~2 hours to ~2 minutes (−98%)</b> with LangGraph AI agents and a RAG on pgvector and DeepSeek.",
-                    "Automated issue tracking across <b>10+ projects</b> with a LangGraph state flow, eliminating manual spreadsheet tracking.",
+                    "Automated issue tracking across <b>10+ projects</b> with industrial companies undergoing digital transformation, using a LangGraph state flow, eliminating manual spreadsheet tracking.",
                     "Built Power BI and MS Project dashboards (PMI, Agile/Scrum) for indicators, risks, and milestones.",
                     "Reduced administrative process time by <b>~30%</b> with Excel VBA, Power Query, Power Apps, and Power Automate.",
                 ],

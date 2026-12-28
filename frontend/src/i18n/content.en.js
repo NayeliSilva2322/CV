@@ -132,7 +132,7 @@ export const en = {
       period: "Jan. 2025 – Dec. 2025",
       bullets: [
         "Cut reference- and link-validation time in project reports from ~2 hours to ~2 minutes (98% less) by building AI agents with LangGraph and a pgvector + DeepSeek RAG system to automatically verify the documentary integrity of minutes, milestones, and scope.",
-        "Automated status tracking for observation follow-ups across 10+ projects, designing a state flow with LangGraph (pending → under review → resolved → closed) that eliminated manual tracking in spreadsheets.",
+        "Automated status tracking for observation follow-ups across 10+ projects with industrial companies undergoing digital transformation, designing a state flow with LangGraph (pending → under review → resolved → closed) that eliminated manual tracking in spreadsheets.",
         "Centralized tracking of indicators, risks, and milestones for academic and administrative projects, building Power BI and MS Project dashboards under PMI and Agile/Scrum methodologies, improving visibility for decision-making.",
         "Reduced manual administrative process time by approximately 30%, automating workflows with Excel VBA, Power Query, Power Apps, and Power Automate, and documenting requirements through use cases, UML, and flowcharts.",
       ],
