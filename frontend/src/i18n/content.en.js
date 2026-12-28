@@ -199,7 +199,7 @@ export const en = {
     backLabel: "Back to home",
   },
   projectsUi: {
-    deckHint: "Drag the card, use the arrows, or tap a project. The deck advances on its own.",
+    viewLabel: "Change view",
     prevLabel: "Previous project",
     nextLabel: "Next project",
     seeAllLabel: "See all projects in detail",

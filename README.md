@@ -1,53 +1,46 @@
-# Portfolio — Cyndi Silva Abanto
+# Cyndi Silva Abanto · Portfolio
 
-Portfolio profesional (AI Engineer / Data Scientist) construido en React +
-Vite, Y conectado con un base y RAG
-## Estructura del repositorio
+**AI Analytics Engineer · Data Scientist · Sistemas agénticos**
 
-```
-portfolio-cyndi/
-├── frontend/          
-│   ├── public/
-│   │   └── cv/        <- Coloca aquí tu CV en PDF
-│   ├── src/
-│   │   ├── assets/projects/   
-│   │   ├── components/
-│   │   │   ├── layout/       
-│   │   │   ├── sections/      
-│   │   │   │                     
-│   │   │   └── ui/             
-│   │   ├── pages/              
-│   │   ├── i18n/                 
-│   │   ├── context/               
-│   │   ├── hooks/                 
-│   │   ├── data/               
-│   │   ├── services/ragApi.js  
-│   │   └── styles/             
-│   ├── package.json
-│   ├── vite.config.js
-│   └── vercel.json
-└── rag-backend/        
-    ├── app/             
-    ├── README.md        
-    └── .env.example
-```
+Portfolio interactivo y bilingüe (ES/EN) que reúne mi experiencia, mis proyectos de inteligencia artificial y mi investigación. En lugar de una página larga, el perfil se recorre como un grafo: cada nodo es una parte de mi trabajo.
 
-Separar `frontend/` y `rag-backend/` en carpetas independientes permite:
-- Desplegar el frontend en Vercel sin arrastrar el backend ni Docker.
-- Desplegar el backend donde prefieras (Railway, Render, Fly.io, VPS, etc.).
-- Desarrollar y versionar el RAG de forma completamente independiente.
+**[Ver el portfolio →](https://cv-lovat-tau.vercel.app/)**
 
-## Asistente del portfolio (FAQ guiado)
+![Sección Proyectos: el grafo del perfil junto al carrete de proyectos](docs/proyectos.webp)
 
-El chat flotante funciona sin backend: responde con un flujo de preguntas
-frecuentes secuenciales definido en `frontend/src/data/chatFaq.js` (ES/EN).
-Cada respuesta sugiere las siguientes preguntas; las preguntas escritas se
-resuelven por palabras clave. Si configuras `VITE_RAG_API_URL`, las preguntas
-que no coincidan con el FAQ se envían al backend RAG.
+## Sobre mí
 
-## Regenerar el CV en PDF
+Soy bachiller en Ingeniería Industrial y de Sistemas por la Universidad de Piura y tengo alrededor de 2 años de experiencia en IA generativa, sistemas agénticos y Computer Vision. Hoy desarrollo soluciones de IA multimodal y automatización inteligente en World Textile Sourcing (WTS), en Lima.
 
-```bash
-pip install reportlab
-python cv-generator/build_cv.py   # edita el contenido en cv-generator/cv_content.py
-```
+Mi investigación en Computer Vision y Deep Learning, financiada por PROCIENCIA (CONCYTEC), se presentó en LatinX in AI @ CVPR 2026 y WiCV @ ECCV 2026.
+
+## Proyectos destacados
+
+| Proyecto | De qué trata | Tecnologías |
+|---|---|---|
+| **PiuraNet** | Predicción de lluvias a corto plazo con radar meteorológico | PyTorch, Airflow, MLflow |
+| **[Agente de soporte multimodal](https://github.com/NayeliSilva2322/customer-support-ai-agent)** | Triaje, diagnóstico y respuesta a consultas con texto e imagen | Gemini, RAG, FastAPI, Docker |
+| **[RAG para documentos legales](https://github.com/NayeliSilva2322/mi_asesor_legal_rag)** | Consulta de expedientes con respuestas y fuentes trazables | pgvector, LoRA, FastAPI |
+| **[Phishing y smishing](https://github.com/NayeliSilva2322/phishing_smishing_CNSA)** | Detección de fraude en URLs, correos y SMS | BERT, XGBoost, MLflow |
+| **BioSpace** | Clasificación y búsqueda de literatura de biología espacial, para NASA Space Apps | SciBERT, pgvector, Azure |
+| **[Acústica marina en Galápagos](https://github.com/NayeliSilva2322/audio_sala26)** | Análisis del paisaje sonoro submarino con audio sin etiquetar | Perch 2.0, UMAP |
+| **[Conteo de personas](https://github.com/NayeliSilva2322/count_people)** | Detección y conteo de personas en escenas densas | YOLO, OpenCV |
+| **[Churn de clientes](https://github.com/NayeliSilva2322/Customer_Evaluation_Analysis)** | Predicción de cancelaciones y las variables que las explican | Scikit-learn, XGBoost |
+
+## La experiencia
+
+- **Grafo del perfil:** proyectos, experiencia, skills, investigación, voluntariado y contacto, conectados en un mapa que se puede explorar y arrastrar.
+- **Galería de proyectos:** un carrete sincronizado con el grafo. Al avanzar se enciende el nodo del proyecto, y al tocar un nodo el carrete va hasta él. También hay vista en mosaico y detalle de cada proyecto.
+- **Esfera de skills:** las tecnologías que uso, en una esfera que se puede girar y filtrar.
+- **Asistente:** un chat que responde preguntas frecuentes sobre mi perfil, preparado para conectarse a un servicio RAG.
+- **Para todos:** se adapta a celular, tablet y escritorio, se puede usar con teclado y respeta la preferencia de movimiento reducido.
+
+## Construido con
+
+React · Vite · GSAP · Three.js · React Router · desplegado en Vercel
+
+El CV en PDF y Word se genera con Python (ReportLab) y Node.js.
+
+## Contacto
+
+[LinkedIn](https://www.linkedin.com/in/cyndi-nayeli-silva-abanto/) · [GitHub](https://github.com/NayeliSilva2322) · [nabanto18@gmail.com](mailto:nabanto18@gmail.com)

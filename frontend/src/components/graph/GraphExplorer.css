@@ -294,21 +294,10 @@
 
 /* ---- Ajustes de los componentes dentro del panel (container queries) ---- */
 @container (max-width: 640px) {
-  .deck-layout,
   .sphere-layout,
   .about__grid,
   .contact-cv__grid {
     grid-template-columns: 1fr !important;
-  }
-
-  .deck__card {
-    width: calc(100% - 110px);
-  }
-
-  .deck__side {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
   }
 
   .sphere {
@@ -437,10 +426,14 @@
   .gx__edge--leaf { animation: none; }
 }
 
-/* El mazo de proyectos dentro del panel, más compacto */
-.gx__panel .deck__card { top: 44px; }
-.gx__panel .deck__visual { height: 150px; }
-.gx__panel .deck__desc { -webkit-line-clamp: 3; }
+/* Rama encendida: crece mientras su contenido está al frente */
+.gx__node--leaf .gx__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), fill 0.25s ease, stroke 0.25s ease;
+}
+.gx__node--leaf.gx__node--focus .gx__dot { transform: scale(1.6); fill: var(--accent-orange); stroke: var(--accent-orange); }
+.gx__node--leaf.gx__node--focus .gx__label { fill: var(--text-primary); font-weight: 600; }
 
 /* 3.er nivel: herramienta elegida en la esfera */
 .gx__node--tool { cursor: default; }
@@ -650,12 +643,7 @@
   }
 }
 
-/* Pantallas bajas (laptops de 720–800px de alto): el mazo cabe con su navegación */
+/* Pantallas bajas (laptops de 720–800px de alto) */
 @media (min-width: 901px) and (max-height: 820px) {
-  .gx__panel .deck__visual { height: 110px; }
-  .gx__panel .deck__desc { -webkit-line-clamp: 2; }
-  .gx__panel .deck__card { top: 34px; }
-  .gx__panel .deck__caption,
-  .gx__panel .deck__hint { display: none; }
   .gx__panel-body { padding-top: 1rem; padding-bottom: 1rem; }
 }

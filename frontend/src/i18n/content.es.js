@@ -194,7 +194,7 @@ export const es = {
     backLabel: "Volver al inicio",
   },
   projectsUi: {
-    deckHint: "Arrastra la tarjeta, usa las flechas o toca un proyecto. El mazo avanza solo.",
+    viewLabel: "Cambiar vista",
     prevLabel: "Proyecto anterior",
     nextLabel: "Siguiente proyecto",
     seeAllLabel: "Ver todos los proyectos con detalle",

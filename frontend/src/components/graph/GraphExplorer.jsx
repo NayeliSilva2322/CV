@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useI18n } from "../../i18n";
-import ProjectDeck from "../sections/ProjectDeck";
+import ProjectGallery from "../sections/ProjectGallery";
 import Experience from "../sections/Experience";
 import SkillSphere from "../sections/SkillSphere";
 import Research from "../sections/Research";
@@ -26,8 +26,10 @@ const CY = 300;
 const R_HUB = 150;
 const R_BRANCH = 195; // las ramas salen en abanico desde su tema
 
+const LEAN = 0.18; // cuánto gira el grafo para acercar el proyecto activo
+
 const PANELS = {
-  proyectos: ProjectDeck,
+  proyectos: ProjectGallery,
   experiencia: Experience,
   skills: SkillSphere,
   investigacion: Research,
@@ -41,6 +43,12 @@ export default function GraphExplorer({ active = true, onBack }) {
   const [hub, setHub] = useState("proyectos");
   const [focus, setFocus] = useState(null);
   const [hover, setHover] = useState(null);
+  // Galería de proyectos: qué proyecto pide el grafo y cuál está activo en el carrete
+  const [request, setRequest] = useState(null);
+  const [project, setProject] = useState(0);
+  const lean = useRef({ value: 0 }); // giro extra del grafo que sigue al carrete
+  const graphRef = useRef(null);
+  const wheelRef = useRef(null);
   // Herramienta elegida en la esfera de Skills: { label, gi } (3.er nivel del grafo)
   const [skill, setSkill] = useState(null);
   const svgRef = useRef(null);
@@ -112,7 +120,7 @@ export default function GraphExplorer({ active = true, onBack }) {
   }, []);
 
   const posOf = useCallback((node, time) => {
-    const a = node.base - angle.current.value;
+    const a = node.base - angle.current.value - lean.current.value;
     let x;
     let y;
     if (node.kind === "tool") {
@@ -179,8 +187,15 @@ export default function GraphExplorer({ active = true, onBack }) {
   }, [graph, posOf, active]);
 
   // ---- Selección: girar el grafo para acercar el tema elegido al panel ----
-  const select = useCallback((hubId, leafIndex = null, fromUser = true) => {
+  const select = useCallback((hubId, leafIndex = null, fromUser = true, open = false) => {
     if (hubId !== "skills") setSkill(null);
+    if (hubId === "proyectos") {
+      setRequest((r) => ({ index: leafIndex, open, id: (r?.id || 0) + 1 }));
+      // rama de un tema ya abierto: el carrete lleva el movimiento
+      if (hub === "proyectos" && leafIndex != null) return;
+    } else {
+      gsap.to(lean.current, { value: 0, duration: 1.1, ease: "expo.inOut", overwrite: true });
+    }
     setHub(hubId);
     setFocus(leafIndex);
     announceHub(hubId);
@@ -199,7 +214,35 @@ export default function GraphExplorer({ active = true, onBack }) {
     if (fromUser && window.matchMedia("(max-width: 900px)").matches) {
       panelRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
+  }, [graph, hub]);
+
+  // El carrete de proyectos mueve el grafo: el nodo activo se acerca al panel
+  const onProgress = useCallback((pos, smooth = false) => {
+    const list = graph.nodes.filter((n) => n.kind === "leaf" && n.hub === "proyectos");
+    const i = Math.min(Math.floor(pos), list.length - 1);
+    const a = list[i].off;
+    const b = (list[i + 1] || list[i]).off;
+    const value = (a + (b - a) * (pos - i)) * LEAN;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (smooth && !reduce) gsap.to(lean.current, { value, duration: 0.6, ease: "power3.out", overwrite: true });
+    else { gsap.killTweensOf(lean.current); lean.current.value = value; }
   }, [graph]);
+
+  // Con el cursor sobre el grafo, la rueda del mouse recorre los proyectos
+  useEffect(() => {
+    const el = graphRef.current;
+    if (!el) return undefined;
+    const onWheel = (e) => {
+      if (!wheelRef.current || e.ctrlKey) return;
+      e.preventDefault();
+      wheelRef.current(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
+  const openFromPanel = useCallback((hubId, i = null) => select(hubId, i, true, true), [select]);
+  const lit = hub === "proyectos" ? project : focus; // rama encendida
 
   // Un clic fuera de la esfera / del filtro quita la herramienta elegida
   useEffect(() => {
@@ -236,7 +279,7 @@ export default function GraphExplorer({ active = true, onBack }) {
       const left = el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2;
       row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
     });
-  }, [hub, focus]);
+  }, [hub, lit]);
 
   // Transición del panel al cambiar de tema
   useEffect(() => {
@@ -318,7 +361,7 @@ export default function GraphExplorer({ active = true, onBack }) {
         </div>
         <div className="gx__chips-row gx__chips-row--leaves" key={hub}>
           {graph.leaves[hub].map((label, i) => (
-            <button key={label} type="button" className={`gx__leafchip${focus === i ? " gx__leafchip--on" : ""}`} onClick={() => select(hub, i)}>
+            <button key={label} type="button" className={`gx__leafchip${lit === i ? " gx__leafchip--on" : ""}`} onClick={() => select(hub, i)}>
               {label}
             </button>
           ))}
@@ -326,7 +369,7 @@ export default function GraphExplorer({ active = true, onBack }) {
       </nav>
 
       <div className="gx__layout">
-        <div className="gx__graph">
+        <div className="gx__graph" ref={graphRef}>
           <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} className="gx__svg" role="group" aria-label={t.graph.ariaLabel} style={{ "--lk": lk }}>
             <defs>
               <radialGradient id="gx-glow" cx="50%" cy="50%" r="50%">
@@ -348,7 +391,7 @@ export default function GraphExplorer({ active = true, onBack }) {
             ))}
 
             {graph.nodes.filter((n) => (n.kind !== "leaf" && n.kind !== "tool") || n.hub === hub).map((n) => {
-              const selectedLeaf = n.kind === "leaf" && n.hub === hub && n.index === focus;
+              const selectedLeaf = n.kind === "leaf" && n.hub === hub && n.index === lit;
               const cls = [
                 "gx__node",
                 `gx__node--${n.kind}`,
@@ -416,7 +459,11 @@ export default function GraphExplorer({ active = true, onBack }) {
             <Panel
               embedded
               focus={focus}
-              onOpen={select}
+              onOpen={openFromPanel}
+              request={request}
+              onProgress={onProgress}
+              onActive={setProject}
+              wheelRef={wheelRef}
               skill={skill?.label || null}
               onPickSkill={(label, gi) => setSkill({ label, gi })}
               onClearSkill={() => setSkill(null)}
