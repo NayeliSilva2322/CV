@@ -21,23 +21,58 @@ function fib(i, n) {
   return [Math.cos(a) * r, y, Math.sin(a) * r];
 }
 
-// Posición de reposo de cada nodo en la nube (radio 1)
+const unit3 = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
+
+// Reparte puntos sobre una esfera: se repelen entre sí hasta quedar parejos
+function spread(points) {
+  let pts = points.map(unit3);
+  for (let step = 0; step < 200; step += 1) {
+    pts = pts.map((p, i) => {
+      const f = [0, 0, 0];
+      pts.forEach((q, k) => {
+        if (k === i) return;
+        const d = p.map((v, a) => v - q[a]);
+        const l = Math.hypot(...d);
+        d.forEach((v, a) => { f[a] += v / l ** 3; });
+      });
+      return unit3(p.map((v, a) => v + 0.04 * f[a]));
+    });
+  }
+  return pts;
+}
+
+// Corona de ramas alrededor de la dirección de su tema
+function crown(d, count, turn) {
+  const u = unit3([d[2], 0, -d[0]]);
+  const v = [d[1] * u[2], d[2] * u[0] - d[0] * u[2], -d[1] * u[0]];
+  const open = count > 7 ? 0.5 : count > 4 ? 0.46 : 0.38;
+  return Array.from({ length: count }, (_, i) => {
+    const a = (i / count) * Math.PI * 2 + turn;
+    return d.map((c, k) => (c * Math.cos(open) + (u[k] * Math.cos(a) + v[k] * Math.sin(a)) * Math.sin(open)) * 1.06);
+  });
+}
+
+// Posición fija de cada nodo en la nube (radio 1). Se calcula una sola vez y
+// siempre da lo mismo: los temas parejos alrededor de Cyndi y sus ramas afuera.
 function place(graph, hubIds) {
   const home = { root: [0, 0, 0] };
-  hubIds.forEach((hid, h) => {
-    const d = fib(h, hubIds.length);
-    home[hid] = d.map((v) => v * 0.6);
-    const leaves = graph.nodes.filter((n) => n.kind === "leaf" && n.hub === hid);
-    // dos ejes perpendiculares a la dirección del tema
-    const l = Math.hypot(d[0], d[2]);
-    const u = [d[2] / l, 0, -d[0] / l];
-    const v = [d[1] * u[2], d[2] * u[0] - d[0] * u[2], -d[1] * u[0]];
-    const open = leaves.length > 5 ? 0.52 : 0.4;
-    leaves.forEach((n, i) => {
-      const a = (i / leaves.length) * Math.PI * 2 + h;
-      home[n.id] = d.map((c, k) => (c * Math.cos(open) + (u[k] * Math.cos(a) + v[k] * Math.sin(a)) * Math.sin(open)) * 1.05);
+  const dirs = spread(hubIds.map((_, h) => fib(h, hubIds.length)));
+  hubIds.forEach((hid, h) => { home[hid] = dirs[h].map((v) => v * 0.62); });
+  const counts = hubIds.map((hid) => graph.nodes.filter((n) => n.kind === "leaf" && n.hub === hid).length);
+  const crowns = dirs.map((d, h) => crown(d, counts[h], h));
+  // cada corona gira hasta quedar lo más lejos posible de las vecinas
+  for (let pass = 0; pass < 3; pass += 1) {
+    dirs.forEach((d, h) => {
+      const others = crowns.flatMap((c, k) => (k === h ? [] : c));
+      let best = -1;
+      for (let k = 0; k < 24; k += 1) {
+        const c = crown(d, counts[h], (k / 24) * ((Math.PI * 2) / counts[h]));
+        const room = Math.min(...c.flatMap((p) => others.map((q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]))));
+        if (room > best) { best = room; crowns[h] = c; }
+      }
     });
-  });
+  }
+  hubIds.forEach((hid, h) => crowns[h].forEach((p, i) => { home[`${hid}:${i}`] = p; }));
   const tool = graph.nodes.find((n) => n.kind === "tool");
   if (tool) home.tool = home[tool.parent].map((v) => v * 1.22);
   return home;
@@ -50,7 +85,7 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
   const body = useRef({}); // estado animado de cada nodo: x, y, escala, opacidad
   const live = useRef({});
   live.current = { hub, lit, hits, onPick };
-  const cam = useRef({ yaw: 0.5, pitch: -0.18, toYaw: 0.5, toPitch: -0.18, zoom: 1, near: 1, grow: 0, at: [0, 0, 0], key: "", cx: null, cy: null });
+  const cam = useRef({ yaw: 1.3, pitch: -0.24, toYaw: 1.3, toPitch: -0.24, zoom: 1, near: 1, grow: 0, at: [0, 0, 0], key: "", cx: null, cy: null });
 
   // Al abrir la pantalla, la nube crece desde el centro
   useEffect(() => {
@@ -105,7 +140,7 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
       const flat = Math.hypot(p[0], p[2]);
       const yaw = Math.atan2(-p[0], p[2]) + aside;
       c.toYaw = c.yaw + mod(yaw - c.yaw + Math.PI, Math.PI * 2) - Math.PI;
-      c.toPitch = Math.atan2(p[1], flat);
+      c.toPitch = Math.atan2(p[1], flat) * (aside ? 0.6 : 1);
       vx = 0; vy = 0;
     };
     const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
