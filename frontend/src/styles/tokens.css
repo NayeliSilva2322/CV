@@ -65,6 +65,7 @@
 
   /* ---- Movimiento ---- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --move: 0.7s; /* un solo ritmo: panel, buscador, textos y cámara */
 }
 
 /* Negro neón: los colores de la primera versión del sitio */

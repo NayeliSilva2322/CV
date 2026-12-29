@@ -31,7 +31,7 @@ Mi investigación en Computer Vision y Deep Learning, financiada por PROCIENCIA 
 
 - **Grafo del perfil:** proyectos, experiencia, skills, investigación, voluntariado y contacto en una nube 3D al centro de la pantalla. Se gira, se busca y, al presionar un nodo, muestra sus conexiones y abre su panel.
 - **Galería de proyectos:** un carrete sincronizado con el grafo. Al avanzar se enciende el nodo del proyecto, y al tocar un nodo el carrete va hasta él. Cada proyecto tiene su propia vista de detalle.
-- **Esfera de skills:** las tecnologías que uso, en una esfera que gira y enciende en el grafo el tema que pasa al frente.
+- **Skills con evidencia:** cada herramienta muestra en qué proyectos, puestos y estudios la usé, y los enciende en el grafo.
 - **Asistente:** un chat que responde preguntas frecuentes sobre mi perfil, preparado para conectarse a un servicio RAG.
 - **Para todos:** se adapta a celular, tablet y escritorio, se puede usar con teclado y respeta la preferencia de movimiento reducido.
 

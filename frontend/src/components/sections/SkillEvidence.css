@@ -1,0 +1,47 @@
+/* Skills con evidencia: palabras y aire. Lo elegido toma el acento. */
+.sk ul, .sk ol { margin: 0; padding: 0; list-style: none; }
+.sk__head { animation: sk-in var(--move) var(--ease-out) both; }
+.sk__head h4 { font-size: 1.35rem; font-weight: 500; margin-bottom: 1.6rem; }
+
+.sk__tool {
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  text-align: left;
+  transition: color 0.25s ease;
+}
+.sk__tool.is-plain { cursor: default; color: var(--text-muted); }
+.sk__tool.is-on { color: var(--accent-orange); }
+
+.sk .sk__core { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+.sk .sk__more { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin-top: 1.1rem; }
+
+.sk__tool--core {
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 6cqw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+/* con una elegida, las demás dan un paso atrás */
+.sk__head:has(.is-on) .sk__tool--core:not(.is-on) { color: var(--text-muted); }
+
+.sk__proof { margin-top: 2.2rem; }
+.sk__proof h5 { margin: 0 0 0.3rem; font: 400 var(--fs-small)/1.4 var(--font-body); color: var(--text-muted); }
+.sk__proof li { animation: sk-in var(--move) var(--ease-out) both; }
+.sk__item { display: grid; gap: 0.1rem; width: 100%; padding: 0.85rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
+.sk__proof li:last-child .sk__item { border-bottom: 0; }
+.sk__title { line-height: 1.4; color: var(--text-primary); transition: color 0.25s ease; }
+.sk__meta { font-size: var(--fs-micro); color: var(--text-muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .sk__tool:not(:disabled):hover, .sk__item:hover .sk__title { color: var(--accent-orange); }
+}
+.sk :focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 3px; }
+@keyframes sk-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 900px) { .sk__tool { min-height: 44px; } }

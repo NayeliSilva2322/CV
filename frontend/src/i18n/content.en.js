@@ -99,7 +99,7 @@ export const en = {
     certificationsLabel: "Certifications",
   },
 
-  skillsUi: { dragHint: "Drag to spin · tap a tool" },
+  skillsUi: { whereAll: "Where I apply it", whereTool: "Where I used", project: "Project", job: "Experience", volunteer: "Volunteering", study: "Education" },
 
   experienceUi: { showMore: "Show more achievements", showLess: "Show less" },
 
@@ -219,8 +219,16 @@ export const en = {
   },
 
   graph: {
+    // Nombres cortos de las ramas, en el mismo orden que cada lista
+    short: {
+      proyectos: ["PiuraNet", "Multimodal support", "Legal RAG", "Phishing & smishing", "BioSpace", "Marine acoustics", "People counting", "Customer churn"],
+      experiencia: ["AI Analytics · WTS", "Research · Ramón Múgica", "Projects · UDEP", "Teaching · UDEP"],
+      skills: ["AI & agents", "ML & vision", "Data & cloud", "Software & APIs", "MLOps", "Management"],
+      investigacion: ["LatinX in AI · CVPR", "WiCV · ECCV", "Travel Grant · CVPR", "Sala'26", "PROCIENCIA", "PhawAI", "TaReCDa", "IEEE"],
+      voluntariado: ["My Agents LATAM", "Aspire Institute", "Lalaquiz Project"],
+    },
     title: "Explore my profile",
-    hint: "Tap a node to open it · drag to rotate",
+    hint: "Tap a node to open it",
     ariaLabel: "Profile graph",
     backLabel: "Back to overview",
     allLabel: "See the whole graph",
@@ -233,9 +241,6 @@ export const en = {
     closeLabel: "Close panel",
     prevLabel: "Previous",
     nextLabel: "Next",
-    levelTopic: "Topic",
-    levelDetail: "Detail",
-    levelLink: "Related",
   },
 
   volunteering: [
