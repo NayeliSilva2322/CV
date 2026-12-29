@@ -12,8 +12,7 @@ import "./ProjectGallery.css";
 // - En una columna (celular, tablet o panel angosto) es una lista vertical.
 // - Con "reducir movimiento": sin inercia ni viajes de imágenes.
 
-const ACCENTS = { radar: "var(--accent-sky)", space: "#a48bff", legal: "var(--signal-amber)", agent: "#3ddc97", shield: "var(--accent-soft)", people: "var(--tone-warm)", wave: "#8be0c0", chart: "var(--accent-orange)" };
-const accentOf = (p) => ({ "--accent": ACCENTS[p.visual] || "var(--accent-sky)" });
+const accentOf = () => ({ "--accent": "var(--accent-sky)" }); // un solo acento en todo el sitio
 const SCALES = [1, 0.66, 0.34, 0.2]; // tamaño según la distancia al centro
 const GAP = 16;
 const RATIO = 1.6;

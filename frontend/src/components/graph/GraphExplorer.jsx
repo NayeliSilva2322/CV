@@ -143,7 +143,9 @@ export default function GraphExplorer({ active = true, onBack }) {
   const select = useCallback((hubId, leafIndex = null, fromUser = true, open = false) => {
     if (hubId !== "skills") setSkill(null);
     setRequest((r) => ({ index: leafIndex, open, id: (r?.id || 0) + 1 }));
-    if (hub !== hubId || !LINKED.includes(hubId)) {
+    // Reabrir el mismo tema sin elegir rama: sigue donde se quedó
+    const resume = leafIndex == null && shown === hubId;
+    if (!resume && (hub !== hubId || !LINKED.includes(hubId))) {
       progress.current = leafIndex ?? 0;
       setFocus(leafIndex);
       setCurrent((c) => ({ ...c, [hubId]: leafIndex ?? 0 }));
@@ -155,7 +157,7 @@ export default function GraphExplorer({ active = true, onBack }) {
     if (fromUser && oneColumn() && (leafIndex == null || hub !== hubId || hubId === "skills")) {
       setTimeout(() => panelRef.current?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }), 60);
     }
-  }, [hub]);
+  }, [hub, shown]);
 
   const closePanel = useCallback(() => {
     if (hub && panelRef.current?.contains(document.activeElement)) {
@@ -299,7 +301,7 @@ export default function GraphExplorer({ active = true, onBack }) {
 
         <div className="gx__top">
           {onBack && (
-            <button type="button" className="gx__back" onClick={onBack}><Icon d={BACK} />{ui.backLabel}</button>
+            <button type="button" className="gx__back" onClick={onBack} aria-label={ui.backLabel} title={ui.backLabel}><Icon d={BACK} /></button>
           )}
           <div className="gx__find" role="search">
             <div className="gx__find-box">
@@ -327,11 +329,6 @@ export default function GraphExplorer({ active = true, onBack }) {
         <div className="gx__foot">
           <h2 id="gx-title">{ui.title}</h2>
           <p>{ui.hint}</p>
-          <ul className="gx__legend">
-            <li className="gx__key gx__key--hub">{ui.levelTopic}</li>
-            <li className="gx__key gx__key--leaf">{ui.levelDetail}</li>
-            <li className="gx__key gx__key--link">{ui.levelLink}</li>
-          </ul>
         </div>
 
       </div>

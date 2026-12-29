@@ -20,7 +20,7 @@ export default function SkillEvidence({ request = null, skill = null, onPickSkil
   useEffect(() => {
     if (!request || request.id === last.current) return;
     last.current = request.id;
-    setActive(request.index ?? 0);
+    if (request.index != null) setActive(request.index);
     onPickSkill?.(null);
     rootRef.current?.closest(".gx__panel-body")?.scrollTo({ top: 0 });
   }, [request, onPickSkill]);
@@ -58,7 +58,6 @@ export default function SkillEvidence({ request = null, skill = null, onPickSkil
           onClick={() => onPickSkill?.(on ? null : { label: name, gi: active, nodes: proof[name].map(idOf) })}
         >
           {name}
-          {n > 0 && <span className="sk__n" aria-label={`${n} ${n === 1 ? ui.useOne : ui.useMany}`}>{n}</span>}
         </button>
       </li>
     );
@@ -70,7 +69,6 @@ export default function SkillEvidence({ request = null, skill = null, onPickSkil
     <section className="section sk" ref={rootRef}>
       <header key={active} className="sk__head">
         <h4>{group.category}</h4>
-        <p>{group.note}</p>
         <ul className="sk__core">{group.core.map((s) => tool(s, true))}</ul>
         <ul className="sk__more">{group.items.map((s) => tool(s, false))}</ul>
       </header>
@@ -81,10 +79,8 @@ export default function SkillEvidence({ request = null, skill = null, onPickSkil
           {shown.map((e) => (
             <li key={idOf(e)}>
               <button type="button" className="sk__item" onClick={() => onOpen?.(e.hub, e.index)}>
-                <span className="sk__kind">{kinds[e.hub]}</span>
                 <span className="sk__title">{e.title}</span>
-                <span className="sk__meta">{e.meta}</span>
-                {e.text && <span className="sk__text">{e.text}</span>}
+                <span className="sk__meta">{e.meta || kinds[e.hub]}</span>
               </button>
             </li>
           ))}

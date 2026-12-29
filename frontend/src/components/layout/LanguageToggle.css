@@ -8,17 +8,13 @@
   gap: 0.4rem;
   padding: 0.4rem 0.55rem;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(var(--surface-rgb), 0.85);
-  backdrop-filter: blur(8px);
+  border: 1px solid transparent;
+  background: none;
   color: var(--text-muted);
   transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
 
-.lang-toggle:hover {
-  transform: translateY(-1px);
-  border-color: var(--accent-sky);
-}
+.lang-toggle:hover .lang-toggle__opt { color: var(--text-primary); }
 
 .lang-toggle__opt {
   font-family: var(--font-mono);
@@ -30,9 +26,7 @@
 }
 
 .lang-toggle__opt--active {
-  color: var(--on-accent);
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--accent-sky), var(--accent-orange));
+  color: var(--text-primary);
 }
 
 .lang-toggle__sep {

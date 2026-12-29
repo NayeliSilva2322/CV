@@ -10,7 +10,7 @@ import { PALETTE_EVENT, readColor } from "../../styles/palette";
 // Los nodos son botones reales (teclado y lector de pantalla); las líneas y los
 // puntos que viajan se dibujan en un canvas detrás.
 
-const SIZE = { root: 120, hub: 50, leaf: 20, tool: 24 }; // px a escala 1
+const SIZE = { root: 120, hub: 44, leaf: 9, tool: 12 }; // px a escala 1
 // Un ícono por tema (trazo de 24 × 24)
 const ICONS = {
   proyectos: "M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5",
@@ -238,24 +238,24 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         const s = state[n.id] || (state[n.id] = { o: 0, m: 1 });
 
         // Lo único propio de cada nodo es cuánto se enciende
-        let o = n.kind === "root" ? 1 : 0.3 + depth * 0.7;
-        let near = n.kind !== "leaf" || depth > 0.52;
+        let o = n.kind === "root" ? 1 : n.kind === "hub" ? 0.45 + depth * 0.55 : 0.12 + depth * 0.5;
+        let near = n.kind === "hub"; // solo se nombran los temas; el retrato habla por sí mismo
         let pri = (n.kind === "root" ? -3 : n.kind === "hub" ? -2 : 0) - z * 0.5;
         let m = 1;
         if (h) {
           const family = n.hub === h;
           const match = !found || n.kind !== "leaf" || found.has(n.id);
           const read = n.kind === "leaf" && n.index === on;
-          near = n.id === "root" || (family && match);
-          o = n.id === "root" ? 1 : family ? (match ? 1 : 0.35) : n.kind === "hub" ? 0.28 : 0.13;
+          near = family && match;
+          o = n.id === "root" ? 1 : family ? (match ? 1 : 0.35) : n.kind === "hub" ? 0.14 : 0.04;
           pri = n.id === h ? -9 : n.kind === "tool" ? -8.5 : family && read ? -8 : n.id === "root" ? -7 : -z;
-          if (family && read) m = 1.3;
+          if (family && read) m = 1.35;
         } else if (found) {
           const parent = n.kind === "hub" && [...found].some((id) => id.startsWith(`${n.id}:`));
-          near = found.has(n.id) || parent || n.id === "root";
-          o = found.has(n.id) ? 1 : parent || n.id === "root" ? 0.75 : 0.07;
+          near = found.has(n.id) || parent;
+          o = found.has(n.id) ? 1 : parent || n.id === "root" ? 0.75 : 0.03;
           pri = found.has(n.id) ? -5 - z : -z;
-          if (found.has(n.id)) m = 1.25;
+          if (found.has(n.id)) m = 1.3;
         }
         if (mine?.has(n.id) && !(h && found && !found.has(n.id) && n.kind === "leaf")) {
           near = true;
@@ -303,20 +303,22 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
           && !used.some((u) => box[0] < u[2] && box[2] > u[0] && box[1] < u[3] && box[3] > u[1]);
         if (show) used.push(box);
         el.classList.toggle("gn--quiet", !show);
-        if (goal[n.id].o > 0.5) used.push([x - s.r, c.cy + s.y - s.r, x + s.r, c.cy + s.y + s.r]);
+        if (goal[n.id].o > 0.5) {
+          const k = n.kind === "root" ? 0.8 : 1; // el retrato es redondo: sus esquinas quedan libres
+          used.push([x - s.r * k, c.cy + s.y - s.r * k, x + s.r * k, c.cy + s.y + s.r * k]);
+        }
       });
 
       g.clearRect(0, 0, W, H);
 
       // Relaciones entre temas: curvas punteadas que rodean la nube
       g.lineCap = "round";
-      g.setLineDash([0.5, 6]);
       graph.links.forEach(({ a, b }, i) => {
         const p = state[a];
         const q = state[b];
         const on2 = from && (a === from || b === from);
         const both = found && !h && [a, b].every((id) => found.has(id) || !id.includes(":"));
-        const alpha = Math.min(p.o, q.o) * (on2 ? 0.95 : h || (found && !both) ? 0 : hover ? 0.08 : both ? 0.55 : 0.2);
+        const alpha = Math.min(p.o, q.o) * (on2 ? 0.5 : h || (found && !both) ? 0 : both ? 0.4 : 0); // en reposo no se dibujan
         if (alpha < 0.02) return;
         const mid = mix(home[a], home[b], 0.5);
         const l = Math.hypot(...mid);
@@ -351,15 +353,9 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         fade.addColorStop(0, `rgba(${LILAC}, ${(alpha * k1).toFixed(3)})`);
         fade.addColorStop(1, `rgba(${LILAC}, ${(alpha * k2).toFixed(3)})`);
         g.strokeStyle = fade;
-        g.lineWidth = on2 ? 1.8 : 1.2;
+        g.lineWidth = 1;
         g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(bend[0], bend[1], x2, y2); g.stroke();
-        if (!on2 || reduce) return;
-        const u = (clock * 0.22 + i * 0.21) % 1;
-        const w = 1 - u;
-        g.fillStyle = `rgba(${LILAC}, 1)`;
-        g.beginPath(); g.arc(w * w * x1 + 2 * w * u * bend[0] + u * u * x2, w * w * y1 + 2 * w * u * bend[1] + u * u * y2, 2.6, 0, 7); g.fill();
       });
-      g.setLineDash([]);
 
       // Líneas de cada tema con sus ramas, y puntos que viajan
       graph.edges.forEach((e, i) => {
@@ -368,7 +364,8 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         if (!a || !b) return;
         const root = e.a === "root";
         const family = h && e.hub === h;
-        const alpha = Math.min(a.o, b.o) * (family ? 0.75 : h ? 0.2 : found ? (root ? 0.25 : 0.6) : root ? 0.42 : 0.3);
+        const lead = e.b === "tool" || (family && e.b === `${h}:${on}`);
+        const alpha = lead ? Math.min(a.o, b.o) * 0.9 : Math.min(a.o, b.o) * (family ? 0.4 : h ? 0 : found ? (root ? 0.12 : 0.45) : root ? 0.28 : 0.16);
         if (alpha < 0.02) return;
         const gold = e.b === "tool" || (family && e.b === `${h}:${on}`);
         const x1 = c.cx + a.x;
@@ -376,15 +373,13 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         g.strokeStyle = `rgba(${gold ? GOLD : PINK}, ${alpha.toFixed(3)})`;
-        g.lineWidth = gold ? 2 : root ? 2.2 : 1.1; // Cyndi-tema más gruesa que tema-rama
+        g.lineWidth = gold ? 1.6 : 1;
         g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 + dx, y1 + dy); g.stroke();
-        if (reduce || !(family || found || root)) return;
-        const dots = family ? 3 : 1;
-        g.fillStyle = `rgba(${GOLD}, ${Math.min(1, alpha * 1.6).toFixed(3)})`;
-        for (let k = 0; k < dots; k += 1) {
-          const u = (clock * (family ? 0.24 : 0.12) + k / dots + i * 0.17) % 1;
-          g.beginPath(); g.arc(x1 + dx * u, y1 + dy * u, family ? 2.4 : 1.8, 0, 7); g.fill();
-        }
+        // un solo punto viaja, y solo hacia lo que se está leyendo
+        if (reduce || !gold) return;
+        const u = (clock * 0.28) % 1;
+        g.fillStyle = `rgba(${GOLD}, ${Math.sin(u * Math.PI).toFixed(3)})`;
+        g.beginPath(); g.arc(x1 + dx * u, y1 + dy * u, 2.2, 0, 7); g.fill();
       });
       raf = requestAnimationFrame(frame);
     };

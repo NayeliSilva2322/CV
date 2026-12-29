@@ -99,7 +99,7 @@ export const en = {
     certificationsLabel: "Certifications",
   },
 
-  skillsUi: { whereAll: "Where I apply it", whereTool: "Where I used", useOne: "example", useMany: "examples", project: "Project", job: "Experience", volunteer: "Volunteering", study: "Education" },
+  skillsUi: { whereAll: "Where I apply it", whereTool: "Where I used", project: "Project", job: "Experience", volunteer: "Volunteering", study: "Education" },
 
   experienceUi: { showMore: "Show more achievements", showLess: "Show less" },
 
@@ -228,7 +228,7 @@ export const en = {
       voluntariado: ["My Agents LATAM", "Aspire Institute", "Lalaquiz Project"],
     },
     title: "Explore my profile",
-    hint: "Tap a node to open it · drag to rotate",
+    hint: "Tap a node to open it",
     ariaLabel: "Profile graph",
     backLabel: "Back to overview",
     allLabel: "See the whole graph",
@@ -241,9 +241,6 @@ export const en = {
     closeLabel: "Close panel",
     prevLabel: "Previous",
     nextLabel: "Next",
-    levelTopic: "Topic",
-    levelDetail: "Detail",
-    levelLink: "Related",
   },
 
   volunteering: [
