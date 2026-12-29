@@ -10,7 +10,18 @@ import { PALETTE_EVENT, readColor } from "../../styles/palette";
 // Los nodos son botones reales (teclado y lector de pantalla); las líneas y los
 // puntos que viajan se dibujan en un canvas detrás.
 
-const SIZE = { root: 120, hub: 62, leaf: 20, tool: 24 }; // px a escala 1
+const SIZE = { root: 120, hub: 50, leaf: 20, tool: 24 }; // px a escala 1
+// Un ícono por tema (trazo de 24 × 24)
+const ICONS = {
+  proyectos: "M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5",
+  experiencia: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+  skills: "M13 2.5L5 13.5h6l-1 8 8-11h-6l1-8z",
+  investigacion: "M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9",
+  voluntariado: "M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z",
+  "sobre-mi": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6",
+  contacto: "M3.5 6h17v12.5h-17zM4 6.5l8 6.5 8-6.5",
+};
+const RATE = 5; // ritmo de la cámara; va con --move en tokens.css
 const mod = (v, n) => ((v % n) + n) % n;
 
 function fib(i, n) {
@@ -159,8 +170,8 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
       last = time;
       if (!reduce) clock += dt;
       const { hub: h, hits: found, lit: on } = live.current;
-      const ease = reduce ? 1 : 1 - Math.exp(-dt * 4.2);
-      const turn = reduce ? 1 : 1 - Math.exp(-dt * (drag ? 20 : 4.2));
+      const ease = reduce ? 1 : 1 - Math.exp(-dt * RATE);
+      const turn = reduce ? 1 : 1 - Math.exp(-dt * (drag ? 20 : RATE));
 
       // ---- Cámara: qué mira y desde dónde ----
       const key = h ? `h:${h}` : found?.size ? `q:${[...found].join()}` : "";
@@ -189,14 +200,14 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         const i = Math.floor(pos);
         const branch = mix(home[leaves[i].id], home[(leaves[i + 1] || leaves[i]).id], pos - i);
         look = mix(look, branch, 0.3);
-        if (mates[`${h}:${on}`]) look = mix(look, home.root, 0.4); // para que entren sus relaciones
+        if (home.tool || mates[`${h}:${on}`]) look = mix(look, home.root, 0.6); // para que entren sus relaciones
       }
       c.at = mix(c.at, look, ease);
       // Nodo del que se muestran las relaciones: el que se señala o el que se lee
-      const from = hover || (h && on != null ? `${h}:${on}` : null);
+      const from = hover || (home.tool ? "tool" : null) || (h && on != null ? `${h}:${on}` : null);
       const mine = mates[from];
       // si tiene relaciones en otros temas, la cámara se aleja un poco para verlas
-      c.near += ((h ? (mates[`${h}:${on}`] ? 1.35 : 1.7) : c.zoom) - c.near) * ease;
+      c.near += ((h ? (mates[from] || mates[`${h}:${on}`] ? 1.25 : 1.7) : c.zoom) - c.near) * ease;
 
       // El centro se corre para dejar lugar al panel
       const side = h && !narrow.matches ? panelRef.current?.offsetWidth || 0 : 0;
@@ -298,7 +309,8 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
       g.clearRect(0, 0, W, H);
 
       // Relaciones entre temas: curvas punteadas que rodean la nube
-      g.setLineDash([5, 6]);
+      g.lineCap = "round";
+      g.setLineDash([0.5, 6]);
       graph.links.forEach(({ a, b }, i) => {
         const p = state[a];
         const q = state[b];
@@ -313,8 +325,33 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         const y1 = c.cy + p.y;
         const x2 = c.cx + q.x;
         const y2 = c.cy + q.y;
-        g.strokeStyle = `rgba(${LILAC}, ${alpha.toFixed(3)})`;
-        g.lineWidth = on2 ? 1.8 : 1;
+        // si la curva pasa por el retrato, se aparta lo justo para rodearlo
+        const face = state.root;
+        const fx = c.cx + face.x;
+        const fy = c.cy + face.y;
+        const clear = face.r + 16;
+        for (let turn2 = 0; turn2 < 5; turn2 += 1) {
+          let near2 = clear;
+          let push = null;
+          for (let k = 1; k < 16; k += 1) {
+            const u = k / 16;
+            const w = 1 - u;
+            const dx = w * w * x1 + 2 * w * u * bend[0] + u * u * x2 - fx;
+            const dy = w * w * y1 + 2 * w * u * bend[1] + u * u * y2 - fy;
+            const d = Math.hypot(dx, dy);
+            if (d < near2) { near2 = d; push = [dx / (d || 1), dy / (d || 1)]; }
+          }
+          if (!push) break;
+          bend[0] += push[0] * (clear - near2) * 2;
+          bend[1] += push[1] * (clear - near2) * 2;
+        }
+        // se desvanece hacia el nodo lejano
+        const fade = g.createLinearGradient(x1, y1, x2, y2);
+        const [k1, k2] = b === from ? [0.35, 1] : [1, on2 ? 0.35 : 1];
+        fade.addColorStop(0, `rgba(${LILAC}, ${(alpha * k1).toFixed(3)})`);
+        fade.addColorStop(1, `rgba(${LILAC}, ${(alpha * k2).toFixed(3)})`);
+        g.strokeStyle = fade;
+        g.lineWidth = on2 ? 1.8 : 1.2;
         g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(bend[0], bend[1], x2, y2); g.stroke();
         if (!on2 || reduce) return;
         const u = (clock * 0.22 + i * 0.21) % 1;
@@ -420,7 +457,6 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
             key={n.id}
             type="button"
             data-id={n.id}
-            data-skill-keep={n.kind === "tool" ? "" : undefined}
             className={cls}
             ref={(el) => { els.current[n.id] = el; }}
             aria-label={nodeLabel(n)}
@@ -428,7 +464,10 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
             onClick={() => live.current.onPick(n)}
           >
             <span className="gn__hit" />
-            <span className="gn__dot">{n.kind === "root" && <img src="/profile/photo.png" alt="" draggable="false" />}</span>
+            <span className="gn__dot">
+              {n.kind === "root" && <img src="/profile/photo.png" alt="" draggable="false" />}
+              {n.kind === "hub" && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[n.id]} /></svg>}
+            </span>
             <span className="gn__label">{n.label}</span>
           </button>
         );

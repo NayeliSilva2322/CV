@@ -94,7 +94,7 @@ export const es = {
     certificationsLabel: "Certificaciones",
   },
 
-  skillsUi: { dragHint: "Arrastra para girar · toca una herramienta" },
+  skillsUi: { whereAll: "Dónde lo aplico", whereTool: "Dónde usé", useOne: "evidencia", useMany: "evidencias", project: "Proyecto", job: "Experiencia", volunteer: "Voluntariado", study: "Estudios" },
 
   experienceUi: { showMore: "Ver más logros", showLess: "Ver menos" },
 
@@ -214,6 +214,14 @@ export const es = {
   },
 
   graph: {
+    // Nombres cortos de las ramas, en el mismo orden que cada lista
+    short: {
+      proyectos: ["PiuraNet", "Soporte multimodal", "RAG legal", "Phishing y smishing", "BioSpace", "Acústica marina", "Conteo de personas", "Churn de clientes"],
+      experiencia: ["AI Analytics · WTS", "Investigación · Ramón Múgica", "Proyectos · UDEP", "Docencia · UDEP"],
+      skills: ["IA y agentes", "ML y visión", "Datos y cloud", "Software y APIs", "MLOps", "Gestión"],
+      investigacion: ["LatinX in AI · CVPR", "WiCV · ECCV", "Travel Grant · CVPR", "Sala'26", "PROCIENCIA", "PhawAI", "TaReCDa", "IEEE"],
+      voluntariado: ["My Agents LATAM", "Aspire Institute", "Proyecto Lalaquiz"],
+    },
     title: "Explora mi perfil",
     hint: "Toca un nodo para abrirlo · arrastra para girar",
     ariaLabel: "Grafo del perfil",

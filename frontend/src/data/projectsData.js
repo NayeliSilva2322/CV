@@ -1,6 +1,6 @@
 // Proyectos del portfolio (ES/EN). Los datos vienen del CV y de los README de
 // los repositorios públicos de GitHub. `skills` conecta cada proyecto con la
-// esfera de Skills (mismos nombres) para el filtro cruzado del grafo.
+// sección Skills (mismos nombres): son la evidencia de cada herramienta.
 // Visuales disponibles: radar, space, legal, agent, shield, people, wave, chart.
 
 const GH = "https://github.com/NayeliSilva2322";

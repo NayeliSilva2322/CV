@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { useI18n } from "../../i18n";
 import ProjectGallery from "../sections/ProjectGallery";
 import Experience from "../sections/Experience";
-import SkillSphere from "../sections/SkillSphere";
+import SkillEvidence from "../sections/SkillEvidence";
 import Research from "../sections/Research";
 import About from "../sections/About";
 import Volunteering from "../sections/Volunteering";
@@ -26,7 +26,7 @@ const LINKED = ["proyectos", "experiencia", "skills", "investigacion", "voluntar
 const PANELS = {
   proyectos: ProjectGallery,
   experiencia: Experience,
-  skills: SkillSphere,
+  skills: SkillEvidence,
   investigacion: Research,
   voluntariado: Volunteering,
   "sobre-mi": About,
@@ -50,7 +50,7 @@ export default function GraphExplorer({ active = true, onBack }) {
   const [focus, setFocus] = useState(null);
   const [request, setRequest] = useState(null);
   const [current, setCurrent] = useState({});
-  const [skill, setSkill] = useState(null); // herramienta elegida en la esfera: { label, gi }
+  const [skill, setSkill] = useState(null); // herramienta elegida: { label, gi, nodes }
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
   const progress = useRef(0); // por dónde va el panel, para girar el anillo
@@ -80,6 +80,8 @@ export default function GraphExplorer({ active = true, onBack }) {
       "sobre-mi": t.about.nodes,
       contacto: ["Email", "LinkedIn", "GitHub"],
     };
+    // Nombres cortos escritos a mano; si falta alguno, se usa el completo
+    const names = Object.fromEntries(HUB_IDS.map((hid) => [hid, leaves[hid].map((label, i) => t.graph.short[hid]?.[i] || label)]));
     // Texto en el que busca cada rama
     const { profile, about } = t;
     const texts = {
@@ -103,11 +105,11 @@ export default function GraphExplorer({ active = true, onBack }) {
       leaves[hid].forEach((label, index) => {
         const id = `${hid}:${index}`;
         const text = plain([titles[hid], label, ...(texts[hid][index] || [])].join(" · "));
-        nodes.push({ id, kind: "leaf", hub: hid, index, full: label, label: label.length > 26 ? `${label.slice(0, 25).trimEnd()}…` : label, text });
+        nodes.push({ id, kind: "leaf", hub: hid, index, full: label, label: names[hid][index], text });
         edges.push({ id: `${hid}-${id}`, a: hid, b: id, hub: hid });
       });
     });
-    return { nodes, edges, titles, leaves, links: buildLinks(t, nodes) };
+    return { nodes, edges, titles, leaves: names, links: buildLinks(t, nodes) };
   }, [t]);
 
   // La herramienta elegida en Skills se suma como un tercer nivel
@@ -118,6 +120,7 @@ export default function GraphExplorer({ active = true, onBack }) {
       ...graph,
       nodes: [...graph.nodes, { id: "tool", kind: "tool", hub: "skills", label: skill.label, parent }],
       edges: [...graph.edges, { id: "tool-edge", a: parent, b: "tool", hub: "skills" }],
+      links: [...graph.links, ...skill.nodes.map((id) => ({ id: `tool~${id}`, a: "tool", b: id }))],
     };
   }, [graph, skill, hub]);
 
@@ -223,14 +226,6 @@ export default function GraphExplorer({ active = true, onBack }) {
     return () => window.removeEventListener("keydown", onKey, true);
   }, [active]);
 
-  // Un clic fuera de la esfera quita la herramienta elegida
-  useEffect(() => {
-    if (!skill) return undefined;
-    const onDown = (e) => { if (!e.target.closest?.("[data-skill-keep]")) setSkill(null); };
-    window.addEventListener("pointerdown", onDown);
-    return () => window.removeEventListener("pointerdown", onDown);
-  }, [skill]);
-
   // Peticiones desde la portada: un tema, o null para ver el grafo completo
   useEffect(() => {
     const onReq = (e) => { if (HUB_IDS.includes(e.detail)) select(e.detail, null, false); else setHub(null); };
@@ -251,7 +246,7 @@ export default function GraphExplorer({ active = true, onBack }) {
   useEffect(() => {
     const el = panelRef.current?.querySelector(".gx__panel-body");
     if (!el || reduced()) return;
-    gsap.fromTo(el, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out", clearProps: "transform" });
+    gsap.fromTo(el, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, ease: "expo.out", clearProps: "transform" });
   }, [shown, lang]);
 
   const Panel = shown && PANELS[shown];
@@ -359,15 +354,15 @@ export default function GraphExplorer({ active = true, onBack }) {
                 onActive={onActive}
                 wheelRef={wheelRef}
                 skill={skill?.label || null}
-                onPickSkill={(label, gi) => setSkill({ label, gi })}
+                onPickSkill={setSkill}
               />
             </div>
             <div className="gx__steps">
               <button type="button" onClick={() => step(prev)}>
-                <Icon d="M15 6l-6 6 6 6" /><span><small>{ui.prevLabel}</small>{prev?.full}</span>
+                <Icon d="M15 6l-6 6 6 6" /><span><small>{ui.prevLabel}</small>{prev?.label}</span>
               </button>
               <button type="button" onClick={() => step(next)}>
-                <span><small>{ui.nextLabel}</small>{next?.full}</span><Icon d="M9 6l6 6-6 6" />
+                <span><small>{ui.nextLabel}</small>{next?.label}</span><Icon d="M9 6l6 6-6 6" />
               </button>
             </div>
           </>

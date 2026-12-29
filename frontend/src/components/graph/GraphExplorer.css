@@ -51,9 +51,11 @@
 .gn--leaf .gn__dot { width: 20px; height: 20px; border: 2px solid var(--node-leaf); background: color-mix(in srgb, var(--node-leaf) 22%, var(--void)); }
 .gn--tool .gn__dot { width: 24px; height: 24px; }
 /* 2.º nivel: grande, lleno y con anillo */
-.gn--hub .gn__dot { width: 62px; height: 62px; border: 3px solid color-mix(in srgb, var(--accent-sky) 45%, #fff); background: var(--accent-sky); box-shadow: 0 0 26px rgba(var(--sky-rgb), 0.35); }
+.gn--hub .gn__dot { display: grid; place-items: center; width: 50px; height: 50px; border: 2px solid color-mix(in srgb, var(--accent-sky) 45%, #fff); background: var(--accent-sky); box-shadow: 0 0 26px rgba(var(--sky-rgb), 0.35); }
 .gn--root .gn__dot { width: 120px; height: 120px; overflow: hidden; border: 3px solid var(--accent-orange); background: var(--surface); }
 .gn--root img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+
+.gn--hub svg { width: 24px; height: 24px; fill: none; stroke: var(--on-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Anillo del tema abierto */
 .gn--active .gn__dot { box-shadow: 0 0 0 5px var(--void), 0 0 0 6.5px var(--accent-sky), 0 0 46px rgba(var(--sky-rgb), 0.45); }
@@ -65,7 +67,9 @@
   font-family: var(--font-body);
   font-size: 0.85rem;
   line-height: 1.25;
-  text-shadow: 0 0 4px var(--void), 0 0 4px var(--void), 0 0 10px var(--void);
+  padding: 0.1em 0.5em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--void) 72%, transparent); /* las líneas no cruzan el texto */
   pointer-events: none;
   transition: opacity 0.2s ease;
 }
@@ -97,7 +101,7 @@
 
 .gx__back { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding: 0 1.1rem 0 0.9rem; font-size: var(--fs-small); font-weight: 500; white-space: nowrap; }
 
-.gx__find-box { display: flex; align-items: center; width: 46px; height: 46px; overflow: hidden; transition: width 0.46s var(--ease-out), border-color 0.2s ease; }
+.gx__find-box { display: flex; align-items: center; width: 46px; height: 46px; overflow: hidden; transition: width var(--move) var(--ease-out), border-color 0.2s ease; }
 .gx--search .gx__find-box { width: min(340px, calc(100vw - 2.4rem)); border-color: var(--accent-sky); }
 .gx__find-btn { flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: inherit; }
 .gx__find input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text-primary); font: 400 1rem var(--font-body); opacity: 0; transition: opacity 0.28s 0.06s; }
@@ -116,7 +120,7 @@
 .gx__key::before { content: ""; box-sizing: border-box; border-radius: 50%; }
 .gx__key--hub::before { width: 16px; height: 16px; background: var(--accent-sky); }
 .gx__key--leaf::before { width: 11px; height: 11px; border: 2px solid var(--node-leaf); }
-.gx__key--link::before { width: 22px; height: 0; border-radius: 0; border-top: 2px dashed var(--node-leaf); }
+.gx__key--link::before { width: 22px; height: 0; border-radius: 0; border-top: 2px dotted var(--node-leaf); }
 
 
 @media (hover: hover) and (pointer: fine) {
@@ -138,9 +142,9 @@
   container-type: inline-size;
   transform: translateX(101%);
   visibility: hidden;
-  transition: transform 0.62s var(--ease-out), visibility 0s 0.62s;
+  transition: transform var(--move) var(--ease-out), visibility 0s var(--move);
 }
-.gx--open .gx__panel { transform: none; visibility: visible; transition: transform 0.62s var(--ease-out), visibility 0s; }
+.gx--open .gx__panel { transform: none; visibility: visible; transition: transform var(--move) var(--ease-out), visibility 0s; }
 
 .gx__panel-head { display: flex; align-items: center; gap: 0.9rem; padding: 1.1rem 1.4rem 1rem; border-bottom: 1px solid var(--line); }
 .gx__panel-head h3 { flex: 1; min-width: 0; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.1; }
@@ -162,8 +166,8 @@
 @media (hover: hover) and (pointer: fine) { .gx__steps button:hover { background: var(--surface-raised); } }
 
 /* El idioma, el chat y el color se corren para no quedar bajo el panel */
-.lang-toggle { transition: right 0.62s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
-.chat-widget, .palette { transition: right 0.62s var(--ease-out); }
+.lang-toggle { transition: right var(--move) var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
+.chat-widget, .palette { transition: right var(--move) var(--ease-out); }
 @media (min-width: 901px) {
   body:has(.home__graph[aria-hidden="false"] .gx--open) .lang-toggle { right: calc(var(--gx-panel) + 1.2rem); }
   body:has(.home__graph[aria-hidden="false"] .gx--open) .chat-widget { right: calc(var(--gx-panel) + 1.5rem); }
