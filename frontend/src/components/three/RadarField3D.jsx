@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { PALETTE_EVENT, readColor } from "../../styles/palette";
 
 // Campo de radar 3D: una nube de puntos en anillos concéntricos cuya altura
 // simula celdas de precipitación que se desplazan (guiño a PiuraNet).
@@ -11,9 +12,14 @@ const RINGS = 34;
 const POINTS_PER_RING = 120;
 const RADIUS = 3.2;
 
-const SKY = new THREE.Color("#ff4f93");
-const ORANGE = new THREE.Color("#ffbf47");
-const BASE = new THREE.Color("#8a3f78");
+const SKY = new THREE.Color();
+const ORANGE = new THREE.Color();
+const BASE = new THREE.Color();
+const dye = () => {
+  SKY.set(readColor("--accent-sky"));
+  ORANGE.set(readColor("--accent-orange"));
+  BASE.set(readColor("--accent-deep"));
+};
 
 // Celdas de "lluvia": centro, radio y velocidad angular alrededor del radar.
 const CELLS = [
@@ -28,6 +34,7 @@ export default function RadarField3D({ className }) {
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return undefined;
+    dye();
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -183,6 +190,13 @@ export default function RadarField3D({ className }) {
     io.observe(mount);
     const onVisibility = () => (document.hidden ? stop() : start());
     document.addEventListener("visibilitychange", onVisibility);
+    // Al cambiar de paleta, los puntos y el barrido toman los colores nuevos
+    const onPalette = () => {
+      dye();
+      sweepMat.color.copy(SKY);
+      if (reduceMotion) { updateField(2.5); renderer.render(scene, camera); }
+    };
+    window.addEventListener(PALETTE_EVENT, onPalette);
 
     return () => {
       stop();
@@ -190,6 +204,7 @@ export default function RadarField3D({ className }) {
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener(PALETTE_EVENT, onPalette);
       geometry.dispose();
       material.dispose();
       sweepGeo.dispose();

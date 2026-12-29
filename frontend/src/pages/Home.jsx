@@ -52,7 +52,7 @@ export default function Home() {
       const tl = gsap.timeline();
       tl.to(h, { scale: 0.94, opacity: 0.35, filter: "blur(6px)", duration: 0.9, ease: "expo.inOut" }, 0)
         .to(g, { clipPath: `circle(150% at ${x} ${y})`, duration: 1, ease: "expo.inOut" }, 0)
-        .from(g.querySelectorAll(".gx__top > *, .gx__foot > *, .gx__tint"), { y: 16, opacity: 0, duration: 0.8, stagger: 0.08, ease: "expo.out" }, 0.45)
+        .from(g.querySelectorAll(".gx__top > *, .gx__foot > *"), { y: 16, opacity: 0, duration: 0.8, stagger: 0.08, ease: "expo.out" }, 0.45)
         .add(() => g.querySelector(".gx__back")?.focus({ preventScroll: true }));
     } else if (g.style.visibility === "inherit" || g.style.visibility === "visible") {
       const tl = gsap.timeline();

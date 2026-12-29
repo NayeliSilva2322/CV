@@ -236,7 +236,6 @@ export const en = {
     levelTopic: "Topic",
     levelDetail: "Detail",
     levelLink: "Related",
-    tintLabel: "Color by topic",
   },
 
   volunteering: [
@@ -367,6 +366,7 @@ export const en = {
       "Couldn't reach the advanced assistant. Try the suggested questions.",
   },
 
+  palette: { toNeon: "Switch to neon black", toRosa: "Switch to pink and purple" },
   languageToggle: {
     ariaLabel: "Switch language",
   },

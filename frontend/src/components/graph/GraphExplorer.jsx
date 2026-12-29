@@ -53,7 +53,6 @@ export default function GraphExplorer({ active = true, onBack }) {
   const [skill, setSkill] = useState(null); // herramienta elegida en la esfera: { label, gi }
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
-  const [tint, setTint] = useState(false);
   const progress = useRef(0); // por dónde va el panel, para girar el anillo
   const wheelRef = useRef(null);
   const panelRef = useRef(null);
@@ -264,7 +263,6 @@ export default function GraphExplorer({ active = true, onBack }) {
       id="explorar"
       ref={rootRef}
       className={`gx${hub ? " gx--open" : ""}${searching ? " gx--search" : ""}`}
-      data-tint={tint && shown ? shown : undefined}
     >
       {/* Navegación compacta (una columna): temas y sus ramas como botones */}
       <nav className="gx__chips" ref={chipsRef} aria-label={ui.ariaLabel}>
@@ -341,9 +339,6 @@ export default function GraphExplorer({ active = true, onBack }) {
           </ul>
         </div>
 
-        <button type="button" className="gx__tint" aria-pressed={tint} onClick={() => setTint((v) => !v)} aria-label={ui.tintLabel} title={ui.tintLabel}>
-          <Icon d="M12 3a9 9 0 1 0 0 18c1.7 0 2-1 1.6-2.2-.5-1.6.5-2.8 2.1-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11.5v.01M10 7.5v.01M15 7.5v.01" />
-        </button>
       </div>
 
       <aside className="gx__panel" ref={panelRef} aria-label={shown ? graph.titles[shown] : undefined} inert={hub ? undefined : ""}>

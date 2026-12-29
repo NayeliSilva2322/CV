@@ -231,7 +231,6 @@ export const es = {
     levelTopic: "Tema",
     levelDetail: "Detalle",
     levelLink: "Relacionado",
-    tintLabel: "Color por tema",
   },
 
   volunteering: [
@@ -363,6 +362,7 @@ export const es = {
       "No pude conectar con el asistente avanzado. Prueba con las preguntas sugeridas.",
   },
 
+  palette: { toNeon: "Cambiar a negro neón", toRosa: "Cambiar a rosa y morado" },
   languageToggle: {
     ariaLabel: "Cambiar idioma",
   },

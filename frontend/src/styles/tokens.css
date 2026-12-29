@@ -1,3 +1,5 @@
+/* Dos paletas: rosa y morado (por defecto) y negro neón.
+   El botón de color cambia data-palette en <html>. */
 :root {
   /* ---- Superficies ---- */
   --void: #160a18;
@@ -13,10 +15,33 @@
 
   /* ---- Acentos ---- */
   --accent-sky: #ff4f93;
-  --accent-sky-dim: rgba(255, 79, 147, 0.16);
+  --accent-sky-dim: rgba(var(--sky-rgb), 0.16);
   --accent-orange: #ffbf47;
-  --accent-orange-dim: rgba(255, 191, 71, 0.14);
+  --accent-orange-dim: rgba(var(--orange-rgb), 0.14);
   --signal-amber: #ff8f5c;
+
+  /* ---- Derivados de la paleta (los -rgb, para transparencias) ---- */
+  --on-accent: #26061a;
+  --accent-deep: #8a3f78;
+  --accent-soft: #ff74aa;
+  --accent-pale: #ff9cc2;
+  --tone-warm: #ff9e6b;
+  --tone-pink: #f3a6ff;
+  --edge: #4a2b50;
+  --shade-1: #54264e;
+  --shade-2: #4a1a40;
+  --shade-3: #4a1440;
+  --shade-4: #3f1238;
+  --shade-5: #381633;
+  --shade-6: #3a1a3c;
+  --shade-7: #33200f;
+  --node-leaf: #c3b6ff;
+  --sky-rgb: 255, 79, 147;
+  --orange-rgb: 255, 191, 71;
+  --leaf-rgb: 195, 182, 255;
+  --surface-rgb: 28, 14, 32;
+  --raised-rgb: 36, 18, 41;
+  --void-rgb: 22, 10, 24;
 
   /* ---- Tipografía ---- */
   --font-display: "Space Grotesk", "Segoe UI", sans-serif;
@@ -40,6 +65,42 @@
 
   /* ---- Movimiento ---- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Negro neón: los colores de la primera versión del sitio */
+:root[data-palette="neon"] {
+  --void: #07070a;
+  --surface: #0d0f14;
+  --surface-raised: #12141b;
+  --line: #1e222c;
+  --line-soft: #171a22;
+  --text-primary: #eef0f6;
+  --text-secondary: #a6acbe;
+  --text-muted: #7f879d;
+  --accent-sky: #22c3ff;
+  --accent-orange: #ff7a29;
+  --signal-amber: #ff9d4d;
+  --on-accent: #06131a;
+  --accent-deep: #2b5f86;
+  --accent-soft: #5cd6ff;
+  --accent-pale: #7fdcff;
+  --tone-warm: #ffd166;
+  --tone-pink: #ff8fb1;
+  --edge: #2a3140;
+  --shade-1: #1c3a52;
+  --shade-2: #1a2a3a;
+  --shade-3: #16324a;
+  --shade-4: #10263a;
+  --shade-5: #142233;
+  --shade-6: #0f2a33;
+  --shade-7: #2a1c10;
+  --node-leaf: #c3b6ff;
+  --sky-rgb: 34, 195, 255;
+  --orange-rgb: 255, 122, 41;
+  --leaf-rgb: 195, 182, 255;
+  --surface-rgb: 13, 15, 20;
+  --raised-rgb: 18, 20, 27;
+  --void-rgb: 7, 7, 10;
 }
 
 @media (prefers-reduced-motion: reduce) {

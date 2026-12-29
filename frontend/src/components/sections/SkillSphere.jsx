@@ -10,7 +10,7 @@ import "./SkillSphere.css";
 // - Con "reducir movimiento" queda quieta y responde sin animación.
 // - La lista oculta es el contenido accesible; la esfera es decorativa.
 
-const TONES = ["#ff4f93", "#ffbf47", "#8be0c0", "#c3b6ff", "#ff9e6b", "#f3a6ff"];
+const TONES = ["var(--accent-sky)", "var(--accent-orange)", "#8be0c0", "#c3b6ff", "var(--tone-warm)", "var(--tone-pink)"];
 const AUTO = 0.21; // giro propio, en radianes por segundo (~5 s por categoría)
 const HOLD_MS = 4000; // pausa tras elegir un nodo
 const TILT = -0.12;

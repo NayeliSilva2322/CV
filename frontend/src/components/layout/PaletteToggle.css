@@ -1,0 +1,25 @@
+/* Junto al botón del chat, en todas las pantallas */
+.palette {
+  position: fixed;
+  right: calc(1.5rem + 58px + 0.7rem);
+  bottom: calc(1.5rem + 6px);
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+.palette:focus-visible { border-radius: 50%; }
+@media (hover: hover) and (pointer: fine) { .palette:hover { border-color: var(--accent-sky); } }
+
+.palette__swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); }
+.palette__swatch--neon { background: conic-gradient(#22c3ff 0 33%, #07070a 0 66%, #ff7a29 0); }
+.palette__swatch--rosa { background: conic-gradient(#ff4f93 0 33%, #2c1238 0 66%, #ffbf47 0); }
+
+@media (max-width: 900px) {
+  .palette { right: calc(1rem + 50px + 0.5rem); bottom: calc(1rem + 2px); }
+}

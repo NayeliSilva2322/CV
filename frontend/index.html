@@ -11,6 +11,15 @@
       content="Portfolio de Cyndi Silva Abanto — AI Engineer, Data Scientist y especialista en sistemas agénticos, LLMs, RAG y Computer Vision."
     />
     <title>Cyndi Silva Abanto — AI Engineer &amp; Data Scientist</title>
+    <script>
+      // Paleta guardada, antes de pintar: evita un destello de la otra
+      try {
+        if (localStorage.getItem("portfolio-palette") === "neon") {
+          document.documentElement.dataset.palette = "neon";
+          document.querySelector('meta[name="theme-color"]').content = "#07070a";
+        }
+      } catch (e) { /* sin almacenamiento */ }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

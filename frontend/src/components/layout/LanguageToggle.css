@@ -9,7 +9,7 @@
   padding: 0.4rem 0.55rem;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(28, 14, 32, 0.85);
+  background: rgba(var(--surface-rgb), 0.85);
   backdrop-filter: blur(8px);
   color: var(--text-muted);
   transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
@@ -30,7 +30,7 @@
 }
 
 .lang-toggle__opt--active {
-  color: #26061a;
+  color: var(--on-accent);
   font-weight: 700;
   background: linear-gradient(135deg, var(--accent-sky), var(--accent-orange));
 }

@@ -26,7 +26,7 @@
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--accent-sky) 18%, transparent);
-  background: radial-gradient(circle at 38% 32%, rgba(255, 79, 147, 0.16), rgba(255, 79, 147, 0.04) 55%, transparent 75%);
+  background: radial-gradient(circle at 38% 32%, rgba(var(--sky-rgb), 0.16), rgba(var(--sky-rgb), 0.04) 55%, transparent 75%);
   pointer-events: none;
 }
 
@@ -65,7 +65,7 @@
   color: #1a0b00;
   background: var(--accent-orange);
   border-color: var(--accent-orange);
-  box-shadow: 0 0 24px rgba(255, 191, 71, 0.6);
+  box-shadow: 0 0 24px rgba(var(--orange-rgb), 0.6);
 }
 
 .sphere__hint {

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { PALETTE_EVENT, readColor } from "../../styles/palette";
 
 // Escenario del grafo: una nube 3D a pantalla completa con Cyndi en el centro.
 // Las posiciones de los nodos son fijas; lo único que se mueve es la cámara:
@@ -9,9 +10,6 @@ import { gsap } from "gsap";
 // Los nodos son botones reales (teclado y lector de pantalla); las líneas y los
 // puntos que viajan se dibujan en un canvas detrás.
 
-const PINK = "255, 79, 147";
-const GOLD = "255, 191, 71";
-const LILAC = "195, 182, 255"; // relaciones entre temas y nodos de detalle
 const SIZE = { root: 120, hub: 62, leaf: 20, tool: 24 }; // px a escala 1
 const mod = (v, n) => ((v % n) + n) % n;
 
@@ -117,6 +115,13 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
     let drag = null;
     let hover = null;
     let labels = {};
+    // Colores de la paleta activa, para lo que se dibuja en el canvas
+    let PINK;
+    let GOLD;
+    let LILAC;
+    const dye = () => { [PINK, GOLD, LILAC] = ["--sky-rgb", "--orange-rgb", "--leaf-rgb"].map(readColor); };
+    dye();
+    window.addEventListener(PALETTE_EVENT, dye);
     const mates = {}; // con quién se relaciona cada nodo
     graph.links.forEach(({ a, b }) => { (mates[a] ||= new Set()).add(b); (mates[b] ||= new Set()).add(a); });
 
@@ -389,6 +394,7 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      window.removeEventListener(PALETTE_EVENT, dye);
       onEnd();
       stage.removeEventListener("pointerdown", onDown);
       stage.removeEventListener("pointermove", onMove);

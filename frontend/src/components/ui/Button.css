@@ -37,13 +37,13 @@
 
 .btn--primary {
   background: var(--accent-sky);
-  color: #26061a;
+  color: var(--on-accent);
 }
 .btn--primary:hover {
   transform: translateY(-2px);
-  background: #ff74aa;
+  background: var(--accent-soft);
   letter-spacing: 0.01em;
-  box-shadow: 0 10px 24px rgba(255, 79, 147, 0.3);
+  box-shadow: 0 10px 24px rgba(var(--sky-rgb), 0.3);
 }
 
 .btn--outline {
@@ -56,7 +56,7 @@
   border-color: var(--accent-orange);
   color: var(--accent-orange);
   letter-spacing: 0.01em;
-  box-shadow: 0 10px 24px rgba(255, 191, 71, 0.18);
+  box-shadow: 0 10px 24px rgba(var(--orange-rgb), 0.18);
 }
 
 .btn--ghost {

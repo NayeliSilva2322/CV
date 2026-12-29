@@ -47,7 +47,7 @@
 .about__traits li {
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 191, 71, 0.35);
+  border: 1px solid rgba(var(--orange-rgb), 0.35);
   background: var(--accent-orange-dim);
   color: var(--accent-orange);
   font-size: 0.8rem;
