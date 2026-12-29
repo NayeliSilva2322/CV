@@ -85,7 +85,7 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
   const body = useRef({}); // estado animado de cada nodo: x, y, escala, opacidad
   const live = useRef({});
   live.current = { hub, lit, hits, onPick };
-  const cam = useRef({ yaw: 1.3, pitch: -0.24, toYaw: 1.3, toPitch: -0.24, zoom: 1, near: 1, grow: 0, at: [0, 0, 0], key: "", cx: null, cy: null });
+  const cam = useRef({ yaw: 1.1, pitch: -0.24, toYaw: 1.1, toPitch: -0.24, zoom: 1, near: 1, grow: 0, at: [0, 0, 0], key: "", cx: null, cy: null });
 
   // Al abrir la pantalla, la nube crece desde el centro
   useEffect(() => {
@@ -245,7 +245,8 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         if (!el) return;
         el.style.transform = `translate3d(${(c.cx + s.x).toFixed(1)}px, ${(c.cy + s.y).toFixed(1)}px, 0)`;
         el.style.opacity = s.o.toFixed(2);
-        el.style.zIndex = String(Math.round((z + 4) * 100));
+        // en reposo, ningún tema tapa el retrato
+        el.style.zIndex = String(n.kind === "root" && !key ? 900 : Math.round((z + 4) * 100));
         el.children[1].style.transform = `translate(-50%, -50%) scale(${s.s.toFixed(3)})`;
         el.lastChild.style.transform = `translate(-50%, ${(s.r + 7).toFixed(1)}px)`;
       });
