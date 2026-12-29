@@ -2,10 +2,10 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 
 // Escenario del grafo: una nube 3D a pantalla completa con Cyndi en el centro.
-// - Reposo: gira sola; se arrastra para rotar y la rueda acerca o aleja.
-// - Tema abierto: el tema pasa al centro, sus ramas lo rodean y la rama que se
-//   lee en el panel gira hasta quedar del lado del panel.
-// - Búsqueda: solo quedan las coincidencias, agrupadas alrededor de su tema.
+// Las posiciones de los nodos son fijas; lo único que se mueve es la cámara:
+// - Reposo: gira alrededor de la nube; se arrastra y la rueda acerca o aleja.
+// - Tema abierto: viaja hasta el tema, y se inclina hacia la rama que se lee.
+// - Búsqueda: mira hacia las coincidencias; el resto se apaga en su sitio.
 // Los nodos son botones reales (teclado y lector de pantalla); las líneas y los
 // puntos que viajan se dibujan en un canvas detrás.
 
@@ -38,6 +38,8 @@ function place(graph, hubIds) {
       home[n.id] = d.map((c, k) => (c * Math.cos(open) + (u[k] * Math.cos(a) + v[k] * Math.sin(a)) * Math.sin(open)) * 1.05);
     });
   });
+  const tool = graph.nodes.find((n) => n.kind === "tool");
+  if (tool) home.tool = home[tool.parent].map((v) => v * 1.22);
   return home;
 }
 
@@ -48,7 +50,7 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
   const body = useRef({}); // estado animado de cada nodo: x, y, escala, opacidad
   const live = useRef({});
   live.current = { hub, lit, hits, onPick };
-  const cam = useRef({ yaw: 0.5, pitch: -0.18, zoom: 1, grow: 0, ring: 0, cx: null, cy: null });
+  const cam = useRef({ yaw: 0.5, pitch: -0.18, toYaw: 0.5, toPitch: -0.18, zoom: 1, near: 1, grow: 0, at: [0, 0, 0], key: "", cx: null, cy: null });
 
   // Al abrir la pantalla, la nube crece desde el centro
   useEffect(() => {
@@ -98,77 +100,55 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
     fit();
     document.fonts?.ready.then(fit);
 
-    // Hacia dónde va cada nodo según lo que está abierto
-    const goals = (R, rx, ry) => {
-      const { hub: h, hits: found, lit: on } = live.current;
-      const out = {};
-      const cy = Math.cos(c.yaw);
-      const sy = Math.sin(c.yaw);
-      const cp = Math.cos(c.pitch);
-      const sp = Math.sin(c.pitch);
-      nodes.forEach((n) => {
-        const p = home[n.id] || home[n.parent] || home.root;
-        const x = p[0] * cy + p[2] * sy;
-        const z0 = p[2] * cy - p[0] * sy;
-        const y = p[1] * cp - z0 * sp;
-        const z = p[1] * sp + z0 * cp; // positivo: hacia quien mira
-        const f = 3 / (3 - z);
-        const depth = (z + 1.05) / 2.1;
-        const k = (R / 270) * f;
-        out[n.id] = n.kind === "root"
-          ? { x: 0, y: 0, z: 0, s: Math.max(0.62, Math.min(1.15, R / 270)), o: 1, near: true, pri: -3 }
-          : { x: x * R * f, y: y * R * f, z, s: k, o: 0.3 + depth * 0.7, near: n.kind === "hub" || depth > 0.52, pri: (n.kind === "hub" ? -2 : 0) - z };
-      });
-
-      if (h) {
-        const leaves = nodes.filter((n) => n.kind === "leaf" && n.hub === h);
-        const slots = leaves.length + 1; // la última posición es Cyndi
-        const step = (Math.PI * 2) / slots;
-        nodes.forEach((n) => { Object.assign(out[n.id], { x: out[n.id].x * 1.25, y: out[n.id].y * 1.25, s: out[n.id].s * 0.5, o: n.kind === "hub" ? 0.32 : 0.14, near: false, z: -2 }); });
-        const ring = (i, far = 1) => ({ x: Math.cos((i - c.ring) * step) * rx * far, y: Math.sin((i - c.ring) * step) * ry * far });
-        out[h] = { x: 0, y: 0, z: 1, s: narrow.matches ? 1.1 : 1.6, o: 1, near: true, pri: -9 };
-        out.root = { ...ring(leaves.length), z: 0.5, s: 0.6, o: 1, near: true, pri: -7 };
-        leaves.forEach((n) => {
-          const match = !found || found.has(n.id);
-          out[n.id] = { ...ring(n.index), z: 0.6, s: n.index === on ? 1.5 : 1, o: match ? 1 : 0.35, near: match, pri: n.index === on ? -8 : 0 };
-        });
-        const tool = nodes.find((n) => n.kind === "tool");
-        if (tool) {
-          const i = nodes.find((n) => n.id === tool.parent)?.index ?? 0;
-          out.tool = { ...ring(i + 0.45, 1.12), z: 2, s: 1, o: 1, near: true, pri: -8.5 };
-        }
-      } else if (found) {
-        const groups = hubIds.map((id) => [id, nodes.filter((n) => n.hub === id && found.has(n.id))]).filter(([, l]) => l.length);
-        nodes.forEach((n) => { Object.assign(out[n.id], { x: out[n.id].x * 0.4, y: out[n.id].y * 0.4, o: 0, near: false }); });
-        const sway = clock * 0.05;
-        groups.forEach(([id, list], gi) => {
-          const a = -Math.PI / 2 + sway + (gi / groups.length) * Math.PI * 2;
-          const far = groups.length === 1 ? 0 : 0.78;
-          const hx = Math.cos(a) * rx * far;
-          const hy = Math.sin(a) * ry * far;
-          const r = groups.length === 1 ? 0.8 : groups.length < 4 ? 0.42 : 0.34;
-          out[id] = { x: hx, y: hy, z: 0.4, s: 0.7, o: 0.9, near: true, pri: -1 };
-          list.forEach((n, i) => {
-            const b = a + 0.6 + (i / list.length) * Math.PI * 2;
-            out[n.id] = { x: hx + Math.cos(b) * rx * r, y: hy + Math.sin(b) * ry * r, z: 0.6, s: 1.15, o: 1, near: true, pri: -2 };
-          });
-        });
-      }
-      return out;
+    // Gira la cámara, por el camino más corto, hasta mirar de frente un punto
+    const face = (p, aside = 0) => {
+      const flat = Math.hypot(p[0], p[2]);
+      const yaw = Math.atan2(-p[0], p[2]) + aside;
+      c.toYaw = c.yaw + mod(yaw - c.yaw + Math.PI, Math.PI * 2) - Math.PI;
+      c.toPitch = Math.atan2(p[1], flat);
+      vx = 0; vy = 0;
     };
+    const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+    const leavesOf = (h) => nodes.filter((n) => n.kind === "leaf" && n.hub === h);
 
     const frame = (time) => {
       const dt = Math.min(0.05, (time - last) / 1000);
       last = time;
       if (!reduce) clock += dt;
       const { hub: h, hits: found, lit: on } = live.current;
-      const ease = reduce ? 1 : 1 - Math.exp(-dt * (drag ? 18 : 6));
+      const ease = reduce ? 1 : 1 - Math.exp(-dt * 4.2);
+      const turn = reduce ? 1 : 1 - Math.exp(-dt * (drag ? 20 : 4.2));
 
-      if (!drag) {
-        c.yaw += vx; c.pitch += vy; vx *= 0.93; vy *= 0.93;
-        if (!reduce && !hover) c.yaw += dt * 0.1;
+      // ---- Cámara: qué mira y desde dónde ----
+      const key = h ? `h:${h}` : found?.size ? `q:${[...found].join()}` : "";
+      if (key !== c.key) {
+        c.key = key;
+        // de costado, para que también se vea a Cyndi detrás del tema
+        if (h) face(home[h], 0.9);
+        else if (key) {
+          const sum = [...found].reduce((a, id) => a.map((v, i) => v + home[id][i]), [0, 0, 0]);
+          if (Math.hypot(...sum) > 0.3) face(sum);
+        }
       }
-      c.pitch = Math.max(-1.1, Math.min(1.1, c.pitch));
+      if (!drag) {
+        c.toYaw += vx; c.toPitch += vy; vx *= 0.93; vy *= 0.93;
+        if (!reduce && !hover && !key) c.toYaw += dt * 0.1;
+      }
+      c.toPitch = Math.max(-1.2, Math.min(1.2, c.toPitch));
+      c.yaw += (c.toYaw - c.yaw) * turn;
+      c.pitch += (c.toPitch - c.pitch) * turn;
+
+      let look = home.root;
+      if (h) {
+        look = home[h].map((v) => v * 1.2);
+        const leaves = leavesOf(h);
+        const pos = Math.max(0, Math.min(leaves.length - 1, progress.current));
+        const i = Math.floor(pos);
+        const branch = mix(home[leaves[i].id], home[(leaves[i + 1] || leaves[i]).id], pos - i);
+        look = mix(look, branch, 0.3);
+      }
+      c.at = mix(c.at, look, ease);
+      c.near += ((h ? 1.7 : c.zoom) - c.near) * ease;
 
       // El centro se corre para dejar lugar al panel
       const side = h && !narrow.matches ? panelRef.current?.offsetWidth || 0 : 0;
@@ -178,33 +158,59 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
       const gy = top + (H - top) / 2 - (narrow.matches ? 0 : 12);
       c.cx = c.cx == null ? gx : c.cx + (gx - c.cx) * ease;
       c.cy = c.cy == null ? gy : c.cy + (gy - c.cy) * ease;
-      const R = Math.min(free * 0.4, (H - top) * 0.4) * c.grow * (h ? 1 : c.zoom);
-      const rx = Math.min(free * 0.34, 330);
-      const ry = Math.min((H - top) * 0.36, 290);
+      c.free = c.free == null ? free : c.free + (free - c.free) * ease;
+      const unit = Math.min(c.free * 0.4, (H - top) * 0.4);
+      const R = unit * c.grow * c.near;
+      c.face = (c.face ?? 1) + ((h ? 0.78 : 1) - (c.face ?? 1)) * ease; // el retrato cede protagonismo al tema
 
-      // El anillo sigue al panel por el camino más corto
-      if (h) {
-        const slots = nodes.filter((n) => n.kind === "leaf" && n.hub === h).length + 1;
-        c.ring += (mod(progress.current - c.ring + slots / 2, slots) - slots / 2) * ease;
-      }
-
-      const goal = goals(R, rx, ry);
+      // ---- Proyección: la misma para todos los nodos ----
+      const cy = Math.cos(c.yaw);
+      const sy = Math.sin(c.yaw);
+      const cp = Math.cos(c.pitch);
+      const sp = Math.sin(c.pitch);
       const state = body.current;
+      const goal = {};
       nodes.forEach((n) => {
-        const t = goal[n.id];
-        const s = state[n.id] || (state[n.id] = { x: 0, y: 0, s: 0.2, o: 0 });
-        const want = n.id === hover ? Math.max(0.9, t.o) : t.o;
-        s.x += (t.x - s.x) * ease;
-        s.y += (t.y - s.y) * ease;
-        s.s += (t.s - s.s) * ease;
-        s.o += (want - s.o) * ease;
+        const [a, b, d] = home[n.id].map((v, i) => v - c.at[i]);
+        const z0 = d * cy - a * sy;
+        const z = b * sp + z0 * cp; // positivo: hacia quien mira
+        const f = 3 / Math.max(1, 3 - z);
+        const depth = Math.max(0, Math.min(1, (z + 1.05) / 2.1));
+        const s = state[n.id] || (state[n.id] = { o: 0, m: 1 });
+
+        // Lo único propio de cada nodo es cuánto se enciende
+        let o = n.kind === "root" ? 1 : 0.3 + depth * 0.7;
+        let near = n.kind !== "leaf" || depth > 0.52;
+        let pri = (n.kind === "root" ? -3 : n.kind === "hub" ? -2 : 0) - z * 0.5;
+        let m = 1;
+        if (h) {
+          const family = n.hub === h;
+          const match = !found || n.kind !== "leaf" || found.has(n.id);
+          const read = n.kind === "leaf" && n.index === on;
+          near = n.id === "root" || (family && match);
+          o = n.id === "root" ? 1 : family ? (match ? 1 : 0.35) : n.kind === "hub" ? 0.28 : 0.13;
+          pri = n.id === h ? -9 : n.kind === "tool" ? -8.5 : family && read ? -8 : n.id === "root" ? -7 : -z;
+          if (family && read) m = 1.3;
+        } else if (found) {
+          const parent = n.kind === "hub" && [...found].some((id) => id.startsWith(`${n.id}:`));
+          near = found.has(n.id) || parent || n.id === "root";
+          o = found.has(n.id) ? 1 : parent || n.id === "root" ? 0.75 : 0.07;
+          pri = found.has(n.id) ? -5 - z : -z;
+          if (found.has(n.id)) m = 1.25;
+        }
+        s.o += ((n.id === hover ? Math.max(0.9, o) : o) - s.o) * ease;
+        s.m += (m - s.m) * ease;
+        s.x = (a * cy + d * sy) * R * f;
+        s.y = (b * cp - z0 * sp) * R * f;
+        s.s = Math.min(1.7, (unit / 270) * f * c.grow * (n.kind === "root" ? c.face : c.near ** 0.45) * s.m);
         s.r = (SIZE[n.kind] / 2) * s.s;
+        goal[n.id] = { near, pri, o };
+
         const el = els.current[n.id];
         if (!el) return;
         el.style.transform = `translate3d(${(c.cx + s.x).toFixed(1)}px, ${(c.cy + s.y).toFixed(1)}px, 0)`;
         el.style.opacity = s.o.toFixed(2);
-        el.style.zIndex = String(Math.round((t.z + 3) * 100));
-        el.style.visibility = s.o < 0.03 ? "hidden" : "";
+        el.style.zIndex = String(Math.round((z + 4) * 100));
         el.children[1].style.transform = `translate(-50%, -50%) scale(${s.s.toFixed(3)})`;
         el.lastChild.style.transform = `translate(-50%, ${(s.r + 7).toFixed(1)}px)`;
       });
@@ -235,7 +241,7 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         if (!a || !b) return;
         const root = e.a === "root";
         const family = h && e.hub === h;
-        const alpha = Math.min(a.o, b.o) * (family ? 0.75 : h ? 0.2 : found ? (root ? 0 : 0.6) : root ? 0.42 : 0.3);
+        const alpha = Math.min(a.o, b.o) * (family ? 0.75 : h ? 0.2 : found ? (root ? 0.25 : 0.6) : root ? 0.42 : 0.3);
         if (alpha < 0.02) return;
         const gold = e.b === "tool" || (family && e.b === `${h}:${on}`);
         const x1 = c.cx + a.x;
@@ -273,7 +279,7 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
       }
       vx = (e.clientX - drag.x) * 0.005;
       vy = (e.clientY - drag.y) * 0.004;
-      c.yaw += vx; c.pitch += vy;
+      c.toYaw += vx; c.toPitch += vy;
       drag = { x: e.clientX, y: e.clientY };
     };
     const onEnd = () => { delete stage.dataset.down; drag = null; stage.classList.remove("gx__stage--drag"); };
