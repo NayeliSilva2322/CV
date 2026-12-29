@@ -215,10 +215,20 @@ export const es = {
 
   graph: {
     title: "Explora mi perfil",
-    lead: "Cada nodo es una parte de mi trabajo. Elige un tema o una de sus ramas y el panel te muestra el detalle.",
-    hint: "Toca un nodo para abrirlo · arrastra los nodos para jugar con el grafo",
+    hint: "Toca un nodo para abrirlo · arrastra para girar",
     ariaLabel: "Grafo del perfil",
     backLabel: "Volver al inicio",
+    allLabel: "Ver el grafo completo",
+    searchLabel: "Buscar en mi perfil",
+    searchPlaceholder: "Busca: RAG, Python, CVPR…",
+    clearLabel: "Limpiar búsqueda",
+    resultOne: "resultado",
+    resultMany: "resultados",
+    noResults: "Sin resultados. Prueba con “agentes” o “visión”.",
+    closeLabel: "Cerrar panel",
+    prevLabel: "Anterior",
+    nextLabel: "Siguiente",
+    tintLabel: "Color por tema",
   },
 
   volunteering: [

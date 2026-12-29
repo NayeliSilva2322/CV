@@ -8,26 +8,18 @@ import Research from "../sections/Research";
 import About from "../sections/About";
 import Volunteering from "../sections/Volunteering";
 import ContactCV from "../sections/ContactCV";
+import GraphStage from "./GraphStage";
 import { HUB_IDS, announceHub } from "./graphNav";
 import "./GraphExplorer.css";
 
-// Pantalla 2: un grafo de todo el perfil y un panel al costado.
-// - Nodo central: Cyndi. Alrededor, 6 temas (hubs); cada tema tiene sus hojas
-//   (cada proyecto, cada puesto, cada categoría de skills…).
-// - Al elegir un tema, el grafo gira para acercarlo al panel y el panel muestra
-//   su contenido interactivo. Elegir una hoja abre su tema y la enfoca.
-// - Los nodos flotan suavemente y se pueden arrastrar (vuelven con un resorte).
-// - Con "reducir movimiento": sin flotación ni giro animado.
+// Pantalla 2: el grafo es el centro y todo lo demás aparece al presionar.
+// - Reposo: la nube completa del perfil, con Cyndi al medio.
+// - Un tema o una rama: el grafo se acerca, se ven sus conexiones y entra el
+//   panel con su contenido interactivo. El panel y el grafo se mueven juntos.
+// - Buscador: el propio grafo es la lista de resultados.
+// - Escape cierra una capa por vez: panel, buscador y, al final, la pantalla.
 
-const VB_W = 740;
-const VB_H = 600;
-const CX = 230;
-const CY = 300;
-const R_HUB = 150;
-const R_BRANCH = 195; // las ramas salen en abanico desde su tema
-
-const LEAN = 0.18; // cuánto gira el grafo para acercar la rama activa
-
+// Temas cuyo panel avisa qué rama se está leyendo
 const LINKED = ["proyectos", "experiencia", "skills", "investigacion", "voluntariado", "sobre-mi"];
 
 const PANELS = {
@@ -40,36 +32,44 @@ const PANELS = {
   contacto: ContactCV,
 };
 
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const oneColumn = () => window.matchMedia("(max-width: 900px)").matches;
+const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+const Icon = ({ d }) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+const BACK = "M19 12H5M11 18l-6-6 6-6";
+const CLOSE = "M6 6l12 12M18 6L6 18";
+
 export default function GraphExplorer({ active = true, onBack }) {
   const { t, lang } = useI18n();
-  const [hub, setHub] = useState("proyectos");
+  const [hub, setHub] = useState(null); // tema abierto; null = grafo completo
+  const [shown, setShown] = useState(null); // contenido del panel (sigue mientras se cierra)
   const [focus, setFocus] = useState(null);
-  const [hover, setHover] = useState(null);
-  // Temas que se mueven con el grafo (LINKED): qué rama pide el grafo y cuál va al frente
   const [request, setRequest] = useState(null);
   const [current, setCurrent] = useState({});
-  const lean = useRef({ value: 0 }); // giro extra del grafo que sigue al panel
-  const graphRef = useRef(null);
+  const [skill, setSkill] = useState(null); // herramienta elegida en la esfera: { label, gi }
+  const [searching, setSearching] = useState(false);
+  const [query, setQuery] = useState("");
+  const [tint, setTint] = useState(false);
+  const progress = useRef(0); // por dónde va el panel, para girar el anillo
   const wheelRef = useRef(null);
-  // Herramienta elegida en la esfera de Skills: { label, gi } (3.er nivel del grafo)
-  const [skill, setSkill] = useState(null);
-  const svgRef = useRef(null);
-  const nodeEls = useRef({});
-  const edgeEls = useRef({});
-  const angle = useRef({ value: 0 });
-  const offsets = useRef({});
   const panelRef = useRef(null);
+  const rootRef = useRef(null);
+  const inputRef = useRef(null);
 
   // ---- Datos del grafo a partir del contenido del sitio ----
   const graph = useMemo(() => {
+    const nav = (id) => t.nav.find((n) => n.id === id)?.label;
     const titles = {
       proyectos: t.sectionTitles.projects,
       experiencia: t.sectionTitles.experience,
       skills: "Skills",
-      investigacion: t.nav.find((n) => n.id === "investigacion")?.label,
-      voluntariado: t.nav.find((n) => n.id === "voluntariado")?.label,
-      "sobre-mi": t.nav.find((n) => n.id === "sobre-mi")?.label,
-      contacto: t.nav.find((n) => n.id === "contacto")?.label,
+      investigacion: nav("investigacion"),
+      voluntariado: nav("voluntariado"),
+      "sobre-mi": nav("sobre-mi"),
+      contacto: nav("contacto"),
     };
     const leaves = {
       proyectos: t.projects.map((p) => p.title.split(" — ")[0].split(" con ")[0]),
@@ -80,288 +80,196 @@ export default function GraphExplorer({ active = true, onBack }) {
       "sobre-mi": t.about.nodes,
       contacto: ["Email", "LinkedIn", "GitHub"],
     };
-    const nodes = [{ id: "root", kind: "root", label: t.profile.name, base: 0, r: 0 }];
+    // Texto en el que busca cada rama
+    const { profile, about } = t;
+    const texts = {
+      proyectos: t.projects.map((p) => [p.title, p.summary, ...p.tags, ...(p.skills || [])]),
+      experiencia: t.experience.map((j) => [j.role, j.company, ...j.bullets]),
+      skills: t.skillGroups.map((g) => [g.category, ...g.core, ...g.items]),
+      investigacion: t.research.map((r) => [r.title, r.venue, r.type]),
+      voluntariado: t.volunteering.map((v) => [v.org, v.role, v.text]),
+      "sobre-mi": [
+        [about.intro, ...about.facts.map((f) => f.value), ...profile.traits],
+        profile.education.flatMap((e) => [e.title, e.school]),
+        profile.certifications.map((c) => c.name),
+      ],
+      contacto: [[profile.email], [profile.linkedin], [profile.github]],
+    };
+    const nodes = [{ id: "root", kind: "root", label: profile.name }];
     const edges = [];
-    HUB_IDS.forEach((hid, h) => {
-      const base = (h / HUB_IDS.length) * Math.PI * 2;
-      nodes.push({ id: hid, kind: "hub", hub: hid, label: titles[hid], base, r: R_HUB });
+    HUB_IDS.forEach((hid) => {
+      nodes.push({ id: hid, kind: "hub", hub: hid, label: titles[hid] });
       edges.push({ id: `root-${hid}`, a: "root", b: hid, hub: hid });
-      const list = leaves[hid];
-      const spread = Math.min(2.1, 0.36 * list.length);
-      list.forEach((label, i) => {
-        const off = list.length === 1 ? 0 : -spread / 2 + (spread * i) / (list.length - 1);
-        const id = `${hid}:${i}`;
-        nodes.push({ id, kind: "leaf", hub: hid, index: i, label, base, off, r: R_BRANCH });
+      leaves[hid].forEach((label, index) => {
+        const id = `${hid}:${index}`;
+        const text = plain([titles[hid], label, ...(texts[hid][index] || [])].join(" · "));
+        nodes.push({ id, kind: "leaf", hub: hid, index, full: label, label: label.length > 26 ? `${label.slice(0, 25).trimEnd()}…` : label, text });
         edges.push({ id: `${hid}-${id}`, a: hid, b: id, hub: hid });
       });
     });
-    if (skill && hub === "skills") {
-      const parent = nodes.find((n) => n.id === `skills:${skill.gi}`);
-      if (parent) {
-        nodes.push({ id: "tool", kind: "tool", hub: "skills", label: skill.label, base: parent.base, off: parent.off, r: parent.r, parent: parent.id });
-        edges.push({ id: "tool-edge", a: parent.id, b: "tool", hub: "skills" });
-      }
-    }
     return { nodes, edges, titles, leaves };
-  }, [t, skill, hub]);
+  }, [t]);
 
-  // Escala de lectura: cuando el grafo se dibuja pequeño (tablet), las etiquetas
-  // crecen en unidades del SVG para no bajar de ~12px en pantalla.
-  const [lk, setLk] = useState(1);
-  useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg) return undefined;
-    const ro = new ResizeObserver(([en]) => {
-      const w = en.contentRect.width;
-      if (!w) return;
-      const k = Math.min(1.5, Math.max(1, 520 / w));
-      setLk(Math.round(k * 20) / 20);
-    });
-    ro.observe(svg);
-    return () => ro.disconnect();
-  }, []);
-
-  const posOf = useCallback((node, time) => {
-    const a = node.base - angle.current.value - lean.current.value;
-    let x;
-    let y;
-    if (node.kind === "tool") {
-      // 3.er nivel: sigue la dirección de su rama, un poco más afuera
-      const hx = CX + Math.cos(a) * R_HUB;
-      const hy = CY + Math.sin(a) * R_HUB;
-      const la = a + node.off;
-      x = hx + Math.cos(la) * (node.r + 105);
-      y = hy + Math.sin(la) * (node.r + 105);
-    } else if (node.kind === "leaf") {
-      // posición del tema y, desde ahí, la rama en abanico
-      const hx = CX + Math.cos(a) * R_HUB;
-      const hy = CY + Math.sin(a) * R_HUB;
-      x = hx + Math.cos(a + node.off) * node.r;
-      y = hy + Math.sin(a + node.off) * node.r;
-    } else {
-      x = CX + Math.cos(a) * node.r;
-      y = CY + Math.sin(a) * node.r;
-    }
-    const o = offsets.current[node.id];
-    if (o) { x += o.x; y += o.y; }
-    if (time != null && node.kind !== "root") {
-      const ph = node.base * 7.3;
-      x += Math.sin(time * 0.7 + ph) * (node.kind === "leaf" ? 6 : 3);
-      y += Math.cos(time * 0.6 + ph) * (node.kind === "leaf" ? 6 : 3);
-    }
-    return { x, y };
-  }, []);
-
-  // ---- Bucle de render: mueve nodos y aristas sin re-render de React ----
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const byId = Object.fromEntries(graph.nodes.map((n) => [n.id, n]));
-    let raf = 0;
-    let visible = true;
-    const start = performance.now();
-    const draw = () => {
-      const time = reduce ? null : (performance.now() - start) / 1000;
-      const pos = {};
-      graph.nodes.forEach((n) => {
-        pos[n.id] = posOf(n, time);
-        const el = nodeEls.current[n.id];
-        if (el) el.setAttribute("transform", `translate(${pos[n.id].x.toFixed(1)} ${pos[n.id].y.toFixed(1)})`);
-      });
-      graph.edges.forEach((e) => {
-        const el = edgeEls.current[e.id];
-        if (!el || !byId[e.a]) return;
-        const a = pos[e.a];
-        const b = pos[e.b];
-        el.setAttribute("x1", a.x.toFixed(1)); el.setAttribute("y1", a.y.toFixed(1));
-        el.setAttribute("x2", b.x.toFixed(1)); el.setAttribute("y2", b.y.toFixed(1));
-      });
+  // La herramienta elegida en Skills se suma como un tercer nivel
+  const drawn = useMemo(() => {
+    if (!skill || hub !== "skills") return graph;
+    const parent = `skills:${skill.gi}`;
+    return {
+      ...graph,
+      nodes: [...graph.nodes, { id: "tool", kind: "tool", hub: "skills", label: skill.label, parent }],
+      edges: [...graph.edges, { id: "tool-edge", a: parent, b: "tool", hub: "skills" }],
     };
-    const loop = () => { draw(); raf = visible ? requestAnimationFrame(loop) : 0; };
-    const io = new IntersectionObserver(([en]) => {
-      visible = en.isIntersecting;
-      if (visible && !raf) raf = requestAnimationFrame(loop);
-    });
-    if (svgRef.current) io.observe(svgRef.current);
-    draw();
-    if (active) raf = requestAnimationFrame(loop);
-    else visible = false;
-    return () => { cancelAnimationFrame(raf); io.disconnect(); };
-  }, [graph, posOf, active]);
+  }, [graph, skill, hub]);
 
-  // ---- Selección: girar el grafo para acercar el tema elegido al panel ----
+  // ---- Búsqueda: por comienzo de palabra, sin tildes ----
+  const hits = useMemo(() => {
+    const words = plain(query.trim()).split(/\s+/).filter(Boolean);
+    if (!words.length) return null;
+    const tests = words.map((w) => new RegExp(`(?:^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+    return new Set(graph.nodes.filter((n) => n.kind === "leaf" && tests.every((re) => re.test(n.text))).map((n) => n.id));
+  }, [query, graph]);
+
+  // Primero, los que coinciden por nombre
+  const ranked = useMemo(() => {
+    if (!hits) return [];
+    const q = plain(query.trim());
+    return graph.nodes.filter((n) => hits.has(n.id)).sort((a, b) => plain(b.full).includes(q) - plain(a.full).includes(q));
+  }, [hits, query, graph]);
+
+  // ---- Abrir y cerrar ----
   const select = useCallback((hubId, leafIndex = null, fromUser = true, open = false) => {
     if (hubId !== "skills") setSkill(null);
-    if (LINKED.includes(hubId)) {
-      setRequest((r) => ({ index: leafIndex, open, id: (r?.id || 0) + 1 }));
-      // rama de un tema ya abierto: el panel lleva el movimiento
-      if (hub === hubId && leafIndex != null) {
-        if (hubId === "skills" && window.matchMedia("(max-width: 900px)").matches) panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-    } else {
-      gsap.to(lean.current, { value: 0, duration: 1.1, ease: "expo.inOut", overwrite: true });
+    setRequest((r) => ({ index: leafIndex, open, id: (r?.id || 0) + 1 }));
+    if (hub !== hubId || !LINKED.includes(hubId)) {
+      progress.current = leafIndex ?? 0;
+      setFocus(leafIndex);
+      setCurrent((c) => ({ ...c, [hubId]: leafIndex ?? 0 }));
     }
     setHub(hubId);
-    setFocus(leafIndex);
+    setShown(hubId);
     announceHub(hubId);
-    const node = graph.nodes.find((n) => n.id === hubId);
-    if (!node) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // ángulo más corto que deja el tema a la derecha (ángulo 0)
-    const cur = angle.current.value;
-    let target = node.base;
-    while (target - cur > Math.PI) target -= Math.PI * 2;
-    while (target - cur < -Math.PI) target += Math.PI * 2;
-    if (reduce) angle.current.value = target;
-    else gsap.to(angle.current, { value: target, duration: 1.1, ease: "expo.inOut" });
-    // En pantallas de una columna el panel queda debajo del grafo: bajar hasta él
-    // para que se vea el cambio (las hojas luego se centran en su elemento).
-    if (fromUser && window.matchMedia("(max-width: 900px)").matches) {
-      panelRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    // En una columna el panel queda debajo del grafo: bajar hasta él
+    if (fromUser && oneColumn() && (leafIndex == null || hub !== hubId || hubId === "skills")) {
+      setTimeout(() => panelRef.current?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }), 60);
     }
-  }, [graph, hub]);
+  }, [hub]);
 
-  // El panel mueve el grafo: la rama activa se acerca
-  const onProgress = useCallback((pos, smooth = false) => {
-    const list = graph.nodes.filter((n) => n.kind === "leaf" && n.hub === hub);
-    if (!list.length) return;
-    const i = Math.min(Math.floor(pos), list.length - 1);
-    const a = list[i].off;
-    const b = (list[i + 1] || list[i]).off;
-    const value = (a + (b - a) * (pos - i)) * LEAN;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (smooth && !reduce) gsap.to(lean.current, { value, duration: 0.6, ease: "power3.out", overwrite: true });
-    else { gsap.killTweensOf(lean.current); lean.current.value = value; }
-  }, [graph, hub]);
+  const closePanel = useCallback(() => {
+    if (hub && panelRef.current?.contains(document.activeElement)) {
+      rootRef.current?.querySelector(`.gn[data-id="${hub}"]`)?.focus({ preventScroll: true });
+    }
+    setSkill(null);
+    setHub(null);
+    if (oneColumn()) rootRef.current?.closest(".home__graph")?.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
+  }, [hub]);
 
-  const onActive = useCallback((i) => {
-    setCurrent((c) => (c[hub] === i ? c : { ...c, [hub]: i }));
-    if (hub !== "proyectos") onProgress(i, true); // el carrete avisa por su cuenta, cuadro a cuadro
-  }, [hub, onProgress]);
+  const openSearch = () => { setSearching(true); inputRef.current?.focus(); };
+  const closeSearch = useCallback(() => { setSearching(false); setQuery(""); inputRef.current?.blur(); }, []);
 
-  // Con el cursor sobre el grafo, la rueda del mouse mueve el panel
+  const pick = (n) => {
+    if (n.kind === "tool") return;
+    if (n.kind === "root") { if (hub) closePanel(); else select("sobre-mi", 0); return; }
+    select(n.hub, n.kind === "leaf" ? n.index : null);
+  };
+
+  // Al volver al inicio, el grafo queda listo para empezar de nuevo
   useEffect(() => {
-    const el = graphRef.current;
-    if (!el) return undefined;
-    const onWheel = (e) => {
-      if (!wheelRef.current || e.ctrlKey) return;
-      e.preventDefault();
-      wheelRef.current(e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY);
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, []);
+    if (active) return undefined;
+    const id = setTimeout(() => { setHub(null); setShown(null); setSkill(null); setSearching(false); setQuery(""); }, 900);
+    return () => clearTimeout(id);
+  }, [active]);
 
+  // ---- El panel mueve el grafo ----
+  const onProgress = useCallback((pos) => { progress.current = pos; }, []);
+  const onActive = useCallback((i) => {
+    setCurrent((c) => (c[shown] === i ? c : { ...c, [shown]: i }));
+    if (shown !== "proyectos") progress.current = i; // el carrete avisa por su cuenta, cuadro a cuadro
+  }, [shown]);
   const openFromPanel = useCallback((hubId, i = null) => select(hubId, i, true, true), [select]);
-  const lit = LINKED.includes(hub) ? current[hub] ?? null : focus; // rama encendida
+  const lit = !hub ? null : LINKED.includes(hub) ? current[hub] ?? 0 : focus;
 
-  // Un clic fuera de la esfera / del filtro quita la herramienta elegida
+  // ---- Recorrido: anterior y siguiente por todo el perfil o por los resultados ----
+  const all = useMemo(() => graph.nodes.filter((n) => n.kind === "leaf"), [graph]);
+  const route = useMemo(() => (hits?.size ? all.filter((n) => hits.has(n.id)) : all), [all, hits]);
+  const here = shown ? all.findIndex((n) => n.hub === shown && n.index === (lit ?? current[shown] ?? 0)) : -1;
+  const near = (dir) => {
+    if (here < 0) return null;
+    const at = route.indexOf(all[here]);
+    if (at >= 0) return route[(at + dir + route.length) % route.length];
+    return dir > 0 ? route.find((n) => all.indexOf(n) > here) || route[0] : [...route].reverse().find((n) => all.indexOf(n) < here) || route[route.length - 1];
+  };
+  const prev = near(-1);
+  const next = near(1);
+  const step = (n) => { if (n && n !== all[here]) select(n.hub, n.index); };
+
+  // ---- Teclado ----
+  const keys = useRef(null);
+  keys.current = (e) => {
+    if (e.target.closest?.(".chat-widget")) return;
+    const typing = e.target.closest?.("input, textarea");
+    if (e.key === "Escape" && (hub || searching)) {
+      e.preventDefault();
+      if (hub) closePanel(); else closeSearch();
+    } else if (typing || e.metaKey || e.ctrlKey || e.altKey) { /* escribiendo */ }
+    else if (e.key === "/") { e.preventDefault(); openSearch(); }
+    else if (hub && e.key === "ArrowRight") { e.preventDefault(); step(next); }
+    else if (hub && e.key === "ArrowLeft") { e.preventDefault(); step(prev); }
+  };
+  useEffect(() => {
+    if (!active) return undefined;
+    // en captura: decide antes que el Escape que cierra la pantalla
+    const onKey = (e) => keys.current(e);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [active]);
+
+  // Un clic fuera de la esfera quita la herramienta elegida
   useEffect(() => {
     if (!skill) return undefined;
-    const onDown = (e) => {
-      if (e.target.closest?.("[data-skill-keep]")) return;
-      setSkill(null);
-    };
+    const onDown = (e) => { if (!e.target.closest?.("[data-skill-keep]")) setSkill(null); };
     window.addEventListener("pointerdown", onDown);
     return () => window.removeEventListener("pointerdown", onDown);
   }, [skill]);
 
-  // Ángulo inicial y peticiones desde el menú lateral
-  // (solo al montar y al cambiar de idioma: el giro animado lo hace select)
+  // Peticiones desde la portada: un tema, o null para ver el grafo completo
   useEffect(() => {
-    const node = graph.nodes.find((n) => n.id === hub);
-    if (node) angle.current.value = node.base;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [t]);
-
-  useEffect(() => {
-    const onReq = (e) => { if (HUB_IDS.includes(e.detail)) select(e.detail, null, false); };
+    const onReq = (e) => { if (HUB_IDS.includes(e.detail)) select(e.detail, null, false); else setHub(null); };
     window.addEventListener("graph:select", onReq);
     return () => window.removeEventListener("graph:select", onReq);
   }, [select]);
 
-  // Botón activo de la barra compacta: centrarlo en su fila (solo desplazamiento horizontal)
+  // Botón activo de la barra compacta: centrarlo en su fila
   const chipsRef = useRef(null);
-  const centerChip = (selector) => {
-    const el = chipsRef.current?.offsetParent && chipsRef.current.querySelector(selector);
-    if (!el) return;
-    const row = el.parentElement;
-    row.scrollTo({ left: Math.max(0, el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2), behavior: "smooth" });
-  };
-  useEffect(() => { centerChip(".gx__chip--on"); }, [hub]);
-  useEffect(() => { centerChip(".gx__leafchip--on"); }, [hub, lit]);
+  useEffect(() => {
+    [".gx__chip--on", ".gx__leafchip--on"].forEach((selector) => {
+      const el = chipsRef.current?.offsetParent && chipsRef.current.querySelector(selector);
+      if (el) el.parentElement.scrollTo({ left: Math.max(0, el.offsetLeft - (el.parentElement.clientWidth - el.offsetWidth) / 2), behavior: "smooth" });
+    });
+  }, [hub, lit]);
 
-  // Transición del panel al cambiar de tema
+  // Transición del contenido al cambiar de tema
   useEffect(() => {
     const el = panelRef.current?.querySelector(".gx__panel-body");
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.fromTo(el, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" });
-  }, [hub, lang]);
+    if (!el || reduced()) return;
+    gsap.fromTo(el, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out", clearProps: "transform" });
+  }, [shown, lang]);
 
-  // ---- Arrastre de nodos con regreso elástico ----
-  const drag = useRef(null);
-  const toSvg = (e) => {
-    const svg = svgRef.current;
-    const pt = svg.createSVGPoint();
-    pt.x = e.clientX; pt.y = e.clientY;
-    return pt.matrixTransform(svg.getScreenCTM().inverse());
-  };
-  const onNodeDown = (e, node) => {
-    if (node.kind === "root" || node.kind === "tool") return;
-    const p = toSvg(e);
-    const o = offsets.current[node.id] || (offsets.current[node.id] = { x: 0, y: 0 });
-    gsap.killTweensOf(o);
-    drag.current = { node, start: p, o0: { ...o }, moved: false };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const onNodeMove = (e) => {
-    const d = drag.current;
-    if (!d) return;
-    const p = toSvg(e);
-    const dx = p.x - d.start.x;
-    const dy = p.y - d.start.y;
-    if (Math.hypot(dx, dy) > 4) d.moved = true;
-    const o = offsets.current[d.node.id];
-    o.x = d.o0.x + dx; o.y = d.o0.y + dy;
-  };
-  const onNodeUp = (node) => {
-    const d = drag.current;
-    drag.current = null;
-    const o = offsets.current[node.id];
-    if (o) gsap.to(o, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.45)" });
-    if (!d || !d.moved) activate(node);
-  };
-  const activate = (node) => {
-    if (node.kind === "tool") return;
-    if (node.kind === "root") { onBack?.(); return; }
-    if (node.kind === "hub") select(node.hub);
-    else if (node.kind === "leaf") select(node.hub, node.index);
-  };
-
-  const Panel = PANELS[hub];
-  const isLit = (n) => n.kind === "root" || n.hub === hub || n.id === hover;
-  const toolParent = skill && hub === "skills" ? `skills:${skill.gi}` : null;
+  const Panel = shown && PANELS[shown];
+  const ui = t.graph;
+  const count = hits && (hits.size === 0 ? ui.noResults : `${hits.size} ${hits.size === 1 ? ui.resultOne : ui.resultMany}`);
 
   return (
-    <section id="explorar" className="gx">
-      <header className="gx__intro">
-        {onBack && (
-          <button type="button" className="gx__back" onClick={onBack}>
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            {t.graph.backLabel}
-          </button>
-        )}
-        <h2 id="gx-title">{t.graph.title}</h2>
-        <p>{t.graph.lead}</p>
-      </header>
-
+    <section
+      id="explorar"
+      ref={rootRef}
+      className={`gx${hub ? " gx--open" : ""}${searching ? " gx--search" : ""}`}
+      data-tint={tint && shown ? shown : undefined}
+    >
       {/* Navegación compacta (una columna): temas y sus ramas como botones */}
-      <nav className="gx__chips" ref={chipsRef} aria-label={t.graph.ariaLabel}>
+      <nav className="gx__chips" ref={chipsRef} aria-label={ui.ariaLabel}>
         <div className="gx__chips-row">
           {onBack && (
-            <button type="button" className="gx__chip gx__chip--back" onClick={onBack} aria-label={t.graph.backLabel}>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </button>
+            <button type="button" className="gx__chip gx__chip--back" onClick={onBack} aria-label={ui.backLabel}><Icon d={BACK} /></button>
           )}
           {HUB_IDS.map((id) => (
             <button key={id} type="button" className={`gx__chip${id === hub ? " gx__chip--on" : ""}`} aria-pressed={id === hub} onClick={() => select(id)}>
@@ -369,117 +277,101 @@ export default function GraphExplorer({ active = true, onBack }) {
             </button>
           ))}
         </div>
-        <div className="gx__chips-row gx__chips-row--leaves" key={hub}>
-          {graph.leaves[hub].map((label, i) => (
-            <button key={label} type="button" className={`gx__leafchip${lit === i ? " gx__leafchip--on" : ""}`} onClick={() => select(hub, i)}>
-              {label}
-            </button>
-          ))}
-        </div>
+        {hub && (
+          <div className="gx__chips-row gx__chips-row--leaves" key={hub}>
+            {graph.leaves[hub].map((label, i) => (
+              <button key={label} type="button" className={`gx__leafchip${lit === i ? " gx__leafchip--on" : ""}`} onClick={() => select(hub, i)}>
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
       </nav>
 
-      <div className="gx__layout">
-        <div className="gx__graph" ref={graphRef}>
-          <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} className="gx__svg" role="group" aria-label={t.graph.ariaLabel} style={{ "--lk": lk }}>
-            <defs>
-              <radialGradient id="gx-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#ff4f93" stopOpacity="0.18" />
-                <stop offset="100%" stopColor="#ff4f93" stopOpacity="0" />
-              </radialGradient>
-              <clipPath id="gx-avatar"><circle r="46" /></clipPath>
-            </defs>
-            <circle cx={CX} cy={CY} r={R_HUB + 120} fill="url(#gx-glow)" pointerEvents="none" />
-            <circle cx={CX} cy={CY} r={R_HUB} className="gx__orbit" />
-            
+      <div className="gx__view">
+        <GraphStage
+          graph={drawn}
+          hubIds={HUB_IDS}
+          hub={hub}
+          lit={lit}
+          hits={hits}
+          active={active}
+          progress={progress}
+          panelRef={panelRef}
+          wheelRef={wheelRef}
+          onPick={pick}
+          nodeLabel={(n) => (n.kind === "root" ? (hub ? ui.allLabel : graph.titles["sobre-mi"]) : n.full || n.label)}
+        />
 
-            {graph.edges.filter((e) => !(e.b.includes(":") || e.b === "tool") || e.hub === hub).map((e) => (
-              <line
-                key={e.id}
-                ref={(el) => { edgeEls.current[e.id] = el; }}
-                className={`gx__edge${e.hub === hub ? " gx__edge--on" : ""}${e.b.includes(":") ? " gx__edge--leaf" : ""}${e.b === "tool" ? " gx__edge--tool" : ""}`}
+        <div className="gx__top">
+          {onBack && (
+            <button type="button" className="gx__back" onClick={onBack}><Icon d={BACK} />{ui.backLabel}</button>
+          )}
+          <div className="gx__find" role="search">
+            <div className="gx__find-box">
+              <button type="button" className="gx__find-btn" onClick={() => (searching ? closeSearch() : openSearch())} aria-label={ui.searchLabel} aria-expanded={searching}>
+                <Icon d="M20 20l-4.2-4.2M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z" />
+              </button>
+              <input
+                ref={inputRef}
+                value={query}
+                tabIndex={searching ? 0 : -1}
+                aria-label={ui.searchLabel}
+                placeholder={ui.searchPlaceholder}
+                autoComplete="off"
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter" && ranked.length) { select(ranked[0].hub, ranked[0].index, true, true); if (oneColumn()) e.currentTarget.blur(); } }}
               />
-            ))}
-
-            {graph.nodes.filter((n) => (n.kind !== "leaf" && n.kind !== "tool") || n.hub === hub).map((n) => {
-              const selectedLeaf = n.kind === "leaf" && n.hub === hub && n.index === lit;
-              const cls = [
-                "gx__node",
-                `gx__node--${n.kind}`,
-                isLit(n) ? "gx__node--lit" : "",
-                n.id === hub ? "gx__node--active" : "",
-                selectedLeaf || n.id === toolParent ? "gx__node--focus" : "",
-              ].join(" ");
-              const showLabel = true;
-              return (
-                <g
-                  key={n.id}
-                  ref={(el) => { nodeEls.current[n.id] = el; }}
-                  className={cls}
-                  role={n.kind === "tool" ? undefined : "button"}
-                  tabIndex={n.kind === "tool" ? undefined : 0}
-                  data-skill-keep={n.kind === "tool" ? "" : undefined}
-                  aria-label={n.kind === "root" ? t.graph.backLabel : n.label}
-                  aria-pressed={n.kind === "hub" ? n.id === hub : undefined}
-                  onPointerDown={(e) => onNodeDown(e, n)}
-                  onPointerMove={onNodeMove}
-                  onPointerUp={() => onNodeUp(n)}
-                  onPointerEnter={() => setHover(n.id)}
-                  onPointerLeave={() => setHover((h) => (h === n.id ? null : h))}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(n); }
-                  }}
-                >
-                  <g className="gx__node-body" style={n.kind === "leaf" ? { animationDelay: `${n.index * 45}ms` } : undefined}>
-                  <title>{n.kind === "root" ? t.graph.backLabel : n.label}</title>
-                  {n.kind !== "root" && n.kind !== "tool" && <circle r={(n.kind === "hub" ? 44 : 24) * lk} className="gx__hit" />}
-                  {n.kind === "root" ? (
-                    <>
-                      <circle r="52" className="gx__root-ring" />
-                      <image href="/profile/photo.png" x="-46" y="-46" width="92" height="92" clipPath="url(#gx-avatar)" preserveAspectRatio="xMidYMin slice" />
-                    </>
-                  ) : (
-                    <circle r={n.kind === "hub" ? 26 : n.kind === "tool" ? 11 : 8} className="gx__dot" />
-                  )}
-                  {n.kind === "hub" && <circle r="34" className="gx__halo" />}
-                  {showLabel && (
-                    <text
-                      className="gx__label"
-                      y={n.id === hub
-                        ? -40 - (lk - 1) * 10 /* tema activo: etiqueta arriba, lejos del nombre central */
-                        : (n.kind === "root" ? 80 : n.kind === "hub" ? 54 : n.kind === "tool" ? 34 : 30) + (lk - 1) * (n.kind === "root" ? 14 : 10)}
-                      textAnchor="middle"
-                    >
-                      {(() => { const max = n.kind === "leaf" && lk > 1.1 ? 20 : 24; return n.label.length > max ? `${n.label.slice(0, max - 1)}…` : n.label; })()}
-                    </text>
-                  )}
-                  </g>
-                </g>
-              );
-            })}
-          </svg>
-          <p className="gx__hint">{t.graph.hint}</p>
+              {query && (
+                <button type="button" className="gx__find-btn" onClick={() => { setQuery(""); inputRef.current?.focus(); }} aria-label={ui.clearLabel}><Icon d={CLOSE} /></button>
+              )}
+            </div>
+            <p className="gx__count" role="status">{count}</p>
+          </div>
         </div>
 
-        <aside className="gx__panel" ref={panelRef} aria-live="polite">
-          <div className="gx__panel-head">
-            <span className="gx__crumb">{t.profile.name} / </span>
-            <h3>{graph.titles[hub]}</h3>
-          </div>
-          <div className="gx__panel-body" key={hub}>
-            <Panel
-              embedded
-              focus={focus}
-              onOpen={openFromPanel}
-              request={request}
-              onProgress={onProgress}
-              onActive={onActive}
-              wheelRef={wheelRef}
-              skill={skill?.label || null}
-              onPickSkill={(label, gi) => setSkill({ label, gi })}
-            />
-          </div>
-        </aside>
+        <div className="gx__foot">
+          <h2 id="gx-title">{ui.title}</h2>
+          <p>{ui.hint}</p>
+        </div>
+
+        <button type="button" className="gx__tint" aria-pressed={tint} onClick={() => setTint((v) => !v)} aria-label={ui.tintLabel} title={ui.tintLabel}>
+          <Icon d="M12 3a9 9 0 1 0 0 18c1.7 0 2-1 1.6-2.2-.5-1.6.5-2.8 2.1-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 11.5v.01M10 7.5v.01M15 7.5v.01" />
+        </button>
       </div>
+
+      <aside className="gx__panel" ref={panelRef} aria-label={shown ? graph.titles[shown] : undefined} inert={hub ? undefined : ""}>
+        {Panel && (
+          <>
+            <div className="gx__panel-head">
+              <h3>{graph.titles[shown]}</h3>
+              <span className="gx__num"><b>{String(here + 1).padStart(2, "0")}</b> / {all.length}</span>
+              <button type="button" className="gx__close" onClick={closePanel} aria-label={ui.closeLabel}><Icon d={CLOSE} /></button>
+            </div>
+            <div className="gx__panel-body" key={shown}>
+              <Panel
+                embedded
+                focus={focus}
+                onOpen={openFromPanel}
+                request={request}
+                onProgress={onProgress}
+                onActive={onActive}
+                wheelRef={wheelRef}
+                skill={skill?.label || null}
+                onPickSkill={(label, gi) => setSkill({ label, gi })}
+              />
+            </div>
+            <div className="gx__steps">
+              <button type="button" onClick={() => step(prev)}>
+                <Icon d="M15 6l-6 6 6 6" /><span><small>{ui.prevLabel}</small>{prev?.full}</span>
+              </button>
+              <button type="button" onClick={() => step(next)}>
+                <span><small>{ui.nextLabel}</small>{next?.full}</span><Icon d="M9 6l6 6-6 6" />
+              </button>
+            </div>
+          </>
+        )}
+      </aside>
     </section>
   );
 }

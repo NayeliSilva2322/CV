@@ -220,10 +220,20 @@ export const en = {
 
   graph: {
     title: "Explore my profile",
-    lead: "Each node is part of my work. Pick a topic or one of its branches and the panel shows the detail.",
-    hint: "Tap a node to open it · drag nodes to play with the graph",
+    hint: "Tap a node to open it · drag to rotate",
     ariaLabel: "Profile graph",
     backLabel: "Back to overview",
+    allLabel: "See the whole graph",
+    searchLabel: "Search my profile",
+    searchPlaceholder: "Try RAG, Python, CVPR…",
+    clearLabel: "Clear search",
+    resultOne: "result",
+    resultMany: "results",
+    noResults: "No results. Try “agents” or “vision”.",
+    closeLabel: "Close panel",
+    prevLabel: "Previous",
+    nextLabel: "Next",
+    tintLabel: "Color by topic",
   },
 
   volunteering: [
