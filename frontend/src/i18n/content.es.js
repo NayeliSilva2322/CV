@@ -228,6 +228,9 @@ export const es = {
     closeLabel: "Cerrar panel",
     prevLabel: "Anterior",
     nextLabel: "Siguiente",
+    levelTopic: "Tema",
+    levelDetail: "Detalle",
+    levelLink: "Relacionado",
     tintLabel: "Color por tema",
   },
 

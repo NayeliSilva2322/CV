@@ -11,7 +11,8 @@ import { gsap } from "gsap";
 
 const PINK = "255, 79, 147";
 const GOLD = "255, 191, 71";
-const SIZE = { root: 120, hub: 56, leaf: 22, tool: 24 }; // px a escala 1
+const LILAC = "195, 182, 255"; // relaciones entre temas y nodos de detalle
+const SIZE = { root: 120, hub: 62, leaf: 20, tool: 24 }; // px a escala 1
 const mod = (v, n) => ((v % n) + n) % n;
 
 function fib(i, n) {
@@ -116,6 +117,8 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
     let drag = null;
     let hover = null;
     let labels = {};
+    const mates = {}; // con quién se relaciona cada nodo
+    graph.links.forEach(({ a, b }) => { (mates[a] ||= new Set()).add(b); (mates[b] ||= new Set()).add(a); });
 
     const fit = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -181,16 +184,21 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         const i = Math.floor(pos);
         const branch = mix(home[leaves[i].id], home[(leaves[i + 1] || leaves[i]).id], pos - i);
         look = mix(look, branch, 0.3);
+        if (mates[`${h}:${on}`]) look = mix(look, home.root, 0.4); // para que entren sus relaciones
       }
       c.at = mix(c.at, look, ease);
-      c.near += ((h ? 1.7 : c.zoom) - c.near) * ease;
+      // Nodo del que se muestran las relaciones: el que se señala o el que se lee
+      const from = hover || (h && on != null ? `${h}:${on}` : null);
+      const mine = mates[from];
+      // si tiene relaciones en otros temas, la cámara se aleja un poco para verlas
+      c.near += ((h ? (mates[`${h}:${on}`] ? 1.35 : 1.7) : c.zoom) - c.near) * ease;
 
       // El centro se corre para dejar lugar al panel
       const side = h && !narrow.matches ? panelRef.current?.offsetWidth || 0 : 0;
       const free = W - side;
       const top = narrow.matches ? 0 : 60;
       const gx = free / 2;
-      const gy = top + (H - top) / 2 - (narrow.matches ? 0 : 12);
+      const gy = top + (H - top) / 2 - (narrow.matches ? (h ? 0 : 44) : 12);
       c.cx = c.cx == null ? gx : c.cx + (gx - c.cx) * ease;
       c.cy = c.cy == null ? gy : c.cy + (gy - c.cy) * ease;
       c.free = c.free == null ? free : c.free + (free - c.free) * ease;
@@ -233,6 +241,11 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
           pri = found.has(n.id) ? -5 - z : -z;
           if (found.has(n.id)) m = 1.25;
         }
+        if (mine?.has(n.id) && !(h && found && !found.has(n.id) && n.kind === "leaf")) {
+          near = true;
+          o = 1;
+          pri = Math.min(pri, -7.5);
+        }
         s.o += ((n.id === hover ? Math.max(0.9, o) : o) - s.o) * ease;
         s.m += (m - s.m) * ease;
         s.x = (a * cy + d * sy) * R * f;
@@ -250,6 +263,14 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         el.children[1].style.transform = `translate(-50%, -50%) scale(${s.s.toFixed(3)})`;
         el.lastChild.style.transform = `translate(-50%, ${(s.r + 7).toFixed(1)}px)`;
       });
+
+      // Proyecta un punto cualquiera del espacio (curvas entre temas)
+      const project = (p) => {
+        const [a, b, d] = p.map((v, i) => v - c.at[i]);
+        const z0 = d * cy - a * sy;
+        const f = 3 / Math.max(1, 3 - (b * sp + z0 * cp));
+        return [c.cx + (a * cy + d * sy) * R * f, c.cy + (b * cp - z0 * sp) * R * f];
+      };
 
       // Etiquetas: primero las importantes; la que choca se oculta
       const used = [];
@@ -269,8 +290,36 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         if (goal[n.id].o > 0.5) used.push([x - s.r, c.cy + s.y - s.r, x + s.r, c.cy + s.y + s.r]);
       });
 
-      // Líneas y puntos que viajan
       g.clearRect(0, 0, W, H);
+
+      // Relaciones entre temas: curvas punteadas que rodean la nube
+      g.setLineDash([5, 6]);
+      graph.links.forEach(({ a, b }, i) => {
+        const p = state[a];
+        const q = state[b];
+        const on2 = from && (a === from || b === from);
+        const both = found && !h && [a, b].every((id) => found.has(id) || !id.includes(":"));
+        const alpha = Math.min(p.o, q.o) * (on2 ? 0.95 : h || (found && !both) ? 0 : hover ? 0.08 : both ? 0.55 : 0.2);
+        if (alpha < 0.02) return;
+        const mid = mix(home[a], home[b], 0.5);
+        const l = Math.hypot(...mid);
+        const bend = project(l < 0.15 ? mid.map((v, k) => v + (k === 1 ? 0.9 : 0)) : mid.map((v) => (v / l) * Math.max(1, l * 1.25)));
+        const x1 = c.cx + p.x;
+        const y1 = c.cy + p.y;
+        const x2 = c.cx + q.x;
+        const y2 = c.cy + q.y;
+        g.strokeStyle = `rgba(${LILAC}, ${alpha.toFixed(3)})`;
+        g.lineWidth = on2 ? 1.8 : 1;
+        g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(bend[0], bend[1], x2, y2); g.stroke();
+        if (!on2 || reduce) return;
+        const u = (clock * 0.22 + i * 0.21) % 1;
+        const w = 1 - u;
+        g.fillStyle = `rgba(${LILAC}, 1)`;
+        g.beginPath(); g.arc(w * w * x1 + 2 * w * u * bend[0] + u * u * x2, w * w * y1 + 2 * w * u * bend[1] + u * u * y2, 2.6, 0, 7); g.fill();
+      });
+      g.setLineDash([]);
+
+      // Líneas de cada tema con sus ramas, y puntos que viajan
       graph.edges.forEach((e, i) => {
         const a = state[e.a];
         const b = state[e.b];
@@ -285,7 +334,7 @@ export default function GraphStage({ graph, hubIds, hub, lit, hits, active, prog
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         g.strokeStyle = `rgba(${gold ? GOLD : PINK}, ${alpha.toFixed(3)})`;
-        g.lineWidth = gold ? 2 : 1.2;
+        g.lineWidth = gold ? 2 : root ? 2.2 : 1.1; // Cyndi-tema más gruesa que tema-rama
         g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 + dx, y1 + dy); g.stroke();
         if (reduce || !(family || found || root)) return;
         const dots = family ? 3 : 1;

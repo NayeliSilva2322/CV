@@ -10,6 +10,7 @@ import Volunteering from "../sections/Volunteering";
 import ContactCV from "../sections/ContactCV";
 import GraphStage from "./GraphStage";
 import { HUB_IDS, announceHub } from "./graphNav";
+import { buildLinks } from "./graphLinks";
 import "./GraphExplorer.css";
 
 // Pantalla 2: el grafo es el centro y todo lo demás aparece al presionar.
@@ -107,7 +108,7 @@ export default function GraphExplorer({ active = true, onBack }) {
         edges.push({ id: `${hid}-${id}`, a: hid, b: id, hub: hid });
       });
     });
-    return { nodes, edges, titles, leaves };
+    return { nodes, edges, titles, leaves, links: buildLinks(t, nodes) };
   }, [t]);
 
   // La herramienta elegida en Skills se suma como un tercer nivel
@@ -333,6 +334,11 @@ export default function GraphExplorer({ active = true, onBack }) {
         <div className="gx__foot">
           <h2 id="gx-title">{ui.title}</h2>
           <p>{ui.hint}</p>
+          <ul className="gx__legend">
+            <li className="gx__key gx__key--hub">{ui.levelTopic}</li>
+            <li className="gx__key gx__key--leaf">{ui.levelDetail}</li>
+            <li className="gx__key gx__key--link">{ui.levelLink}</li>
+          </ul>
         </div>
 
         <button type="button" className="gx__tint" aria-pressed={tint} onClick={() => setTint((v) => !v)} aria-label={ui.tintLabel} title={ui.tintLabel}>

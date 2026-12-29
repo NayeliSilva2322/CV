@@ -3,7 +3,7 @@
 @property --void { syntax: "<color>"; inherits: true; initial-value: #160a18; }
 @property --surface { syntax: "<color>"; inherits: true; initial-value: #1c0e20; }
 
-:root { --gx-panel: clamp(430px, 42vw, 700px); }
+:root { --gx-panel: clamp(430px, 42vw, 700px); --gx-leaf: #c3b6ff; }
 
 .gx {
   position: relative;
@@ -57,9 +57,11 @@
   background: color-mix(in srgb, var(--accent-sky) 38%, var(--void));
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
 }
-.gn--leaf .gn__dot { width: 22px; height: 22px; }
+/* 3.er nivel: pequeño, hueco y lila */
+.gn--leaf .gn__dot { width: 20px; height: 20px; border: 2px solid var(--gx-leaf); background: color-mix(in srgb, var(--gx-leaf) 22%, var(--void)); }
 .gn--tool .gn__dot { width: 24px; height: 24px; }
-.gn--hub .gn__dot { width: 56px; height: 56px; background: var(--accent-sky); }
+/* 2.º nivel: grande, lleno y con anillo */
+.gn--hub .gn__dot { width: 62px; height: 62px; border: 3px solid color-mix(in srgb, var(--accent-sky) 45%, #fff); background: var(--accent-sky); box-shadow: 0 0 26px rgba(255, 79, 147, 0.35); }
 .gn--root .gn__dot { width: 120px; height: 120px; overflow: hidden; border: 3px solid var(--accent-orange); background: var(--surface); }
 .gn--root img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 
@@ -79,6 +81,7 @@
 }
 .gn--hub .gn__label, .gn--root .gn__label { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--text-primary); }
 .gn--active .gn__label { font-size: 1.35rem; }
+.gn--leaf .gn__label { color: color-mix(in srgb, var(--gx-leaf) 55%, var(--text-secondary)); }
 .gn--lit .gn__label { color: var(--text-primary); font-weight: 600; }
 .gn--tool .gn__label { color: var(--accent-orange); font-weight: 600; }
 .gn--quiet .gn__label { opacity: 0; }
@@ -117,6 +120,14 @@
 .gx__foot h2 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); margin-bottom: 0.25rem; }
 .gx__foot p { margin: 0; font-size: var(--fs-small); }
 .gx--open .gx__foot { opacity: 0; }
+
+/* Leyenda de niveles */
+.gx__legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 0.6rem; }
+.gx__key { display: flex; align-items: center; gap: 0.45rem; font-size: var(--fs-small); color: var(--text-secondary); }
+.gx__key::before { content: ""; box-sizing: border-box; border-radius: 50%; }
+.gx__key--hub::before { width: 16px; height: 16px; background: var(--accent-sky); }
+.gx__key--leaf::before { width: 11px; height: 11px; border: 2px solid var(--gx-leaf); }
+.gx__key--link::before { width: 22px; height: 0; border-radius: 0; border-top: 2px dashed var(--gx-leaf); }
 
 .gx__tint { position: absolute; right: calc(1.5rem + 58px + 0.7rem); bottom: calc(1.5rem + 6px); z-index: 2; width: 46px; height: 46px; padding: 0; display: grid; place-items: center; transition: right 0.62s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease; }
 .gx__tint[aria-pressed="true"] { background: var(--accent-orange); border-color: var(--accent-orange); color: #26061a; }
@@ -233,6 +244,7 @@
   .gx__back, .gx__tint { display: none; }
   .gx__foot { left: 1rem; right: 1rem; bottom: 5.4rem; text-align: center; }
   .gx__foot p { margin-inline: auto; }
+  .gx__legend { justify-content: center; }
 
   .gx__panel { position: relative; inset: auto; width: auto; margin: 0 clamp(0.7rem, 3vw, 2rem) 5.5rem; border: 1px solid var(--line); border-radius: 16px; transform: none; visibility: visible; transition: none; scroll-margin-top: 7.2rem; }
   .gx:not(.gx--open) .gx__panel { display: none; }
